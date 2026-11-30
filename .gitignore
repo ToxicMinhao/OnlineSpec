@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+build/
+dist/
+
+# Machine-local settings and editor/research instructions stay outside Git.
+/configs/
+/.vscode/
+AGENT.md
+AGENTS.md
+README.md

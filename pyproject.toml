@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "graduate-dflash"
+version = "0.1.0"
+description = "Readable online DFlash adaptation"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.10,<3"]
+
+[project.optional-dependencies]
+training = [
+    "torch==2.13.0",
+    "transformers==5.12.1",
+    "safetensors==0.8.0",
+    "numpy==2.3.5",
+    "sglang==0.5.18",
+    # Author implementation of the DFlash model, anchor sampling and attention.
+    "specforge @ git+https://github.com/sgl-project/SpecForge.git@1839aae30003e3573d00979eb1edd57347b3578c",
+]
+
+[project.urls]
+Repository = "https://github.com/ToxicMinhao/OnlineSpec"
+
+[project.scripts]
+graduate = "graduate.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
