@@ -1,10 +1,18 @@
 """Explicit configuration for our single method; no experiment-arm registry."""
 
 from pathlib import Path
+import json
 import tomllib
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+FEATURE_NAMES = (
+    "e", "r", "n", "distance", "error_count", "u_old", "w",
+    "log1p_first_error_deficit", "log1p_prefix_margin", "empty_prefix",
+    "log1p_later_mean_deficit", "log1p_later_max_deficit",
+)
 
 
 class Settings(BaseModel):
@@ -67,12 +75,48 @@ class TrainingSettings(Settings):
         return self.responses_per_event * self.passes_per_event
 
 
+class PredictorSettings(Settings):
+    """One event's predictor parameters and fixed feature scaling."""
+
+    feature_names: tuple[str, ...] = Field(strict=False)
+    mean: tuple[float, ...] = Field(strict=False)
+    scale: tuple[float, ...] = Field(strict=False)
+    coefficients: tuple[float, ...] = Field(strict=False)
+    intercept: float
+
+    @model_validator(mode="after")
+    def check_features(self):
+        if self.feature_names != FEATURE_NAMES:
+            raise ValueError("Predictor feature order differs from COMMON_SCORE.")
+        if any(len(values) != len(FEATURE_NAMES) for values in
+               (self.mean, self.scale, self.coefficients)) or any(value <= 0 for value in self.scale):
+            raise ValueError("Predictor requires twelve coefficients/means and twelve positive scales.")
+        return self
+
+
 class ObjectiveSettings(Settings):
     # These identify the existing method, rather than introducing tuning options.
     first_error_redistribution_fraction: Literal[0.5]
     prefix_probability_smoothing: Literal[0.5]
     prefix_relative_cap: Literal[0.25]
     denominator_epsilon: Literal[1e-6]
+    # 'none' is C+K+PAIR bootstrap; TAIL remains for retained checkpoints.
+    continuation: Literal["none", "tail", "adapt"] = "tail"
+    predictor: PredictorSettings | None = None
+
+    @model_validator(mode="after")
+    def check_predictor(self):
+        if self.continuation != "adapt" and self.predictor is not None:
+            raise ValueError("Only ADAPT uses a predictor.")
+        return self
+
+
+class PredictorTrainingSettings(Settings):
+    """The separate diagnostic cohort, never ordinary training-anchor settings."""
+
+    responses: int = Field(default=64, gt=0)
+    anchors: int = Field(default=64, gt=0)
+    seed: int = Field(default=20261130, ge=0)
 
 
 class ServingSettings(Settings):
@@ -104,6 +148,7 @@ class Configuration(Settings):
     collection: CollectionSettings
     online: OnlineSettings
     evaluation: EvaluationSettings
+    predictor_training: PredictorTrainingSettings | None = None
 
     def with_draft(self, checkpoint: Path):
         """Select a published draft without changing the shared run configuration."""
@@ -113,6 +158,11 @@ class Configuration(Settings):
 
     @model_validator(mode="after")
     def check_consistency(self):
+        if self.predictor_training is not None and self.objective.continuation != "adapt":
+            raise ValueError("Predictor observations require the ADAPT objective.")
+        if (self.objective.continuation == "adapt" and self.objective.predictor is None
+                and self.predictor_training is None):
+            raise ValueError("ADAPT needs an imported predictor or online predictor training.")
         if not (self.training.shuffle_responses and self.serving.greedy and self.serving.cuda_graphs):
             raise ValueError("This recipe requires response shuffling, greedy decoding and CUDA graphs.")
         if self.training.context_limit != self.serving.context_limit:
@@ -128,25 +178,31 @@ def load_config(path: Path) -> Configuration:
     """Read TOML; resolve file paths relative to it, never the working directory."""
     path = path.expanduser().resolve()
     with path.open("rb") as stream:
-        config = Configuration.model_validate(tomllib.load(stream))
+        values = tomllib.load(stream)
+    predictor_file = values["objective"].pop("predictor_file", None)
+    if predictor_file is not None:
+        predictor_path = (path.parent / Path(predictor_file).expanduser()).resolve()
+        document = json.loads(predictor_path.read_text())
+        # Keep actual parameters in recovery, not just a mutable external path.
+        values["objective"]["predictor"] = {
+            name: document[name] for name in PredictorSettings.model_fields
+        }
+    config = Configuration.model_validate(values)
 
     def resolve_path(file_path):
         return (path.parent / file_path.expanduser()).resolve()
 
-    updates = {
+    return config.model_copy(update={
         "models": ModelSettings(
             target=resolve_path(config.models.target),
             draft=resolve_path(config.models.draft),
-        )
-    }
-    updates["collection"] = CollectionSettings(
-        requests=resolve_path(config.collection.requests),
-    )
-    updates["online"] = config.online.model_copy(update={
-        "output_dir": resolve_path(config.online.output_dir),
-        "resume_from": resolve_path(config.online.resume_from) if config.online.resume_from else None,
+        ),
+        "collection": CollectionSettings(requests=resolve_path(config.collection.requests)),
+        "online": config.online.model_copy(update={
+            "output_dir": resolve_path(config.online.output_dir),
+            "resume_from": resolve_path(config.online.resume_from) if config.online.resume_from else None,
+        }),
+        "evaluation": config.evaluation.model_copy(update={
+            "requests": resolve_path(config.evaluation.requests),
+        }),
     })
-    updates["evaluation"] = config.evaluation.model_copy(update={
-        "requests": resolve_path(config.evaluation.requests),
-    })
-    return config.model_copy(update=updates)

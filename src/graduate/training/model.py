@@ -5,6 +5,7 @@ and decay follow DFlash-Online's online_feedback/objective.py, without its modes
 """
 
 from dataclasses import dataclass
+from contextlib import contextmanager, nullcontext
 import json
 
 import torch
@@ -27,7 +28,20 @@ class DraftBlocks:
 
 
 class DraftModel(OnlineDFlashModel):
-    def forward(self, feedback: PreparedFeedback) -> DraftBlocks:
+    @contextmanager
+    def replay_anchors(self, anchors):
+        """Use the author's complete block forward with previously sampled starts."""
+        previous = self.__dict__.get("_sample_anchor_positions")
+        self._sample_anchor_positions = lambda *args, **kwargs: (anchors, torch.ones_like(anchors, dtype=torch.bool))
+        try:
+            yield
+        finally:
+            if previous is None:
+                del self._sample_anchor_positions
+            else:
+                self._sample_anchor_positions = previous
+
+    def forward(self, feedback: PreparedFeedback, *, anchors=None) -> DraftBlocks:
         device = self.draft_model.device
         # Count adjacent supervised tokens on CPU before moving the saved batch.
         valid = (feedback.loss_mask[:, :-1] > 0.5) & (feedback.loss_mask[:, 1:] > 0.5)
@@ -39,9 +53,11 @@ class DraftModel(OnlineDFlashModel):
 
         # This still draws native random scores when every eligible anchor fits.
         # Attention sees complete blocks; only vocabulary projection is chunked.
-        anchors, keep, hidden = self._forward_draft_blocks(
-            input_ids, target_features, loss_mask, max_valid_anchors,
-        )
+        replay = nullcontext() if anchors is None else self.replay_anchors(anchors.to(device))
+        with replay:
+            anchors, keep, hidden = self._forward_draft_blocks(
+                input_ids, target_features, loss_mask, max_valid_anchors,
+            )
         offsets = torch.arange(self.block_size, device=device).view(1, 1, -1)
         indices = anchors.unsqueeze(-1) + offsets
         in_bounds = indices < input_ids.shape[1]

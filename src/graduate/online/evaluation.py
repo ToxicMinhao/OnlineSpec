@@ -22,10 +22,13 @@ def evaluate_checkpoint(config, prepared_requests, output_dir, *, references=Non
     repeats = config.evaluation.repeats
     establish_references = references is None
     references = {} if establish_references else references
+    requests, records = [], []
     report = {
         "checkpoint": str(config.models.draft),
         "planned_executions": len(prepared_requests) * repeats,
-        "references": references, "requests": [], "records": [],
+        "references_path": str(output_dir / "references.json"),
+        "requests_path": str(output_dir / "requests.json"),
+        "records_path": str(output_dir / "records.json"),
         "failed_executions": 0, "loading_seconds": None if owns_engine else 0.0,
         "engine_ownership": "evaluation" if owns_engine else "caller; see event serving costs",
         "peak_scope": "engine lifetime, including prior requests if borrowed",
@@ -36,15 +39,14 @@ def evaluate_checkpoint(config, prepared_requests, output_dir, *, references=Non
         "configuration": config.model_dump(mode="json"),
         "requests": serialize_requests(prepared_requests),
         "establish_references": establish_references,
-        "references": references,
     })
 
     def save_report(status, error=None):
         report["status"] = status
-        report["valid_executions"] = sum(row["valid"] for row in report["records"])
-        report["invalid_executions"] = len(report["records"]) - report["valid_executions"]
+        report["valid_executions"] = sum(row["valid"] for row in records)
+        report["invalid_executions"] = len(records) - report["valid_executions"]
         report["unattempted_executions"] = (report["planned_executions"]
-                                             - len(report["records"]) - report["failed_executions"])
+                                             - len(records) - report["failed_executions"])
         report["elapsed_seconds"] = time.perf_counter() - started
         report["metrics_valid"] = status == "completed"
         if error is not None:
@@ -54,14 +56,19 @@ def evaluate_checkpoint(config, prepared_requests, output_dir, *, references=Non
         report["totals"] = None
         if report["metrics_valid"]:
             report["totals"] = {
-                name: sum(request[name] for request in report["requests"])
+                name: sum(request[name] for request in requests)
                 for name in ("verification_calls", "accepted_draft_tokens", "output_tokens",
                              "committed_progress", "mean_request_seconds")
             }
             report["repeat_seconds"] = [
-                sum(row["request_seconds"] for row in report["records"] if row["repeat"] == repeat)
+                sum(row["request_seconds"] for row in records if row["repeat"] == repeat)
                 for repeat in range(1, repeats + 1)
             ]
+        # Detailed tables have one owner; higher-level reports retain these paths.
+        # Write them first so even a failure summary has readable evidence.
+        write_json(output_dir / "references.json", references)
+        write_json(output_dir / "requests.json", requests)
+        write_json(output_dir / "records.json", records)
         write_json(output_dir / "result.json", report)
         return report
 
@@ -117,7 +124,8 @@ def evaluate_checkpoint(config, prepared_requests, output_dir, *, references=Non
                 }
                 # Raw completed observations survive even when the following
                 # canonical or repeat-count check rejects this execution.
-                write_json(output_dir / "raw" / f"{ordinal:04d}-{repeat:02d}.json", row)
+                raw_path = output_dir / "raw" / f"{ordinal:04d}-{repeat:02d}.json"
+                write_json(raw_path, row)
                 errors = []
                 reference = references.get(request.record_id)
                 if reference is not None:
@@ -127,8 +135,12 @@ def evaluate_checkpoint(config, prepared_requests, output_dir, *, references=Non
                         errors.append("Termination differs from the canonical reference.")
                 if request_rows and row["verification_calls"] != request_rows[0]["verification_calls"]:
                     errors.append("Verification counts differ between repeats of this checkpoint.")
-                row.update(valid=not errors, validation_errors=errors)
-                report["records"].append(row)
+                # Tokens and traces stay in the raw record. The repeat table
+                # carries only measurement/validity fields needed for reporting.
+                row = {name: value for name, value in row.items()
+                       if name not in ("checkpoint", "prompt_ids", "response_ids", "trace")}
+                row.update(raw_path=str(raw_path), valid=not errors, validation_errors=errors)
+                records.append(row)
                 if errors:
                     error = ValueError(f"{request.record_id}, repeat {repeat}: {' '.join(errors)}")
                     save_report("validation_failed", error)
@@ -144,7 +156,7 @@ def evaluate_checkpoint(config, prepared_requests, output_dir, *, references=Non
 
             first = request_rows[0]
             calls = first["verification_calls"]
-            report["requests"].append({
+            requests.append({
                 "record_id": request.record_id,
                 **{name: first[name] for name in ("verification_calls", "accepted_draft_tokens",
                                                 "output_tokens", "committed_progress", "finish_reason")},

@@ -11,3 +11,7 @@ dist/
 AGENT.md
 AGENTS.md
 README.md
+
+# Keep automated checks in the local development checkout.
+/tests/
+

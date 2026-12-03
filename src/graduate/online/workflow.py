@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import gc
+import json
 from pathlib import Path
 import time
 
@@ -12,6 +13,9 @@ from graduate.training.batches import load_feedback_pool, read_feature_layout
 from graduate.training.checkpoint import (
     preserve_training_rng, publish_checkpoint, read_checkpoint, restore_training_state,
 )
+from graduate.training.continuation import FrozenPredictor
+from graduate.training.predictor import PredictorHistory
+from graduate.training.readout import bind_readout, label_transition, read_boundary
 from graduate.feedback.requests import check_request_split, read_requests, restore_requests, serialize_requests
 from graduate.online.evaluation import evaluate_checkpoint
 from graduate.serving.engine import load_generator
@@ -50,7 +54,7 @@ def collection_engine(config, event_dir):
             serving["status"] = "active"
             write_json(receipt, serving)
             try:
-                yield generator, serving
+                yield generator
             finally:
                 serving["status"] = "awaiting_shutdown"
                 write_json(receipt, serving)
@@ -94,11 +98,38 @@ def run_online(config):
         prepared_evaluation = restore_requests(progress["evaluation_inputs"])
         active_draft = active_checkpoint
 
+    # Older recoveries embedded full reports. Keep compact event identities;
+    # inputs, canonical references and predictor history stay in recovery.
+    progress["events"] = [{
+        "event": event["event"], "published_draft": event["published_draft"],
+        "result_path": event["result_path"],
+        "predictor_training": ({"history_path": event["predictor_training"]["history_path"]}
+                               if event.get("predictor_training") else None),
+    } for event in progress["events"]]
+    if progress["initial_evaluation"] is not None:
+        previous = progress["initial_evaluation"]
+        progress["initial_evaluation"] = {"references": previous["references"],
+                                          "result_path": previous.get("result_path")}
+
     completed_before = len(progress["events"])
     remaining_events = config.online.events - completed_before
     remaining_requests = len(prepared_requests) - progress["request_offset"]
     if remaining_events < 0 or remaining_requests < remaining_events * config.training.responses_per_event:
         raise ValueError("Not enough requests for the configured remaining events, or event limit precedes recovery.")
+
+    history = None
+    if config.predictor_training is not None:
+        if active_checkpoint is None:
+            history = PredictorHistory(config.objective.predictor)
+        else:
+            history = PredictorHistory.from_dict(recovery["predictor_history"])
+            expected = [f"D{event['event']}" for event in progress["events"]]
+            if (history.initial != config.objective.predictor or history.seed_transitions
+                    or [item["transition"] for item in history.transitions] != expected
+                    or [fit["for_event"] for fit in history.fits] != [event["event"] for event in progress["events"]]):
+                raise ValueError("Predictor history does not match the restored run and completed events.")
+    predictor_parameters = history.candidate if history is not None else config.objective.predictor
+    predictor = FrozenPredictor(predictor_parameters) if predictor_parameters is not None else None
 
     layout = read_feature_layout(config)
     run_dir = config.online.output_dir / datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
@@ -119,7 +150,13 @@ def run_online(config):
     started = time.perf_counter()
     result = {"status": "running", "output_directory": str(run_dir), "events": progress["events"],
               "resumed_from": str(active_checkpoint) if active_checkpoint else None}
-    result["initial_evaluation"] = progress["initial_evaluation"]
+    initial_evaluation = progress["initial_evaluation"]
+    if initial_evaluation is not None:
+        result["initial_evaluation_path"] = initial_evaluation.get("result_path")
+
+    def save_phase(phase):
+        result["phase"] = phase
+        write_json(run_dir / "result.json", result)
 
     for event_index in range(completed_before + 1, config.online.events + 1):
         if progress["request_offset"] == len(prepared_requests):
@@ -127,36 +164,50 @@ def run_online(config):
             break
         event_dir = run_dir / f"event-{event_index:03d}"
         event_dir.mkdir()
+        # Keep one predictor fixed through startup, readouts and this event's
+        # training. The first event uses C+K+PAIR until a valid fit is available.
+        predictor_used = history.version if history is not None else ("imported" if predictor else None)
+        event_config = config
+        if history is not None:
+            event_config = config.model_copy(update={
+                "objective": config.objective.model_copy(update={
+                    "continuation": "adapt" if predictor is not None else "none",
+                    "predictor": history.candidate,
+                }),
+                "predictor_training": None,  # Observation scheduling stays in this loop.
+            })
         serving_config = config.with_draft(active_draft)
-        result.update(phase="serving_startup", current_event=event_index, active_draft=str(active_draft))
-        write_json(run_dir / "progress.json", result)
+        result.update(current_event=event_index, active_draft=str(active_draft))
+        save_phase("serving_startup")
         # One owner for adjacent operations on the same checkpoint. Its context
         # exits before loading feedback or moving any training state onto CUDA.
         with preserve_training_rng():
-            with collection_engine(serving_config, event_dir) as (generator, serving):
+            with collection_engine(serving_config, event_dir) as generator:
                 if progress["initial_evaluation"] is None:
-                    result["phase"] = "initial_evaluation"
-                    write_json(run_dir / "progress.json", result)
-                    progress["initial_evaluation"] = evaluate_checkpoint(
+                    save_phase("initial_evaluation")
+                    initial_evaluation = evaluate_checkpoint(
                         serving_config, prepared_evaluation, run_dir / "evaluation-initial",
                         generator=generator,
                     )
-                    result["initial_evaluation"] = progress["initial_evaluation"]
-                result["phase"] = "collection"
-                write_json(run_dir / "progress.json", result)
+                    result["initial_evaluation_path"] = str(run_dir / "evaluation-initial/result.json")
+                    progress["initial_evaluation"] = {
+                        "result_path": result["initial_evaluation_path"],
+                        "references": json.loads(Path(initial_evaluation["references_path"]).read_text()),
+                    }
+                save_phase("collection")
                 collection = collect_requests(
                     serving_config, prepared_requests[progress["request_offset"]:], event_dir / "collection",
                     generator=generator, feedback_limit=config.training.responses_per_event,
                 )
-        progress["request_offset"] += len(collection["requests"])
+        progress["request_offset"] += collection["consumed_requests"]
         if collection["training_responses"] < config.training.responses_per_event:
             # Preserve the partial pool. Never silently shrink an update event.
-            result.update(status="incomplete_feedback", pending_collection=collection)
+            result.update(status="incomplete_feedback",
+                          pending_collection_path=str(event_dir / "collection/result.json"))
             break
 
         feedback = load_feedback_pool(Path(collection["feedback_manifest"]), layout)
-        result["phase"] = "training"
-        write_json(run_dir / "progress.json", result)
+        save_phase("training")
         activation_started = time.perf_counter()
         if model is None:
             seed_training(config.training.seed)
@@ -171,60 +222,115 @@ def run_online(config):
         if event_index == completed_before + 1:
             # New process, including resume: match A800's disposable compiler
             # startup before measuring or applying the first real update.
-            result["phase"] = "training_startup"
-            write_json(run_dir / "progress.json", result)
-            startup = prepare_training(model, feedback, config)
+            save_phase("training_startup")
+            startup = prepare_training(model, feedback, event_config, predictor)
             startup["peak_cuda_bytes"] = torch.cuda.max_memory_allocated()
             write_json(event_dir / "training_startup.json", startup)
             torch.cuda.reset_peak_memory_stats()
-        result["phase"] = "training"
-        write_json(run_dir / "progress.json", result)
+        observations = None
+        if history is not None:
+            save_phase("predictor_before")
+            observation_dir = event_dir / "predictor"
+            observation_dir.mkdir()
+            bindings = bind_readout(model, feedback, config.predictor_training, event=event_index)
+            write_json(observation_dir / "bindings.json", bindings)
+            before = read_boundary(
+                model, feedback, bindings, observation_dir / "before.json",
+                chunk_blocks=config.training.projection_chunk_blocks, predictor=predictor,
+                collect_features=True,
+            )
+            before["peak_cuda_bytes"] = torch.cuda.max_memory_allocated()
+            torch.cuda.reset_peak_memory_stats()
+        save_phase("training")
         training = train_event(
-            model, optimizer, feedback, config, event_dir / "presentations.jsonl",
+            model, optimizer, feedback, event_config, event_dir / "presentations.jsonl",
+            predictor=predictor,
             starting_optimizer_step=progress["optimizer_steps"],
             starting_presentation=progress["presentations"],
         )
         progress["optimizer_steps"] += training["optimizer_steps"]
         progress["presentations"] += training["presentations"]
         peak_training_bytes = torch.cuda.max_memory_allocated()
+        if history is not None:
+            torch.cuda.reset_peak_memory_stats()
+            save_phase("predictor_after_and_fit")
+            after = read_boundary(
+                model, feedback, bindings, observation_dir / "after.json",
+                chunk_blocks=config.training.projection_chunk_blocks,
+            )
+            after["peak_cuda_bytes"] = torch.cuda.max_memory_allocated()
+            fit = history.add_transition(
+                f"D{event_index}", label_transition(before, after), next_event=event_index,
+                event=event_index, predictor_used=predictor_used,
+                optimizer_steps=training["optimizer_steps"], selected_responses=len(bindings),
+            )
+            history_path = observation_dir / "history.json"
+            write_json(history_path, history.to_dict())
+            observations = {"history_path": str(history_path), "predictor_used": predictor_used,
+                            "next_predictor_version": history.version,
+                            "before_seconds": before["seconds"], "after_seconds": after["seconds"],
+                            "before_peak_cuda_bytes": before["peak_cuda_bytes"],
+                            "after_peak_cuda_bytes": after["peak_cuda_bytes"],
+                            "before_work": before["work"], "after_work": after["work"], "fit": fit}
+            write_json(observation_dir / "result.json", observations)
+            del before, after
+            # The completed labels can affect only the following event.
+            predictor = FrozenPredictor(history.candidate) if history.candidate is not None else None
         del feedback
 
-        result["phase"] = "publication"
-        write_json(run_dir / "progress.json", result)
+        save_phase("publication")
         checkpoint_path = event_dir / "checkpoint"
         event = {
-            "event": event_index, "serving": serving, "collection": collection, "training": training,
+            "event": event_index, "status": "publication_pending",
+            "predictor_event_index": event_index - 1,
+            "predictor_used": predictor_used,
+            "training_objective": event_config.objective.continuation,
+            "serving_path": str(event_dir / "serving.json"),
+            "collection_path": str(event_dir / "collection/result.json"), "training": training,
             "draft_used_for_collection": str(serving_config.models.draft),
             "published_draft": str(checkpoint_path), "result_path": str(event_dir / "result.json"),
             "training_activation_seconds": training_activation_seconds,
-            "training_startup": startup,
+            "training_startup_path": str(event_dir / "training_startup.json") if startup else None,
+            "predictor_training_path": str(observation_dir / "result.json") if observations else None,
             "peak_training_cuda_bytes": peak_training_bytes,
             "cumulative_presentations": progress["presentations"],
             "cumulative_optimizer_steps": progress["optimizer_steps"],
+            "publication_and_offload_seconds": None,
         }
-        progress["events"].append(event)
+        # Recovery points here, so persist completed work before committing it.
+        # A crash during publication leaves the cost explicitly unknown.
+        write_json(event_dir / "result.json", event)
+        progress["events"].append({
+            "event": event_index, "published_draft": str(checkpoint_path),
+            "result_path": event["result_path"],
+            "predictor_training": {"history_path": str(history_path)} if observations else None,
+        })
         publication_started = time.perf_counter()
         with preserve_training_rng():
             move_training_state(model, optimizer, "cpu")
             gc.collect()
             torch.cuda.empty_cache()
-            active_checkpoint = publish_checkpoint(model, optimizer, config, progress, checkpoint_path)
+            active_checkpoint = publish_checkpoint(
+                model, optimizer, config, progress, checkpoint_path,
+                predictor_history=history.to_dict() if history is not None else None,
+            )
         active_draft = active_checkpoint
         event["publication_and_offload_seconds"] = time.perf_counter() - publication_started
+        event["status"] = "completed"
         write_json(event_dir / "result.json", event)
-        write_json(run_dir / "progress.json", result)
+        write_json(run_dir / "result.json", result)
         print(f"Event {event_index} complete: {progress['optimizer_steps']} cumulative AdamW steps; "
               f"checkpoint {active_checkpoint}", flush=True)
     else:
         # Evaluation uses only tokens/traces: no capture, feedback packets or updates.
-        result["phase"] = "final_evaluation"
-        write_json(run_dir / "progress.json", result)
+        save_phase("final_evaluation")
         final_config = config.with_draft(active_draft)
         with preserve_training_rng():
-            result["final_evaluation"] = evaluate_checkpoint(
+            evaluate_checkpoint(
                 final_config, prepared_evaluation, run_dir / "evaluation-final",
                 references=progress["initial_evaluation"]["references"],
             )
+        result["final_evaluation_path"] = str(run_dir / "evaluation-final/result.json")
         result["status"] = "online_completed"
 
     result.update(
@@ -238,5 +344,4 @@ def run_online(config):
         recovery=str(active_checkpoint) if active_checkpoint else None,
     )
     write_json(run_dir / "result.json", result)
-    write_json(run_dir / "progress.json", result)
     return result

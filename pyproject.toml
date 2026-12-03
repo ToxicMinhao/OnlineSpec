@@ -15,6 +15,7 @@ training = [
     "transformers==5.12.1",
     "safetensors==0.8.0",
     "numpy==2.3.5",
+    "scipy==1.18.1",
     "sglang==0.5.18",
     # Author implementation of the DFlash model, anchor sampling and attention.
     "specforge @ git+https://github.com/sgl-project/SpecForge.git@1839aae30003e3573d00979eb1edd57347b3578c",
@@ -28,3 +29,4 @@ graduate = "graduate.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+

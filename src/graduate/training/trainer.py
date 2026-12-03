@@ -26,7 +26,7 @@ def make_optimizer(model, settings):
     )
 
 
-def prepare_training(model, feedback, config):
+def prepare_training(model, feedback, config, predictor):
     """Warm compiled backward on two responses, without taking an AdamW step.
 
     Match the A800 startup policy before the first update in a new process.
@@ -51,7 +51,7 @@ def prepare_training(model, feedback, config):
                 loss, metrics = response_loss(
                     blocks.hidden, blocks.teacher_hidden, blocks.labels, blocks.weights,
                     model.lm_head, response.stop_token_ids, config.objective,
-                    config.training.projection_chunk_blocks,
+                    config.training.projection_chunk_blocks, predictor,
                 )
                 (loss / config.training.accumulation_steps).backward()
                 backwards += 1
@@ -69,7 +69,7 @@ def prepare_training(model, feedback, config):
             "seconds": time.perf_counter() - started}
 
 
-def train_event(model, optimizer, feedback, config, log_path, *,
+def train_event(model, optimizer, feedback, config, log_path, *, predictor,
                 starting_optimizer_step=0, starting_presentation=0):
     """Train the supplied model in place; publication is a separate later step.
 
@@ -105,7 +105,7 @@ def train_event(model, optimizer, feedback, config, log_path, *,
                 loss, metrics = response_loss(
                     blocks.hidden, blocks.teacher_hidden, blocks.labels, blocks.weights,
                     model.lm_head, response.stop_token_ids, config.objective,
-                    settings.projection_chunk_blocks,
+                    settings.projection_chunk_blocks, predictor,
                 )
                 # Mean of response losses, not one mean over pooled token weights.
                 (loss / settings.accumulation_steps).backward()

@@ -133,4 +133,3 @@ class FeedbackCapture:
                 os.link(temporary, path)
             finally:
                 temporary.unlink(missing_ok=True)
-        return binding

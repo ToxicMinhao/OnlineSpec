@@ -1,4 +1,4 @@
-"""C + K+ + PAIR + TAIL, adapted from the frozen DFlash-Online implementation.
+"""C + K+ + PAIR with optional TAIL or COMMON_SCORE ADAPT continuation credit.
 
 Native forward KL stays BF16. PAIR, detached allocation and response sums use
 FP32. Only correct prefixes and their first errors receive direct loss.
@@ -11,6 +11,26 @@ import torch.nn.functional as F
 from torch.utils.checkpoint import checkpoint
 
 from graduate.config.settings import ObjectiveSettings
+from graduate.training.continuation import continuation_scores
+
+
+@torch.no_grad()
+def proposal_masks(proposals, labels, weights, stop_token_ids):
+    """Share native validity and first-error selection with predictor readouts."""
+    matches = proposals == labels
+    terminal = torch.zeros_like(labels, dtype=torch.bool)
+    for token_id in stop_token_ids:
+        terminal |= labels == token_id
+    terminal_indicators = terminal.long()
+    after_terminal = terminal_indicators.cumsum(-1) - terminal_indicators > 0
+    available = (weights > 0) & ~after_terminal
+    valid = torch.zeros_like(available)
+    valid[..., 1:] = available[..., 1:].long().cumprod(-1).bool()
+    errors = valid & ~matches
+    error_indicators = errors.long()
+    earlier_errors = error_indicators.cumsum(-1) - error_indicators
+    selected = valid & (earlier_errors == 0)
+    return valid, matches, selected, selected & errors, selected & matches
 
 
 class ResponseTerms(NamedTuple):
@@ -32,6 +52,9 @@ class ResponseTerms(NamedTuple):
     matched_score_weight: torch.Tensor
     matched_score_kl: torch.Tensor
     matched_score_pair: torch.Tensor
+    unmatched_score_weight: torch.Tensor
+    unmatched_score_kl: torch.Tensor
+    unmatched_score_pair: torch.Tensor
     pair_roundoff_clamps: torch.Tensor
     repair_count: torch.Tensor
     validity: torch.Tensor  # Detached PAIR/TAIL checks; inspected once per response.
@@ -131,12 +154,14 @@ def _continuation_scores(logits, labels, valid, first_error):
 
 
 def compute_chunk(draft_logits, teacher_logits, labels, weights, stop_token_ids,
-                  settings: ObjectiveSettings) -> ResponseTerms:
+                  settings: ObjectiveSettings, predictor=None) -> ResponseTerms:
     """Consume [1, blocks, slots, vocabulary] logits and [1, blocks, slots] labels.
 
     Slot zero is the known seed. Weights already include response bounds and
     the native position decay. Nothing here samples anchors or shifts labels.
     """
+    if settings.continuation == "adapt" and predictor is None:
+        raise ValueError("ADAPT loss requires an active predictor; use continuation='none' before fitting.")
     draft_logits = draft_logits.to(torch.bfloat16)
     teacher_logits = teacher_logits.detach().to(torch.bfloat16)
     teacher_probability = F.softmax(teacher_logits, dim=-1)
@@ -147,25 +172,9 @@ def compute_chunk(draft_logits, teacher_logits, labels, weights, stop_token_ids,
         # These coefficients also appear outside no_grad in the loss reduction.
         base_weights = weights.detach().float()
         proposals = draft_logits.argmax(-1)
-        matches = proposals == labels
-
-        # Keep consecutive proposals after the seed, through canonical EOS.
-        terminal = torch.zeros_like(labels, dtype=torch.bool)
-        for token_id in stop_token_ids:
-            terminal |= labels == token_id
-        terminal_indicators = terminal.long()
-        after_terminal = terminal_indicators.cumsum(-1) - terminal_indicators > 0
-        available = (base_weights > 0) & ~after_terminal
-        valid = torch.zeros_like(available)
-        valid[..., 1:] = available[..., 1:].long().cumprod(-1).bool()
-
-        # K selects the correct prefix AND its first error. C uses only the prefix.
-        errors = valid & ~matches
-        error_indicators = errors.long()
-        earlier_errors = error_indicators.cumsum(-1) - error_indicators
-        selected = valid & (earlier_errors == 0)
-        first_error = selected & errors
-        prefix = selected & matches
+        valid, matches, selected, first_error, prefix = proposal_masks(
+            proposals, labels, base_weights, stop_token_ids,
+        )
         selected_weights = base_weights * selected
 
         # K+ prioritizes first errors followed by a valid, already-correct token.
@@ -181,11 +190,20 @@ def compute_chunk(draft_logits, teacher_logits, labels, weights, stop_token_ids,
         allocated_weights = _prefix_weights(canonical_probability, base_weights, valid, prefix, settings)
         changed_positions = ((allocated_weights != base_weights) & prefix).sum().float()
 
-        scores, margins_finite = _continuation_scores(draft_logits, labels, valid, first_error)
+        if settings.continuation == "adapt":
+            scores, continuation_valid = continuation_scores(
+                draft_logits, labels, valid, first_error, predictor, matches=matches,
+            )
+        elif settings.continuation == "none":
+            scores = torch.zeros_like(base_weights[..., 0])
+            continuation_valid = torch.ones((), dtype=torch.bool, device=labels.device)
+        else:
+            scores, continuation_valid = _continuation_scores(draft_logits, labels, valid, first_error)
         repair_scores = scores.unsqueeze(-1).expand_as(weights)[first_error]
         repair_weights = base_weights[first_error]
         high_repairs = successor_matches[first_error]
-        weighted_scores = repair_weights * high_repairs * repair_scores
+        high_weighted_scores = repair_weights * high_repairs * repair_scores
+        low_weighted_scores = repair_weights * ~high_repairs * repair_scores
 
     pair_loss, roundoff_clamps, pair_validity = _repair_pair_loss(
         draft_logits, teacher_logits, labels, proposals, first_error,
@@ -202,22 +220,28 @@ def compute_chunk(draft_logits, teacher_logits, labels, weights, stop_token_ids,
         changed_prefix_positions=changed_positions,
         unmatched_pair_numerator=weighted_pair_loss[~high_repairs].sum(),
         matched_pair_numerator=weighted_pair_loss[high_repairs].sum(),
-        matched_score_weight=weighted_scores.sum(),
-        matched_score_kl=(weighted_scores * token_loss[first_error]).sum(),
-        matched_score_pair=(weighted_scores * pair_loss).sum(),
+        matched_score_weight=high_weighted_scores.sum(),
+        # Keep separate BF16 KL gathers for HIGH/LOW backward branches; sharing
+        # their intermediate can change gradient accumulation rounding.
+        matched_score_kl=(high_weighted_scores * token_loss[first_error]).sum(),
+        matched_score_pair=(high_weighted_scores * pair_loss).sum(),
+        unmatched_score_weight=low_weighted_scores.sum(),
+        unmatched_score_kl=(low_weighted_scores * token_loss[first_error]).sum(),
+        unmatched_score_pair=(low_weighted_scores * pair_loss).sum(),
         pair_roundoff_clamps=roundoff_clamps,
         repair_count=first_error.sum().float(),
-        validity=torch.cat((margins_finite.reshape(1), pair_validity)),
+        validity=torch.cat((continuation_valid.reshape(1), pair_validity)),
         high_scores=repair_scores[high_repairs],
     )
 
 
 def reduce_response(terms: ResponseTerms, settings: ObjectiveSettings):
-    """Assemble K+ → C → PAIR → TAIL, then normalize once for this response."""
+    """Build the native loss, replace repair allocation, then normalize once."""
     # Keep checks on-device across chunks (and checkpoint recomputation). One
     # small transfer rejects invalid data before backward or an optimizer step.
     errors = (
-        "TAIL received nonfinite continuation margins",
+        ("ADAPT received nonfinite margins or out-of-bounds continuation scores"
+         if settings.continuation == "adapt" else "TAIL received nonfinite continuation margins"),
         "PAIR received nonfinite selected logits",
         "PAIR target mass is nonfinite or exceeds one beyond FP32 roundoff",
         "PAIR produced nonfinite loss",
@@ -254,9 +278,33 @@ def reduce_response(terms: ResponseTerms, settings: ObjectiveSettings):
         numerator = numerator + pair_numerator
 
     tail_delta = matched_weight.new_zeros(())
-    tail_active = (bool(unmatched_weight > 0) and terms.high_scores.numel() > 1
+    common_delta = matched_weight.new_zeros(())
+    repair_budget = unmatched_weight + matched_weight
+    common_active = settings.continuation == "adapt" and bool(repair_budget > 0)
+    tail_active = (settings.continuation == "tail"
+                   and bool(unmatched_weight > 0) and terms.high_scores.numel() > 1
                    and not bool((terms.high_scores == terms.high_scores[0]).all()))
-    if tail_active:
+    if common_active:
+        weighted_score = terms.matched_score_weight + terms.unmatched_score_weight
+        scale = 0.5 * repair_budget / (repair_budget + weighted_score)
+        common_base = 0.5 + scale
+        # Replace native LOW/HIGH coefficients by beta * (common_base + scale*u).
+        # Keep the executed factorization: regrouping BF16 loss paths changes
+        # backward rounding. C and the original denominator are unchanged.
+        common_delta = (
+            (common_base - unmatched_multiplier)
+            * (terms.unmatched_successor_numerator + terms.unmatched_pair_numerator)
+            + (common_base - matched_multiplier)
+            * (terms.matched_successor_numerator + terms.matched_pair_numerator)
+            + scale * (
+                (terms.unmatched_score_kl + terms.unmatched_score_pair)
+                + (terms.matched_score_kl + terms.matched_score_pair)
+            )
+        )
+        # Even equal/zero scores replace the old mixed-pool binary HIGH bonus.
+        # A zero-valued delta can still carry a nonzero derivative.
+        numerator = numerator + common_delta
+    elif tail_active:
         fraction = matched_weight / (unmatched_weight + matched_weight)
         native_high_increase = 0.5 * (1 - fraction) / (1 + fraction)
         kappa = torch.minimum(native_high_increase, 0.5 - native_high_increase)
@@ -285,12 +333,14 @@ def reduce_response(terms: ResponseTerms, settings: ObjectiveSettings):
         "repair_positions": terms.repair_count.detach(),
         "tail_delta": tail_delta.detach(),
         "tail_active": matched_weight.new_tensor(float(tail_active)),
+        "common_delta": common_delta.detach(),
+        "common_applied": matched_weight.new_tensor(float(common_active)),
     }
     return loss, metrics
 
 
 def response_loss(draft_hidden, teacher_hidden, labels, weights, lm_head,
-                  stop_token_ids, settings: ObjectiveSettings, chunk_blocks: int):
+                  stop_token_ids, settings: ObjectiveSettings, chunk_blocks: int, predictor=None):
     """Project [1, blocks, slots, hidden] tensors in bounded checkpointed chunks."""
     def project_chunk(hidden, target_hidden, target_ids, position_weights):
         # compute_chunk owns the BF16 loss boundary; the native head is frozen.
@@ -298,7 +348,7 @@ def response_loss(draft_hidden, teacher_hidden, labels, weights, lm_head,
         with torch.no_grad():
             teacher_logits = lm_head(target_hidden)
         return compute_chunk(draft_logits, teacher_logits, target_ids, position_weights,
-                             stop_token_ids, settings)
+                             stop_token_ids, settings, predictor)
 
     totals = None
     for start in range(0, draft_hidden.shape[1], chunk_blocks):

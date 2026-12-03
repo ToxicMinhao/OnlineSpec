@@ -34,6 +34,7 @@ class SavedFeedback:
         self.generator = generator
 
     def save(self, record, path):
+        """Save the feature packet and include preparation in peak memory."""
         generator = self.generator
         if generator._pending_feedback is not self:
             raise RuntimeError("This feedback capture has already been saved or closed.")
@@ -42,7 +43,7 @@ class SavedFeedback:
             "graduate_save_feedback", record=record.model_dump(mode="json"),
             outputfile=str(path),
         )
-        preparation = json.loads(path.with_suffix(".json").read_text())
+        preparation = json.loads(path.with_name("preparation.json").read_text())
         generator.peak_cuda_bytes = max(generator.peak_cuda_bytes, preparation["peak_cuda_bytes"])
         generator._pending_feedback = None
 
@@ -125,7 +126,8 @@ class SGLangGenerator:
 
 def load_generator(config, control_dir):
     """Start one native serving worker; no training or dependency installation."""
-    if version("sglang") != SGLANG_VERSION:
+    sglang_version = version("sglang")
+    if sglang_version != SGLANG_VERSION:
         raise ValueError(f"The local capture hooks require SGLang {SGLANG_VERSION}.")
     serving = config.serving
     target = json.loads((config.models.target / "config.json").read_text())
@@ -215,7 +217,7 @@ def load_generator(config, control_dir):
     max_total_tokens = serving.context_limit + serving.block_size * serving.cuda_graph_max_batch_size
     runtime = {
         "backend": "sglang_fa3", "capture_backend": CAPTURE_BACKEND,
-        "sglang_version": version("sglang"), "sglang_kernel_version": version("sglang-kernel"),
+        "sglang_version": sglang_version, "sglang_kernel_version": version("sglang-kernel"),
         "torch_version": version("torch"), "transformers_version": version("transformers"),
         "engine_source_file": inspect.getfile(Engine), "cuda_home": compiler_home,
         "memory_fraction": serving.memory_fraction, "max_total_tokens": max_total_tokens,

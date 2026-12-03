@@ -41,6 +41,8 @@ def collect_requests(config, prepared_requests, run_dir, *, generator, feedback_
     })
     stop_ids = generator.stop_token_ids
     manifest, outcomes = [], []
+    write_json(run_dir / "outcomes.json", outcomes)
+    write_json(run_dir / "manifest.json", manifest)
     for index, (request, prompt) in enumerate(prepared_requests):
         request_dir = run_dir / f"{index:04d}"
         request_dir.mkdir()
@@ -55,7 +57,6 @@ def collect_requests(config, prepared_requests, run_dir, *, generator, feedback_
             "prefill_forwards": generated.prefill_forwards,
             "runtime": generator.runtime, "collection_seconds": collection_seconds,
         })
-        eligible = len(generated.response_ids) > 1
         preparation_started = time.perf_counter()
         record = ResponseRecord(
             record_id=f"{session}:{request.record_id}", session_id=session,
@@ -65,6 +66,7 @@ def collect_requests(config, prepared_requests, run_dir, *, generator, feedback_
             max_new_tokens=config.serving.max_new_tokens,
             metadata={"request_id": request.record_id, "runtime": generator.runtime},
         )
+        eligible = record.eligible_anchor_count > 0
         response_path, features_path = request_dir / "response.json", request_dir / "features.pt"
         write_json(response_path, record.model_dump(mode="json"))
         generated.capture.save(record, features_path)
@@ -77,9 +79,8 @@ def collect_requests(config, prepared_requests, run_dir, *, generator, feedback_
             "accepted_draft_tokens": sum(row["accepted_draft_tokens"] for row in generated.trace),
             "training_eligible": eligible,
             "status": "saved" if eligible else "no_training_anchors",
-            "prefill_forwards": generated.prefill_forwards, "verification_forwards": len(generated.trace),
-            "terminal_feature_forwards": 1,
-            "terminal_feature_input_rows": len(prompt) + len(generated.response_ids),
+            "generation_path": str(request_dir / "generation.json"),
+            "preparation_path": str(request_dir / "preparation.json"),
             "feedback_preparation_seconds": time.perf_counter() - preparation_started,
             "collection_seconds": collection_seconds,
         })
@@ -90,7 +91,8 @@ def collect_requests(config, prepared_requests, run_dir, *, generator, feedback_
             break
 
     result = {
-        "status": "collection_completed", "requests": outcomes,
+        "status": "collection_completed", "consumed_requests": len(outcomes),
+        "outcomes_path": str(run_dir / "outcomes.json"),
         "training_responses": len(manifest), "feedback_manifest": str(run_dir / "manifest.json"),
         "output_directory": str(run_dir),
         "engine_ownership": "caller; startup and shutdown recorded by online loop",

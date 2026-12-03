@@ -272,13 +272,12 @@ def graduate_save_feedback(self, record, outputfile):
             auxiliary, teacher = _cpu_pair(auxiliary, teacher, len(tokens),
                                            selected_rows=slice(-1, None))
             _ACTIVE.feedback.final_token(tokens[-1], auxiliary, teacher)
-        binding = _ACTIVE.feedback.save(response, Path(outputfile))
-        receipt = {"label_binding": binding, "terminal_forward_count": 1,
+        _ACTIVE.feedback.save(response, Path(outputfile))
+        receipt = {"terminal_forward_count": 1,
                    "terminal_input_rows": len(tokens), "retained_terminal_rows": 1,
                    "peak_cuda_bytes": torch.cuda.max_memory_allocated(),
-                   "teacher_preparation_seconds": time.perf_counter() - started,
-                   "final_feature_logits_used_for_labels": False}
-        write_json(Path(outputfile).with_suffix(".json"), receipt)
+                   "teacher_preparation_seconds": time.perf_counter() - started}
+        write_json(Path(outputfile).with_name("preparation.json"), receipt)
     finally:
         # The synthetic forward is outside scheduler request ownership. Clear its
         # allocations even on failure, while the scheduler is demonstrably idle.
