@@ -1,5 +1,8 @@
 """CPU-only passive-hook fixtures; also discoverable by pytest."""
 
+import ast
+from enum import IntEnum, auto
+from importlib.metadata import distribution
 import inspect
 import json
 from pathlib import Path
@@ -18,7 +21,11 @@ class Mode:
         self.prefill = prefill
 
     def is_extend(self):
-        return self.prefill
+        # SGLang 0.5.18 includes TARGET_VERIFY in its broad extend category.
+        return True
+
+    def is_target_verify(self):
+        return not self.prefill
 
     def __str__(self):
         return "EXTEND" if self.prefill else "TARGET_VERIFY"
@@ -88,6 +95,28 @@ class PassiveCaptureTests(unittest.TestCase):
         self.assertEqual(diagnostic.logit_positions([4, 5, 6], 3), [4, 5, 6])
         with self.assertRaises(ValueError):
             diagnostic.logit_positions([4, 5, 6], 2)
+
+    def test_installed_native_verify_enum_is_extend_and_still_captured(self):
+        # Evaluate the installed enum's exact source without importing SGLang's
+        # GPU runtime. This checks the dependency semantics the fixture models.
+        package = distribution("sglang")
+        self.assertEqual(package.version, "0.5.18")
+        source = package.locate_file("sglang/srt/model_executor/forward_batch_info.py")
+        node = next(node for node in ast.parse(source.read_text()).body
+                    if isinstance(node, ast.ClassDef) and node.name == "ForwardMode")
+        namespace = {"IntEnum": IntEnum, "auto": auto}
+        exec(compile(ast.Module(body=[node], type_ignores=[]), str(source), "exec"), namespace)
+        mode = namespace["ForwardMode"]
+        self.assertTrue(mode.TARGET_VERIFY.is_extend())
+        self.assertTrue(mode.TARGET_VERIFY.is_target_verify())
+        self.assertFalse(mode.EXTEND.is_target_verify())
+        request = batch()
+        request.forward_mode = mode.TARGET_VERIFY
+        self.observer.arm(self.root)
+        with patch("graduate.serving.capture._ACTIVE", object()):
+            self.observer.observe_target(request, output())
+        self.assertEqual(len(self.observer.rows), 1)
+        self.assertEqual(self.observer.rows[0]["position"], 1450)
 
     def test_forward_result_tensor_and_rng_are_unchanged(self):
         Runner, Decode, Prefill = native_classes()

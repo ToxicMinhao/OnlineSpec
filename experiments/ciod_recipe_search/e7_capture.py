@@ -83,7 +83,7 @@ class Observer:
 
     def observe_target(self, batch, output):
         """Copy every matching existing row, including uncommitted hypotheses."""
-        if not self.armed or self.phase() != "request" or batch.forward_mode.is_extend():
+        if not self.armed or self.phase() != "request" or not batch.forward_mode.is_target_verify():
             return
         import torch
 
