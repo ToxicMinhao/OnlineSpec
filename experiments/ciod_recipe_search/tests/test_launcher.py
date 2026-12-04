@@ -20,6 +20,9 @@ class LauncherTests(unittest.TestCase):
         self.assertEqual(Path(sys.prefix), selected)
         self.assertEqual(os.environ["CUDA_HOME"], str(cuda))
         self.assertEqual(os.environ["CUDA_PATH"], str(cuda))
+        self.assertEqual(os.environ["NVCC_CCBIN"], os.environ["CXX"])
+        self.assertEqual(os.environ["SGLANG_JIT_CACHE_DIR"],
+                         "/data/sources/minhao/.cache/sglang/jit")
         self.assertIn(f'exec {selected}/bin/python "$@"', wrapper.read_text())
         tools = {
             "python": selected / "bin/python",

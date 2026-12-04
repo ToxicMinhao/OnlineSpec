@@ -9,6 +9,10 @@ export CUDA_PATH="$CUDA_HOME"
 export PATH="$CUDA_HOME/bin:/data/conda_envs/minhao/dflash_specforge_20261022/bin:/data/conda_envs/minhao/dflash_tree_qualification_v2/bin:$PATH"
 export CC=/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-gcc
 export CXX=/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-g++
+# NVCC does not inherit the host compiler from CC/CXX.
+export NVCC_CCBIN="$CXX"
+# SGLang's newer JIT cache is separate from its general cache.
+export SGLANG_JIT_CACHE_DIR=/data/sources/minhao/.cache/sglang/jit
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
 export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 export PYTHONUNBUFFERED=1
