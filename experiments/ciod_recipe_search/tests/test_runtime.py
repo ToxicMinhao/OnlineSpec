@@ -266,16 +266,46 @@ class RuntimeTests(unittest.TestCase):
         config = self.workflow_fixture(events=4)
         report = {"status": "completed", "records_path": "final-records.json"}
         observer_calls = []
+        completed = {"4": ["retained/raw/0000-01.json"]}
         with patch("graduate.online.workflow.evaluate_checkpoint", return_value=report) as evaluate, \
                 patch("graduate.online.workflow.collection_engine") as collect:
-            result = run_online(config, event_observer=lambda **kwargs: observer_calls.append(kwargs))
+            result = run_online(config, event_observer=lambda **kwargs: observer_calls.append(kwargs),
+                                reference_policy="record", completed_evaluation_records=completed)
         evaluate.assert_called_once()
+        self.assertEqual(evaluate.call_args.kwargs["reference_policy"], "record")
+        self.assertEqual(evaluate.call_args.kwargs["completed_records"], completed["4"])
         collect.assert_not_called()
         self.assertEqual(len(observer_calls), 1)
         self.assertEqual(observer_calls[0]["event"], 4)
         self.assertIsNone(observer_calls[0]["generator"])
         self.assertEqual(observer_calls[0]["evaluation"], report)
         self.assertEqual(result["executed_events"], 0)
+        self.assertEqual(result["reference_policy"], "record")
+        self.assertNotIn("reference_policy", read_checkpoint(self.parent, config)["configuration"])
+
+    def test_initial_evaluation_receives_reference_policy_and_preserves_reference_binding(self):
+        config = self.workflow_fixture()
+        recovery = read_checkpoint(self.parent, config)
+        recovery["progress"]["initial_evaluation"] = None
+        reference_path = self.root / "initial-references.json"
+        reference_path.write_text(json.dumps(self.references))
+        report = {"status": "completed", "references_path": str(reference_path)}
+
+        @contextmanager
+        def engine(*_):
+            yield object()
+
+        with patch("graduate.online.workflow.read_checkpoint", return_value=recovery), \
+                patch("graduate.online.workflow.collection_engine", engine), \
+                patch("graduate.online.workflow.evaluate_checkpoint", return_value=report) as evaluate, \
+                patch("graduate.online.workflow.collect_requests", return_value={
+                    "consumed_requests": 0, "training_responses": 0,
+                }):
+            run_online(config, initial_references=self.references, reference_policy="record")
+        evaluate.assert_called_once()
+        self.assertEqual(evaluate.call_args.kwargs["reference_policy"], "record")
+        self.assertEqual(evaluate.call_args.kwargs["references"], self.references)
+        self.assertEqual(self.references["dev"]["response_ids"], [20, 2])
 
     def test_observer_failure_restores_rng_and_prevents_collection(self):
         config = self.workflow_fixture()

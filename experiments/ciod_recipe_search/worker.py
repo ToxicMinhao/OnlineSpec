@@ -47,9 +47,16 @@ def check_completed_event(event, config):
 class DevelopmentObserver:
     """Measure a published boundary using the engine needed for the next pool."""
 
-    def __init__(self, root, trial, *, include_parent=False):
+    def __init__(self, root, trial, *, include_parent=False, reference_policy="exact", completed_probes=None):
         self.root, self.trial = Path(root), trial
         self.include_parent = include_parent
+        self.reference_policy = reference_policy
+        self.completed_probes = completed_probes or {}
+        if not isinstance(self.completed_probes, dict) or any(
+                not isinstance(event, str) or not event.isdecimal() or int(event) < 1
+                or not isinstance(paths, list) or any(not isinstance(path, str) for path in paths)
+                for event, paths in self.completed_probes.items()):
+            raise ValueError("Completed probes must map event numbers to explicit raw-record path lists.")
 
     def __call__(self, *, event, config, requests, destination, generator,
                  references, evaluation):
@@ -67,6 +74,8 @@ class DevelopmentObserver:
         if evaluation is None:
             evaluation = evaluate_checkpoint(
                 config, requests, destination, references=references, generator=generator,
+                reference_policy=self.reference_policy,
+                completed_records=self.completed_probes.get(str(event)),
             )
             result_path = destination / "result.json"
         else:
@@ -76,6 +85,9 @@ class DevelopmentObserver:
         write_json(receipt, {"trial": self.trial, "event": event,
                             "checkpoint": str(config.models.draft),
                             "evaluation": str(result_path), "extra_generation_warmups": 0,
+                            "reference_policy": evaluation.get("reference_policy", "exact"),
+                            "reused_executions": evaluation.get("reused_executions", 0),
+                            "new_executions": evaluation.get("new_executions", evaluation.get("valid_executions")),
                             "training_check": training_check})
 
 
@@ -89,8 +101,14 @@ def train(arguments):
         "output_dir": arguments.output_directory or config.online.output_dir,
     })})
     references = read_json(arguments.references) if arguments.references else None
+    reference_policy = getattr(arguments, "reference_policy", "exact")
+    completed_probes_path = getattr(arguments, "completed_probes", None)
+    completed_probes = read_json(completed_probes_path) if completed_probes_path else None
+    if completed_probes is not None and not arguments.observe:
+        raise ValueError("Completed probe reuse requires an enabled development observer.")
     observer = (DevelopmentObserver(arguments.root, arguments.trial,
-                                    include_parent=arguments.observe_parent)
+                                    include_parent=arguments.observe_parent,
+                                    reference_policy=reference_policy, completed_probes=completed_probes)
                 if arguments.observe else None)
     phase_guard = None
     if getattr(arguments, "phase_directory", None) is not None:
@@ -101,7 +119,8 @@ def train(arguments):
             training_slots_per_gpu=arguments.training_slots,
         )
     result = run_online(config, recipe_fork=arguments.fork, event_observer=observer,
-                        initial_references=references, phase_guard=phase_guard)
+                        initial_references=references, phase_guard=phase_guard,
+                        reference_policy=reference_policy, completed_evaluation_records=completed_probes)
     if result["status"] != "online_completed":
         raise RuntimeError(f"Training stopped before its declared endpoint: {result['status']}")
     return result
@@ -110,7 +129,9 @@ def train(arguments):
 def evaluate(arguments):
     from graduate.feedback.collection import prepare_requests
     from graduate.feedback.requests import read_requests
-    from graduate.online.evaluation import evaluate_checkpoint
+    from graduate.online.evaluation import (
+        check_reference_policy, compare_reference, evaluate_checkpoint, reference_input_errors,
+    )
     from graduate.serving.engine import load_generator
     from graduate.training.checkpoint import preserve_training_rng
 
@@ -120,30 +141,60 @@ def evaluate(arguments):
     })})
     prepared = prepare_requests(config, read_requests(arguments.panel, role="evaluation"))
     references = read_json(arguments.references) if arguments.references else None
+    reference_policy = getattr(arguments, "reference_policy", "exact")
+    check_reference_policy(reference_policy)
+    if references is not None:
+        errors = reference_input_errors(prepared, references)
+        if errors:
+            raise ValueError(" ".join(errors))
     output = arguments.receipt.parent / "evaluation"
     loading_started = time.perf_counter()
     with preserve_training_rng():
         with load_generator(config, arguments.receipt.parent / "native") as generator:
             loading_seconds = time.perf_counter() - loading_started
             warmups = []
+            write_json(arguments.receipt.parent / "warmups.json", warmups)
             for request, prompt in prepared[:arguments.warmups]:
                 started = time.perf_counter()
                 generated = generator.generate(prompt, capture=False)
-                row = {"record_id": request.record_id, "response_ids": generated.response_ids,
+                row = {"record_id": request.record_id, "prompt_ids": prompt,
+                       "checkpoint": str(config.models.draft),
+                       "response_ids": generated.response_ids,
                        "finish_reason": generated.finish_reason,
+                       "trace": generated.trace, "output_tokens": len(generated.response_ids),
+                       "verification_calls": len(generated.trace),
+                       "accepted_draft_tokens": sum(block["accepted_draft_tokens"] for block in generated.trace),
+                       "committed_progress": sum(block["committed_progress"] for block in generated.trace),
                        "native_generation_seconds": generated.native_generation_seconds,
                        "outer_seconds": time.perf_counter() - started}
                 warmups.append(row)
                 write_json(arguments.receipt.parent / "warmups.json", warmups)
-                if references is not None:
-                    reference = references[request.record_id]
-                    if (row["response_ids"] != reference["response_ids"]
-                            or row["finish_reason"] != reference["finish_reason"]):
-                        raise ValueError("Warmup output differs from the common canonical reference.")
+                row.update(compare_reference(
+                    row["response_ids"], row["finish_reason"],
+                    references[request.record_id] if references is not None else None,
+                    reference_policy=reference_policy,
+                ))
+                row["valid"] = not row["validation_errors"]
+                write_json(arguments.receipt.parent / "warmups.json", warmups)
+                if row["validation_errors"]:
+                    raise ValueError("Warmup: " + " ".join(row["validation_errors"]))
             result = evaluate_checkpoint(config, prepared, output,
-                                         references=references, generator=generator)
+                                         references=references, generator=generator,
+                                         reference_policy=reference_policy)
+            measured = {row["record_id"]: row for row in read_json(result["records_path"])}
+            for row in warmups:
+                timed = read_json(measured[row["record_id"]]["raw_path"])
+                if (row["response_ids"] != timed["response_ids"]
+                        or row["finish_reason"] != timed["finish_reason"]):
+                    row["valid"] = False
+                    row["validation_errors"].append("Warmup output differs from the timed output of this checkpoint.")
+            write_json(arguments.receipt.parent / "warmups.json", warmups)
+            if any(not row["valid"] for row in warmups):
+                raise ValueError("Warmup output differs from the timed output of this checkpoint.")
     return {"evaluation": str(output / "result.json"), "result": result,
-            "loading_seconds": loading_seconds, "warmup_executions": len(warmups)}
+            "loading_seconds": loading_seconds, "warmup_executions": len(warmups),
+            "warmups_path": str(arguments.receipt.parent / "warmups.json"),
+            "reference_policy": reference_policy}
 
 
 def main():
@@ -161,6 +212,9 @@ def main():
     parser.add_argument("--observe-parent", action="store_true",
                         help="Qualification only: exercise the E4 observer before the first update.")
     parser.add_argument("--references", type=Path)
+    parser.add_argument("--reference-policy", choices=("exact", "record"), default="exact")
+    parser.add_argument("--completed-probes", type=Path,
+                        help="Explicit event-to-raw-path lists for audited partial-probe reuse")
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--panel", type=Path)
     parser.add_argument("--warmups", type=int, default=0)

@@ -116,6 +116,7 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(run.call_args.kwargs["recipe_fork"], parent)
         self.assertEqual(run.call_args.kwargs["initial_references"], self.references)
         self.assertTrue(run.call_args.kwargs["event_observer"].include_parent)
+        self.assertEqual(run.call_args.kwargs["reference_policy"], "exact")
         self.assertEqual(self.config.online.events, 12)
 
     def test_ordinary_resume_stays_separate_and_incomplete_training_fails(self):
@@ -127,6 +128,26 @@ class WorkerTests(unittest.TestCase):
         self.assertEqual(run.call_args.args[0].online.resume_from, resume)
         self.assertIsNone(run.call_args.kwargs["recipe_fork"])
         self.assertIsNone(run.call_args.kwargs["event_observer"])
+
+    def test_record_policy_reaches_training_and_observer_without_changing_configuration(self):
+        completed_path = self.root / "completed-probes.json"
+        completed = {"7": [str(self.root / "retained/raw/0000-01.json")]}
+        write_json(completed_path, completed)
+        with patch.object(worker, "load_config", return_value=self.config), \
+                patch("graduate.online.workflow.run_online", return_value={"status": "online_completed"}) as run:
+            worker.train(self.arguments(reference_policy="record", observe=True, completed_probes=completed_path))
+        self.assertEqual(run.call_args.kwargs["reference_policy"], "record")
+        self.assertEqual(run.call_args.kwargs["completed_evaluation_records"], completed)
+        observer = run.call_args.kwargs["event_observer"]
+        self.assertEqual(observer.reference_policy, "record")
+        self.assertFalse(hasattr(run.call_args.args[0], "reference_policy"))
+        report = {"status": "completed", "records_path": str(self.root / "probe/records.json"),
+                  "reference_policy": "record"}
+        with patch("graduate.online.evaluation.evaluate_checkpoint", return_value=report) as evaluate:
+            self.observe(observer, 7)
+        self.assertEqual(evaluate.call_args.kwargs["reference_policy"], "record")
+        self.assertEqual(evaluate.call_args.kwargs["completed_records"], completed["7"])
+        self.assertEqual(worker.read_json(self.root / "probes/A0/E07.json")["reference_policy"], "record")
 
     def completed_event_fixture(self, checkpoint, event, *, passes=None, learning_rate=None):
         checkpoint.mkdir(parents=True, exist_ok=True)
@@ -221,6 +242,82 @@ class WorkerTests(unittest.TestCase):
         output = Path(result["evaluation"]).parent
         self.assertFalse(control_paths[0].is_relative_to(output))
         self.assertEqual(self.config.models.draft, self.root / "released")
+
+    def evaluation_fixture(self, generator, **arguments):
+        with patch.object(worker, "load_config", return_value=self.config), \
+                patch("graduate.feedback.requests.read_requests", return_value=[self.request]), \
+                patch("graduate.feedback.collection.prepare_requests", return_value=self.prepared), \
+                patch("graduate.serving.engine.load_generator", return_value=generator), \
+                patch("graduate.training.checkpoint.preserve_training_rng"):
+            return worker.evaluate(self.arguments(references=self.reference_path, warmups=1, **arguments))
+
+    def test_warmups_and_measured_rows_record_cross_reference_differences(self):
+        class VariantGenerator(FakeGenerator):
+            def generate(self, prompt, *, capture):
+                result = super().generate(prompt, capture=capture)
+                result.response_ids = [21, 2]
+                return result
+
+        result = self.evaluation_fixture(VariantGenerator(), reference_policy="record")
+        warmup = worker.read_json(result["warmups_path"])[0]
+        self.assertTrue(warmup["valid"])
+        self.assertFalse(warmup["canonical_match"])
+        self.assertTrue(warmup["reference_warnings"])
+        self.assertEqual(warmup["response_ids"], [21, 2])
+        self.assertEqual(warmup["prompt_ids"], [10])
+        self.assertEqual(result["result"]["reference_mismatches"], 1)
+        self.assertEqual(worker.read_json(self.reference_path), self.references)
+
+    def test_warmup_strict_failure_keeps_generated_output_and_warning(self):
+        class VariantGenerator(FakeGenerator):
+            def generate(self, prompt, *, capture):
+                result = super().generate(prompt, capture=capture)
+                result.response_ids = [21, 2]
+                return result
+
+        generator = VariantGenerator()
+        with self.assertRaisesRegex(ValueError, "Warmup"):
+            self.evaluation_fixture(generator)
+        warmup = worker.read_json(self.root / "job/warmups.json")[0]
+        self.assertFalse(warmup["valid"])
+        self.assertFalse(warmup["canonical_match"])
+        self.assertTrue(warmup["validation_errors"])
+        self.assertEqual(generator.captures, [False])
+        self.assertTrue(generator.closed)
+
+    def test_record_still_requires_same_checkpoint_warmup_and_timed_outputs(self):
+        class UnstableGenerator(FakeGenerator):
+            def generate(self, prompt, *, capture):
+                result = super().generate(prompt, capture=capture)
+                result.response_ids = [20 + len(self.captures), 2]
+                return result
+
+        with self.assertRaisesRegex(ValueError, "timed output"):
+            self.evaluation_fixture(UnstableGenerator(), reference_policy="record")
+        self.assertFalse(worker.read_json(self.root / "job/warmups.json")[0]["valid"])
+        self.assertTrue((self.root / "job/evaluation/raw/0000-01.json").exists())
+
+    def test_record_warmup_does_not_introduce_a_count_equality_gate(self):
+        class DifferentCountsGenerator(FakeGenerator):
+            def generate(self, prompt, *, capture):
+                result = super().generate(prompt, capture=capture)
+                if len(self.captures) == 1:
+                    result.trace = [{"accepted_draft_tokens": 0, "committed_progress": 1}] * 2
+                return result
+
+        result = self.evaluation_fixture(DifferentCountsGenerator(), reference_policy="record")
+        self.assertEqual(result["result"]["status"], "completed")
+        self.assertEqual(worker.read_json(result["warmups_path"])[0]["verification_calls"], 2)
+
+    def test_wrong_reference_prompt_fails_before_warmup_or_engine_start(self):
+        write_json(self.reference_path, {"dev": {**self.references["dev"], "prompt_ids": [99]}})
+        with patch.object(worker, "load_config", return_value=self.config), \
+                patch("graduate.feedback.requests.read_requests", return_value=[self.request]), \
+                patch("graduate.feedback.collection.prepare_requests", return_value=self.prepared), \
+                patch("graduate.serving.engine.load_generator") as load:
+            with self.assertRaisesRegex(ValueError, "Reference input"):
+                worker.evaluate(self.arguments(references=self.reference_path, reference_policy="record", warmups=1))
+        load.assert_not_called()
 
     def event_fixture(self, name):
         event = self.root / name / "event-005"

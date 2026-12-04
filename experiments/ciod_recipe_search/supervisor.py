@@ -431,7 +431,6 @@ class Campaign:
         pending = ["A2", "A5", "A3", "A4", "A1", "A6"]
         self.start("A0", self.gpus[0], "train", configs / "A0.toml", trial="A0",
                    resume=on_result["final_draft"], observe=True, references=subset_path)
-        trials = []
         while pending or self.active:
             while pending:
                 gpu = density.next_gpu(self.gpus, [item[2] for item in self.active.values()],
@@ -456,15 +455,31 @@ class Campaign:
             # predictor observation. This is CPU work outside final timing.
             self.retire_completed_pools()
 
+        self.finalize(parent_point, parent_check, observer_check, references_path)
+
+    def finalize(self, parent_point, parent_check, observer_check, references_path, *,
+                 trial_jobs=None, output_directory=None, job_prefix="",
+                 reference_policy="exact", reference_observations=(), require_all_trials=False):
+        """Measure authoritative completed attempts without erasing earlier jobs."""
         from .accounting import audit_run, compare_feedback_ids
+        configs = self.root / "configs"
+        output = Path(output_directory) if output_directory is not None else self.root
+        output.mkdir(parents=True, exist_ok=True)
+        jobs_by_trial = trial_jobs or {recipe.name: self.root / "jobs" / recipe.name / "receipt.json"
+                                      for recipe in RECIPES}
+        if set(jobs_by_trial) != {recipe.name for recipe in RECIPES}:
+            raise ValueError("Finalization requires one authoritative attempt for every recipe")
+        trials = []
         audits, curves = [], [parent_point]
         for recipe in RECIPES:
-            path = self.root / "jobs" / recipe.name / "receipt.json"
+            path = Path(jobs_by_trial[recipe.name])
             job = read_json(path)
             trials.append({"trial": recipe.name, "learning_rate": recipe.learning_rate,
                            "passes": recipe.passes, "status": job["status"],
-                           "error": job.get("error")})
+                           "error": job.get("error"), "authoritative_receipt": str(path)})
             if job["status"] != "completed":
+                if require_all_trials:
+                    raise RuntimeError(f"Stage A is incomplete: {recipe.name} has no completed E12 attempt")
                 continue
             run_path = Path(job["result"]["output_directory"]) / "result.json"
             audits.append(audit_run(run_path, trial=recipe.name, passes=recipe.passes,
@@ -474,43 +489,67 @@ class Campaign:
                 if point["event"] < 5:
                     continue
                 measurement = read_json(point["evaluation"])
+                if measurement["status"] != "completed":
+                    raise ValueError(f"Incomplete probe cannot select a checkpoint: {probe}")
                 curves.append({**candidate_metadata(recipe.name, point["event"], point["checkpoint"]),
                                "evaluation": point["evaluation"],
                                "native_seconds": measurement["totals"]["mean_native_generation_seconds"]})
         accounting = {"runs": audits, "feedback_identity_comparison": compare_feedback_ids(audits)}
-        write_json(self.root / "TRAINING_AUDIT.json", accounting)
+        write_json(output / "TRAINING_AUDIT.json", accounting)
+        if require_all_trials:
+            for recipe in RECIPES:
+                events = [row["event"] for row in curves if row["trial"] == recipe.name]
+                if sorted(events) != list(range(5, 13)):
+                    raise ValueError(f"Missing or repeated E5–E12 probe for {recipe.name}: {events}")
         candidates = select_candidates(parent_point, curves)
         for candidate in candidates:
             candidate["evaluations"] = []
         sequence = measurement_order(candidates)
-        write_json(self.root / "FINAL_PLAN.json", {
+        write_json(output / "FINAL_PLAN.json", {
             "candidates": candidates, "order": [(r, c["candidate_id"]) for r, c in sequence],
             "scored_generations": len(candidates) * 256 * 3,
             "warmup_rule": "first two fixed dev_select requests before each checkpoint/repeat; excluded from scoring",
             "warmup_generations": len(candidates) * 2 * 3,
-            "physical_gpu": self.gpus[0], "both_cards_quiet": True})
+            "physical_gpu": self.gpus[0], "both_cards_quiet": True,
+            "reference_policy": reference_policy})
+        observations = list(reference_observations)
         failed_candidates = set()
         for repeat, candidate in sequence:
             if candidate["candidate_id"] in failed_candidates:
                 continue
             self.admission(quiet=True)
-            name = f"timing-{candidate['candidate_id']}-r{repeat}"
+            name = f"{job_prefix}timing-{candidate['candidate_id']}-r{repeat}"
             config = configs / ("parent.toml" if candidate["event"] == 4 else f"{candidate['trial']}.toml")
             self.start(name, self.gpus[0], "evaluate", config, checkpoint=candidate["checkpoint"],
-                       panel=self.root / "sealed/dev_select.json", references=references_path, warmups=2)
+                       panel=self.root / "sealed/dev_select.json", references=references_path, warmups=2,
+                       reference_policy=reference_policy)
             try:
                 measured = self.wait(name)
             except RuntimeError:
                 failed_candidates.add(candidate["candidate_id"])
                 candidate["measurement_failure"] = str(self.root / "jobs" / name / "receipt.json")
-                write_json(self.root / "MEASUREMENT_PROGRESS.json", candidates)
+                evaluation = self.root / "jobs" / name / "evaluation/result.json"
+                if evaluation.exists():
+                    observations.append({"scope": "final", "evaluation": str(evaluation),
+                                         "trial": candidate["trial"], "event": candidate["event"],
+                                         "candidate_id": candidate["candidate_id"], "repeat": repeat,
+                                         "attempt": name})
+                write_json(output / "MEASUREMENT_PROGRESS.json", candidates)
                 continue
+            finally:
+                warmups = self.root / "jobs" / name / "warmups.json"
+                if warmups.exists():
+                    observations.append({"scope": "warmup", "path": str(warmups),
+                                         "references": str(references_path), "trial": candidate["trial"],
+                                         "event": candidate["event"], "candidate_id": candidate["candidate_id"],
+                                         "repeat": repeat, "attempt": name})
             candidate["evaluations"].append({"repeat": repeat, "path": measured["evaluation"]})
-            write_json(self.root / "MEASUREMENT_PROGRESS.json", candidates)
-        jobs = [read_json(path) for path in sorted((self.root / "jobs").glob("*/receipt.json"))]
+            write_json(output / "MEASUREMENT_PROGRESS.json", candidates)
+        jobs = [{**read_json(path), "receipt_path": str(path)}
+                for path in sorted((self.root / "jobs").glob("*/receipt.json"))]
         costs = {"jobs": [{key: row.get(key) for key in
                            ("action", "trial", "status", "physical_gpu", "elapsed_seconds", "execution_commit")}
-                          for row in jobs],
+                          | {"receipt_path": row["receipt_path"]} for row in jobs],
                  "gpu_process_seconds": sum(row.get("elapsed_seconds", 0) for row in jobs),
                  "training_audit": accounting,
                  "qualification": {"scope": "observer-off control only",
@@ -522,13 +561,16 @@ class Campaign:
         manifest = {"execution_commit": self.status["execution_commit"], "bootstrap_seed": 20261203,
                     "request_ids": [row["record_id"] for row in read_json(self.root / "sealed/dev_select.json")],
                     "trials": trials, "candidates": candidates, "curve": curves, "costs": costs,
-                    "parent": parent_check, "qualification": observer_check}
-        manifest_path = self.root / "FINAL_MEASUREMENTS.json"
+                    "parent": parent_check, "qualification": observer_check,
+                    "reference_policy": reference_policy, "reference_observations": observations}
+        manifest_path = output / "FINAL_MEASUREMENTS.json"
         write_json(manifest_path, manifest)
         from .report import build_report
-        build_report(manifest_path, self.root / "report")
+        build_report(manifest_path, output / "report")
         self.status["status"] = "partial" if self.status["failed_jobs"] else "completed"
+        self.status["final_manifest"] = str(manifest_path)
         self.save()
+        return manifest_path
 
     def stop_own_jobs(self):
         if self.coordinated:

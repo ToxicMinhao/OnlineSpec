@@ -19,7 +19,7 @@ from graduate.training.continuation import FrozenPredictor
 from graduate.training.predictor import PredictorHistory
 from graduate.training.readout import bind_readout, label_transition, read_boundary
 from graduate.feedback.requests import check_request_split, read_requests, restore_requests, serialize_requests
-from graduate.online.evaluation import evaluate_checkpoint
+from graduate.online.evaluation import check_reference_policy, evaluate_checkpoint
 from graduate.serving.engine import load_generator
 from graduate.feedback.collection import collect_requests, prepare_requests
 from graduate.storage import write_json
@@ -110,7 +110,7 @@ def _check_initial_references(references, prepared_evaluation, retained=None):
 
 
 def run_online(config, *, recipe_fork=None, event_observer=None, initial_references=None,
-               phase_guard=None):
+               phase_guard=None, reference_policy="exact", completed_evaluation_records=None):
     """Run ordinary online learning, with explicit optional experiment hooks.
 
     recipe_fork names a complete parent and permits only LR/pass changes. The
@@ -121,9 +121,12 @@ def run_online(config, *, recipe_fork=None, event_observer=None, initial_referen
     phase_guard(name) supplies serving/training leases; its share() operation
     downgrades an exclusive probe engine for collection without restarting it.
     Normal callers use no coordinator and retain the original execution path.
+    Reference policy and explicit partial-evaluation imports are operational
+    inputs; neither changes saved training configuration or canonical outputs.
     """
     from graduate.training.model import load_model
 
+    check_reference_policy(reference_policy)
     model = optimizer = None
     active_checkpoint = config.online.resume_from
     if recipe_fork is not None:
@@ -199,6 +202,7 @@ def run_online(config, *, recipe_fork=None, event_observer=None, initial_referen
         "requests": progress["feedback_inputs"], "evaluation_requests": progress["evaluation_inputs"],
         "resumed_from": str(active_checkpoint) if active_checkpoint else None,
         "recipe_fork": str(recipe_fork) if recipe_fork else None,
+        "reference_policy": reference_policy,
     })
     if active_checkpoint is not None:
         with _gpu_phase(phase_guard, "training"):
@@ -214,7 +218,8 @@ def run_online(config, *, recipe_fork=None, event_observer=None, initial_referen
 
     started = time.perf_counter()
     result = {"status": "running", "output_directory": str(run_dir), "events": progress["events"],
-              "resumed_from": str(active_checkpoint) if active_checkpoint else None}
+              "resumed_from": str(active_checkpoint) if active_checkpoint else None,
+              "reference_policy": reference_policy}
     initial_evaluation = progress["initial_evaluation"]
     if initial_evaluation is not None:
         result["initial_evaluation_path"] = initial_evaluation.get("result_path")
@@ -269,6 +274,7 @@ def run_online(config, *, recipe_fork=None, event_observer=None, initial_referen
                     initial_evaluation = evaluate_checkpoint(
                         serving_config, prepared_evaluation, run_dir / "evaluation-initial",
                         generator=generator, references=initial_references,
+                        reference_policy=reference_policy,
                     )
                     result["initial_evaluation_path"] = str(run_dir / "evaluation-initial/result.json")
                     progress["initial_evaluation"] = {
@@ -427,6 +433,8 @@ def run_online(config, *, recipe_fork=None, event_observer=None, initial_referen
             final_evaluation = evaluate_checkpoint(
                 final_config, prepared_evaluation, run_dir / "evaluation-final",
                 references=progress["initial_evaluation"]["references"],
+                reference_policy=reference_policy,
+                completed_records=(completed_evaluation_records or {}).get(str(len(progress["events"]))),
             )
             observe(len(progress["events"]), final_config, None, final_evaluation)
         result["final_evaluation_path"] = str(run_dir / "evaluation-final/result.json")
