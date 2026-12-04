@@ -1,0 +1,92 @@
+{
+  "armed": true,
+  "absolute_position": 1450,
+  "expected_input_ids": [
+    5316,
+    311,
+    912,
+    803,
+    4419,
+    0,
+    151645,
+    271,
+    151645,
+    151645,
+    151645,
+    151645,
+    151645,
+    151645,
+    151645,
+    151645
+  ],
+  "rows": [],
+  "counts": {
+    "startup": {
+      "target": {
+        "runner_forwards": {
+          "attempted": 0,
+          "completed": 0
+        },
+        "decode_capture_forwards": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "prefill_body_forwards": {
+          "attempted": 150,
+          "completed": 150
+        }
+      },
+      "draft": {
+        "runner_forwards": {
+          "attempted": 0,
+          "completed": 0
+        },
+        "decode_capture_forwards": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "prefill_body_forwards": {
+          "attempted": 0,
+          "completed": 0
+        }
+      }
+    },
+    "request": {
+      "target": {
+        "runner_forwards": {
+          "attempted": 147,
+          "completed": 147
+        },
+        "decode_capture_forwards": {
+          "attempted": 0,
+          "completed": 0
+        },
+        "prefill_body_forwards": {
+          "attempted": 0,
+          "completed": 0
+        }
+      },
+      "draft": {
+        "runner_forwards": {
+          "attempted": 146,
+          "completed": 146
+        },
+        "decode_capture_forwards": {
+          "attempted": 0,
+          "completed": 0
+        },
+        "prefill_body_forwards": {
+          "attempted": 0,
+          "completed": 0
+        }
+      }
+    }
+  },
+  "extra_model_forwards": 0,
+  "counter_scopes": {
+    "runner_forwards": "ModelRunner.forward calls, including graph replay",
+    "decode_capture_forwards": "Actual decode capture/warmup forward callbacks",
+    "prefill_body_forwards": "Prefill _run_forward calls, including dummy/capture body calls",
+    "aggregation": "Separate API/body observations can overlap; do not sum as physical forwards"
+  }
+}

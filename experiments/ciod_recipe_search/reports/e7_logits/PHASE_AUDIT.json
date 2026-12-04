@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "intervals": {
+    "9f1c4165504c45fc9e333aafa382da11": {
+      "start_epoch": 1796376108.5179198,
+      "wait_seconds": 235.36615252494812,
+      "overlap": [],
+      "end_epoch": 1796376191.4281054,
+      "active_seconds": 82.91018557548523
+    },
+    "9c7b5786a7c74d85b9150ec202dc0497": {
+      "start_epoch": 1796377361.3988278,
+      "wait_seconds": 979.7496721744537,
+      "overlap": [],
+      "end_epoch": 1796377443.7850451,
+      "active_seconds": 82.38621735572815
+    }
+  },
+  "scope": "Recorded cooperative phase ownership; initial/end native process checks are in manifests. Not a continuous external-user profiler."
+}

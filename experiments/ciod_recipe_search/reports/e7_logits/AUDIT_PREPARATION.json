@@ -1,0 +1,43 @@
+{
+  "status": "prepared_not_run_on_native_evidence",
+  "scope": "Independent CPU-only audit of the two authorized native replays; no production checker/model/runtime imports.",
+  "files": [
+    {
+      "path": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/audit.py",
+      "bytes": 24440,
+      "sha256": "b78453ec9b91e66506472b5a5789a8e0eda344dba7b40e11e78d32401a489e69"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/test_audit.py",
+      "bytes": 9643,
+      "sha256": "472f2f2a24b0dfb0d61d448c4ae3106630b331d434130e0c399256de637ca1be"
+    }
+  ],
+  "focused_tests": {
+    "tests": 5,
+    "failures": 0,
+    "seconds": 0.062,
+    "python": "/home/minhao2/.venvs/dflash-specforge/bin/python",
+    "command": "CUDA_VISIBLE_DEVICES= PYTHONDONTWRITEBYTECODE=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -m unittest test_audit -v"
+  },
+  "command": "CUDA_VISIBLE_DEVICES= python audit.py --attempt ATTEMPT_DIRECTORY --output NEW_AUDIT_DIRECTORY",
+  "input_layout": [
+    "MANIFEST.json",
+    "RUN.json",
+    "E4/{receipt.json,generation.json,config.json,CAPTURE.json,LOGITS_*.pt,native/000000.json,native/000000-engine.json}",
+    "E7/{receipt.json,generation.json,config.json,CAPTURE.json,LOGITS_*.pt,native/000000.json,native/000000-engine.json}",
+    "retained/E4/{raw.json,native.json}",
+    "retained/E7/{raw.json,native.json}"
+  ],
+  "output": [
+    "AUDIT.json",
+    "CHECKS.json"
+  ],
+  "failed_capture_policy": "A failed observation can reproduce all six native trajectory fields. Audit reports these independently and does not turn the native evidence into a false mismatch.",
+  "work": {
+    "gpu_operations": 0,
+    "new_generations": 0,
+    "optimizer_steps": 0,
+    "remote_operations": 0
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "rows": [
+    {
+      "attempt": "001",
+      "arm": "E4",
+      "execution_commit": "f0f5267f044fcdddb89c2c7e147b3c054932b177",
+      "native_reproduction": true,
+      "logit_capture": false,
+      "completed_generations": 1,
+      "optimizer_steps": 0,
+      "loading_seconds": 31.887152194976807,
+      "native_generation_seconds": 2.497938983142376,
+      "worker_elapsed_seconds": 34.93028378486633,
+      "peak_cuda_bytes": 20343804416,
+      "counts": {
+        "startup": {
+          "target": {
+            "runner_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "decode_capture_forwards": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "prefill_body_forwards": {
+              "attempted": 150,
+              "completed": 150
+            }
+          },
+          "draft": {
+            "runner_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "decode_capture_forwards": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          }
+        },
+        "request": {
+          "target": {
+            "runner_forwards": {
+              "attempted": 154,
+              "completed": 154
+            },
+            "decode_capture_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          },
+          "draft": {
+            "runner_forwards": {
+              "attempted": 153,
+              "completed": 153
+            },
+            "decode_capture_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "attempt": "001",
+      "arm": "E7",
+      "execution_commit": "f0f5267f044fcdddb89c2c7e147b3c054932b177",
+      "native_reproduction": true,
+      "logit_capture": false,
+      "completed_generations": 1,
+      "optimizer_steps": 0,
+      "loading_seconds": 32.0685555934906,
+      "native_generation_seconds": 2.372047998011112,
+      "worker_elapsed_seconds": 34.98382925987244,
+      "peak_cuda_bytes": 20343804416,
+      "counts": {
+        "startup": {
+          "target": {
+            "runner_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "decode_capture_forwards": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "prefill_body_forwards": {
+              "attempted": 150,
+              "completed": 150
+            }
+          },
+          "draft": {
+            "runner_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "decode_capture_forwards": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          }
+        },
+        "request": {
+          "target": {
+            "runner_forwards": {
+              "attempted": 147,
+              "completed": 147
+            },
+            "decode_capture_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          },
+          "draft": {
+            "runner_forwards": {
+              "attempted": 146,
+              "completed": 146
+            },
+            "decode_capture_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "attempt": "002",
+      "arm": "E4",
+      "execution_commit": "a66286247ad03818ae8235d30165188f9178e43c",
+      "native_reproduction": true,
+      "logit_capture": true,
+      "completed_generations": 1,
+      "optimizer_steps": 0,
+      "loading_seconds": 32.02488851547241,
+      "native_generation_seconds": 2.6606792397797108,
+      "worker_elapsed_seconds": 35.2094521522522,
+      "peak_cuda_bytes": 20343804416,
+      "counts": {
+        "startup": {
+          "target": {
+            "runner_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "decode_capture_forwards": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "prefill_body_forwards": {
+              "attempted": 150,
+              "completed": 150
+            }
+          },
+          "draft": {
+            "runner_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "decode_capture_forwards": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          }
+        },
+        "request": {
+          "target": {
+            "runner_forwards": {
+              "attempted": 154,
+              "completed": 154
+            },
+            "decode_capture_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          },
+          "draft": {
+            "runner_forwards": {
+              "attempted": 153,
+              "completed": 153
+            },
+            "decode_capture_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "attempt": "002",
+      "arm": "E7",
+      "execution_commit": "a66286247ad03818ae8235d30165188f9178e43c",
+      "native_reproduction": true,
+      "logit_capture": true,
+      "completed_generations": 1,
+      "optimizer_steps": 0,
+      "loading_seconds": 31.263466835021973,
+      "native_generation_seconds": 2.5406690798699856,
+      "worker_elapsed_seconds": 34.32508373260498,
+      "peak_cuda_bytes": 20343804416,
+      "counts": {
+        "startup": {
+          "target": {
+            "runner_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "decode_capture_forwards": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "prefill_body_forwards": {
+              "attempted": 150,
+              "completed": 150
+            }
+          },
+          "draft": {
+            "runner_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "decode_capture_forwards": {
+              "attempted": 3,
+              "completed": 3
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          }
+        },
+        "request": {
+          "target": {
+            "runner_forwards": {
+              "attempted": 147,
+              "completed": 147
+            },
+            "decode_capture_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          },
+          "draft": {
+            "runner_forwards": {
+              "attempted": 146,
+              "completed": 146
+            },
+            "decode_capture_forwards": {
+              "attempted": 0,
+              "completed": 0
+            },
+            "prefill_body_forwards": {
+              "attempted": 0,
+              "completed": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "completed_generations": 4,
+  "optimizer_steps": 0,
+  "worker_seconds_total": 139.44864892959595,
+  "loading_seconds_total": 127.24406313896179,
+  "native_generation_seconds_total": 10.071335300803185,
+  "peak_cuda_bytes": 20343804416,
+  "note": "Diagnostic worker wall-seconds include normal initialization/cleanup. Forward API and body callback counters are distinct; do not sum overlapping scopes. Queue time is not GPU execution."
+}

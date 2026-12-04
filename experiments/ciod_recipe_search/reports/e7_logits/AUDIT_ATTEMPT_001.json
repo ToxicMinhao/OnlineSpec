@@ -1,0 +1,519 @@
+{
+  "status": "failed",
+  "attempt": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001",
+  "audit_script": {
+    "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/audit.py",
+    "bytes": 24440,
+    "sha256": "b78453ec9b91e66506472b5a5789a8e0eda344dba7b40e11e78d32401a489e69"
+  },
+  "new_gpu_work": 0,
+  "production_comparison_helpers_called": 0,
+  "execution_commit": "f0f5267f044fcdddb89c2c7e147b3c054932b177",
+  "source": "/data/sources/minhao/ciod_e7_diagnostic_20261204",
+  "manifest_sha256": "7b3e3cfe832dcbd14c8feabb33191eca31a74d5db3840807650f73d110d7aac7",
+  "run_sha256": "2bda15c1f51eb18e7635c35642057d9fa4497131497b3bc6dac7f02397da605d",
+  "original_clock": {
+    "started_epoch": 1796354842.4341507,
+    "source": "original failed parent controller receipt"
+  },
+  "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+  "arms": {
+    "E4": {
+      "native_reproduction_passed": true,
+      "native_reproduction_checks": {
+        "response_ids": true,
+        "termination": true,
+        "trace": true,
+        "native_blocks": true,
+        "prefill_forwards": true,
+        "target_graph_flags": true
+      },
+      "logit_capture_passed": false,
+      "prompt_tokens": 668,
+      "output_tokens": 792,
+      "verification_calls": 153,
+      "accepted_draft_tokens": 639,
+      "committed_progress": 791,
+      "finish_reason": "eos",
+      "prefill_forwards": 1,
+      "captured_rows": 0,
+      "observed_block": {
+        "candidates": [
+          5316,
+          311,
+          912,
+          803,
+          4419,
+          0,
+          151645,
+          271,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "posterior": [
+          311,
+          3705,
+          803,
+          4419,
+          476,
+          151645,
+          271,
+          73594,
+          271,
+          271,
+          271,
+          271,
+          271,
+          151645,
+          151645,
+          151645
+        ],
+        "positions": [
+          1450,
+          1451,
+          1452,
+          1453,
+          1454,
+          1455,
+          1456,
+          1457,
+          1458,
+          1459,
+          1460,
+          1461,
+          1462,
+          1463,
+          1464,
+          1465
+        ],
+        "progress": 2,
+        "target_cuda_graph": true
+      },
+      "selected_logit_row": null,
+      "counter_ledger": {
+        "counts": {
+          "startup": {
+            "target": {
+              "runner_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "decode_capture_forwards": {
+                "attempted": 3,
+                "completed": 3
+              },
+              "prefill_body_forwards": {
+                "attempted": 150,
+                "completed": 150
+              }
+            },
+            "draft": {
+              "runner_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "decode_capture_forwards": {
+                "attempted": 3,
+                "completed": 3
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            }
+          },
+          "request": {
+            "target": {
+              "runner_forwards": {
+                "attempted": 154,
+                "completed": 154
+              },
+              "decode_capture_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            },
+            "draft": {
+              "runner_forwards": {
+                "attempted": 153,
+                "completed": 153
+              },
+              "decode_capture_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            }
+          }
+        },
+        "scopes": {
+          "runner_forwards": "ModelRunner.forward calls, including graph replay",
+          "decode_capture_forwards": "Actual decode capture/warmup forward callbacks",
+          "prefill_body_forwards": "Prefill _run_forward calls, including dummy/capture body calls",
+          "aggregation": "Separate API/body observations can overlap; do not sum as physical forwards"
+        },
+        "nonadditive": "API calls and capture-body callbacks overlap; no physical-forward total is inferred.",
+        "expected_request_target_runner_calls": 154
+      },
+      "costs": {
+        "loading_seconds": 31.887152194976807,
+        "native_generation_seconds": 2.497938983142376,
+        "elapsed_seconds": 34.93028378486633,
+        "peak_cuda_bytes": 20343804416
+      }
+    },
+    "E7": {
+      "native_reproduction_passed": true,
+      "native_reproduction_checks": {
+        "response_ids": true,
+        "termination": true,
+        "trace": true,
+        "native_blocks": true,
+        "prefill_forwards": true,
+        "target_graph_flags": true
+      },
+      "logit_capture_passed": false,
+      "prompt_tokens": 668,
+      "output_tokens": 792,
+      "verification_calls": 146,
+      "accepted_draft_tokens": 646,
+      "committed_progress": 791,
+      "finish_reason": "eos",
+      "prefill_forwards": 1,
+      "captured_rows": 0,
+      "observed_block": {
+        "candidates": [
+          5316,
+          311,
+          912,
+          803,
+          4419,
+          0,
+          151645,
+          271,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "posterior": [
+          369,
+          3705,
+          803,
+          4419,
+          476,
+          151645,
+          271,
+          73594,
+          271,
+          271,
+          271,
+          271,
+          271,
+          151645,
+          151645,
+          151645
+        ],
+        "positions": [
+          1450,
+          1451,
+          1452,
+          1453,
+          1454,
+          1455,
+          1456,
+          1457,
+          1458,
+          1459,
+          1460,
+          1461,
+          1462,
+          1463,
+          1464,
+          1465
+        ],
+        "progress": 1,
+        "target_cuda_graph": true
+      },
+      "selected_logit_row": null,
+      "counter_ledger": {
+        "counts": {
+          "startup": {
+            "target": {
+              "runner_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "decode_capture_forwards": {
+                "attempted": 3,
+                "completed": 3
+              },
+              "prefill_body_forwards": {
+                "attempted": 150,
+                "completed": 150
+              }
+            },
+            "draft": {
+              "runner_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "decode_capture_forwards": {
+                "attempted": 3,
+                "completed": 3
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            }
+          },
+          "request": {
+            "target": {
+              "runner_forwards": {
+                "attempted": 147,
+                "completed": 147
+              },
+              "decode_capture_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            },
+            "draft": {
+              "runner_forwards": {
+                "attempted": 146,
+                "completed": 146
+              },
+              "decode_capture_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            }
+          }
+        },
+        "scopes": {
+          "runner_forwards": "ModelRunner.forward calls, including graph replay",
+          "decode_capture_forwards": "Actual decode capture/warmup forward callbacks",
+          "prefill_body_forwards": "Prefill _run_forward calls, including dummy/capture body calls",
+          "aggregation": "Separate API/body observations can overlap; do not sum as physical forwards"
+        },
+        "nonadditive": "API calls and capture-body callbacks overlap; no physical-forward total is inferred.",
+        "expected_request_target_runner_calls": 147
+      },
+      "costs": {
+        "loading_seconds": 32.0685555934906,
+        "native_generation_seconds": 2.372047998011112,
+        "elapsed_seconds": 34.98382925987244,
+        "peak_cuda_bytes": 20343804416
+      }
+    }
+  },
+  "comparison": {
+    "output_differences": [
+      {
+        "output_index": 783,
+        "E4": 311,
+        "E7": 369
+      },
+      {
+        "output_index": 784,
+        "E4": 3705,
+        "E7": 2155
+      },
+      {
+        "output_index": 785,
+        "E4": 2155,
+        "E7": 1946
+      }
+    ],
+    "first_output_difference": 783,
+    "shared_output_prefix_tokens": 783,
+    "native_reproduction_passed": true,
+    "logit_capture_passed": false,
+    "scope": "Native trajectory comparison available; missing captured vectors prevent numerical interpretation."
+  },
+  "native_checkpoint_hashes": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "2f975f0c8e10eeee8491f62b235366ea5a549898efca205bb1de795888fa874d"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/event-007/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "62bcd1ff7471a035f5f36ba2003a49ca575aa8ed27e254bf27abdb7abc0f9280"
+    }
+  ],
+  "work": {
+    "generation_attempts": 2,
+    "completed_generations": 2,
+    "optimizer_steps": 0,
+    "extra_generation_warmups": 0,
+    "run_elapsed_seconds_including_queue": 318.2772443294525
+  },
+  "limitations": [
+    "Checkpoint immutability is authenticated by the native before/after file-hash receipt; model bytes were not copied or independently rehashed on Fenrir.",
+    "Quiet admission is recorded by the native coordinator and process inspection; this package alone does not replay the complete campaign phase history.",
+    "Forward API counts and capture-body callback counts can overlap and are reported separately, never summed as physical forwards.",
+    "The passive logit copies add diagnostic overhead; these request times are not serving benchmarks.",
+    "The audit checks the native represented output, not a higher-precision oracle, the internal KV tensors, or a specific kernel cause."
+  ],
+  "checks": 4368,
+  "failures": 9,
+  "failed_checks": [
+    {
+      "name": "run/reproduction_passed",
+      "passed": false
+    },
+    {
+      "name": "E4/completed",
+      "passed": false
+    },
+    {
+      "name": "E4/selected_row_unique",
+      "passed": false
+    },
+    {
+      "name": "E4/target_native_argmax_binding",
+      "passed": false
+    },
+    {
+      "name": "E4/agreement_receipt",
+      "passed": false
+    },
+    {
+      "name": "E7/completed",
+      "passed": false
+    },
+    {
+      "name": "E7/selected_row_unique",
+      "passed": false
+    },
+    {
+      "name": "E7/target_native_argmax_binding",
+      "passed": false
+    },
+    {
+      "name": "E7/agreement_receipt",
+      "passed": false
+    }
+  ],
+  "elapsed_seconds": 0.9626021385192871,
+  "files": [
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/MANIFEST.json",
+      "bytes": 3173,
+      "sha256": "7b3e3cfe832dcbd14c8feabb33191eca31a74d5db3840807650f73d110d7aac7"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/RUN.json",
+      "bytes": 4847,
+      "sha256": "2bda15c1f51eb18e7635c35642057d9fa4497131497b3bc6dac7f02397da605d"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/retained/E4/raw.json",
+      "bytes": 129357,
+      "sha256": "6bf7e55bd3ecd31f4cce8c1194272beaf5e647bd9c819171ae7be6296c30e5a1"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/retained/E4/native.json",
+      "bytes": 248990,
+      "sha256": "fbdf638c539167aee15cd963b58c0cfc2272844af7aa7c2ff4a86fd077a76e15"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E4/receipt.json",
+      "bytes": 1776,
+      "sha256": "f4176527232b0a425512c7ef8619bd851aa56119773b03595b1414a9fa425eb1"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E4/generation.json",
+      "bytes": 123137,
+      "sha256": "8e27080fb2969f6235d2b636d5a3de88bddf2b9b4734f8369f619037d4439e75"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E4/native/000000.json",
+      "bytes": 248990,
+      "sha256": "fbdf638c539167aee15cd963b58c0cfc2272844af7aa7c2ff4a86fd077a76e15"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E4/native/000000-engine.json",
+      "bytes": 12328,
+      "sha256": "a786e0d9ece62ef351301fb853966c9e4a43c1747d6fa1d8004b57f83a4324a8"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E4/CAPTURE.json",
+      "bytes": 1995,
+      "sha256": "cc642e79ce070939314853705a7f66c3aaa388b94dfe2e5fdd51db0cbbd3c29d"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E4/config.json",
+      "bytes": 1959,
+      "sha256": "6fa4c4e9e4ec72771e598747223aabc79967c15de23b9efdeac130179c551027"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/retained/E7/raw.json",
+      "bytes": 124562,
+      "sha256": "316ee62f823d301fcd877d02a47cdfb798cf45374bf5dd0f791d8dc1acee44aa"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/retained/E7/native.json",
+      "bytes": 238482,
+      "sha256": "60f077a4e22e01bc3a61de0c34076e18ff8dce54bc02987bb065fbeeeb9947e2"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E7/receipt.json",
+      "bytes": 1778,
+      "sha256": "319e344ba70f8bc3436e80f7dcc483a3a1004cd2a85f19d16555a87ab8c4c280"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E7/generation.json",
+      "bytes": 118341,
+      "sha256": "320d814e853153cde5832daca2ea29012d5702c615ed9b92d8b9ad75e5471ce3"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E7/native/000000.json",
+      "bytes": 238482,
+      "sha256": "60f077a4e22e01bc3a61de0c34076e18ff8dce54bc02987bb065fbeeeb9947e2"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E7/native/000000-engine.json",
+      "bytes": 12328,
+      "sha256": "f8e3c88e8d5f442577fa19232649067e76f7389e45a2732ae31caa0d9eed4bae"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E7/CAPTURE.json",
+      "bytes": 1995,
+      "sha256": "a633ce70b6e1cb01ce0626d9d3be1780254f86911ea7f3059c28823d8d1c938e"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt001/E7/config.json",
+      "bytes": 1962,
+      "sha256": "1834be9bcfe764dd3b2673089ac9499261e6612767dc3d6b549f7feac48780c0"
+    }
+  ]
+}
