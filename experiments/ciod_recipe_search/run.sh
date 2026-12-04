@@ -6,7 +6,7 @@ conda activate /data/conda_envs/minhao/dflash_specforge_20261022
 source /data/sources/minhao/EAGLE_SPEC/setup/a800/a800_env.sh
 export CUDA_HOME=/usr/local/cuda
 export CUDA_PATH="$CUDA_HOME"
-export PATH="$CUDA_HOME/bin:/data/conda_envs/minhao/dflash_specforge_20261022/bin:$PATH"
+export PATH="$CUDA_HOME/bin:/data/conda_envs/minhao/dflash_specforge_20261022/bin:/data/conda_envs/minhao/dflash_tree_qualification_v2/bin:$PATH"
 export CC=/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-gcc
 export CXX=/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-g++
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4

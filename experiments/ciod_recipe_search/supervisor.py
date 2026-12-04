@@ -67,7 +67,10 @@ class Campaign:
         self.root, self.gpus = Path(root), gpus
         self.reserve, self.peak_budget = reserve, peak_budget
         self.job_timeout = job_timeout
-        self.started = time.time()
+        clock = self.root / "ORIGINAL_CLOCK.json"
+        self.started = read_json(clock)["started_epoch"] if clock.exists() else time.time()
+        if not clock.exists():
+            write_json(clock, {"started_epoch": self.started})
         self.active = {}
         self.retired = set()
         self.status = {"status": "running", "execution_commit": os.environ["CIOD_EXECUTION_COMMIT"],
@@ -336,6 +339,8 @@ class Campaign:
                  "gpu_process_seconds": sum(row.get("elapsed_seconds", 0) for row in jobs),
                  "training_audit": accounting,
                  "qualification": {"additional_steps": 128, "additional_presentations": 256},
+                 "prior_startup_failures": [read_json(path) for path in
+                                            sorted((self.root / "qualification").glob("STARTUP_FAILURE_*.json"))],
                  "wall_seconds": time.time() - self.started}
         manifest = {"execution_commit": self.status["execution_commit"], "bootstrap_seed": 20261203,
                     "request_ids": [row["record_id"] for row in read_json(self.root / "sealed/dev_select.json")],
