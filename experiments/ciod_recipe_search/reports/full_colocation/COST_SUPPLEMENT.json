@@ -1,0 +1,1153 @@
+{
+  "schema": "ciod_full_colocation_cost_audit_v1",
+  "created_utc": "2026-12-04T06:54:30.436001+00:00",
+  "status": "completed",
+  "execution_commit": "e23611cffabf279b7c21187cb273931a4a216e0e",
+  "presentations": 1024,
+  "temporary_optimizer_steps": 512,
+  "startup_forwards": 8,
+  "startup_backwards": 8,
+  "generations": 768,
+  "wall_seconds": 3726.3947291374207,
+  "worker_seconds_sum": 5401.078086614609,
+  "audit_complete": true,
+  "run": {
+    "status": "completed",
+    "started_epoch": 1796362676.204897,
+    "jobs": [
+      {
+        "name": "serial-a",
+        "pid": 3969168,
+        "command": [
+          "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+          "-m",
+          "experiments.ciod_recipe_search.worker",
+          "train",
+          "--root",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a",
+          "--config",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A0.toml",
+          "--receipt",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+          "--trial",
+          "serial-a",
+          "--fork",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint",
+          "--events",
+          "5",
+          "--observe",
+          "--references",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/PROBE_REFERENCES.json",
+          "--output-directory",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/events",
+          "--phase-directory",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-leases",
+          "--training-slots",
+          "1"
+        ],
+        "started_epoch": 1796362676.2259114
+      },
+      {
+        "name": "serial-b",
+        "pid": 3982321,
+        "command": [
+          "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+          "-m",
+          "experiments.ciod_recipe_search.worker",
+          "train",
+          "--root",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-b",
+          "--config",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A0.toml",
+          "--receipt",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-b/receipt.json",
+          "--trial",
+          "serial-b",
+          "--fork",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint",
+          "--events",
+          "5",
+          "--observe",
+          "--references",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/PROBE_REFERENCES.json",
+          "--output-directory",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-b/events",
+          "--phase-directory",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-leases",
+          "--training-slots",
+          "1"
+        ],
+        "started_epoch": 1796363586.4914148
+      },
+      {
+        "name": "concurrent-a",
+        "pid": 3995848,
+        "command": [
+          "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+          "-m",
+          "experiments.ciod_recipe_search.worker",
+          "train",
+          "--root",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-a",
+          "--config",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A0.toml",
+          "--receipt",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-a/receipt.json",
+          "--trial",
+          "concurrent-a",
+          "--fork",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint",
+          "--events",
+          "5",
+          "--observe",
+          "--references",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/PROBE_REFERENCES.json",
+          "--output-directory",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-a/events",
+          "--phase-directory",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-leases",
+          "--training-slots",
+          "2"
+        ],
+        "started_epoch": 1796364515.1533217
+      },
+      {
+        "name": "concurrent-b",
+        "pid": 3995849,
+        "command": [
+          "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+          "-m",
+          "experiments.ciod_recipe_search.worker",
+          "train",
+          "--root",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-b",
+          "--config",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A0.toml",
+          "--receipt",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-b/receipt.json",
+          "--trial",
+          "concurrent-b",
+          "--fork",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint",
+          "--events",
+          "5",
+          "--observe",
+          "--references",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/PROBE_REFERENCES.json",
+          "--output-directory",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-b/events",
+          "--phase-directory",
+          "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-leases",
+          "--training-slots",
+          "2"
+        ],
+        "started_epoch": 1796364515.154047
+      }
+    ],
+    "execution_commit": "e23611cffabf279b7c21187cb273931a4a216e0e",
+    "work_budget": {
+      "eligible_feedback_responses": 512,
+      "training_presentations": 1024,
+      "temporary_adam_steps": 512,
+      "startup_forwards": 8,
+      "startup_backwards": 8,
+      "predictor_response_forwards": 512,
+      "evaluation_generations": 256,
+      "expected_feedback_generations": 512,
+      "feedback_attempt_rule": "collect the sealed stream until128 eligible perclone; preserve/count ineligible attempts"
+    },
+    "admission": {
+      "gpu_processes": "",
+      "disk_free_bytes": 1096298340352,
+      "host_available_bytes": 152367759360,
+      "required_disk_bytes": 500000000000,
+      "required_host_bytes": 122000000000
+    },
+    "serial_pair_seconds": 1814.0166446641088,
+    "concurrent_pair_seconds": 1844.0217075236142,
+    "higher_density_admitted": false,
+    "comparison_status": "not_admitted",
+    "ended_epoch": 1796366402.599625,
+    "elapsed_seconds": 3726.3947291374207,
+    "sampler_errors": [],
+    "cleanup_errors": []
+  },
+  "plan": {
+    "schema": "ciod_full_event_colocation_v1",
+    "created_epoch": 1796362670.254299,
+    "configuration": {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A0.toml",
+      "bytes": 1483,
+      "mtime_ns": 1796354202846374524,
+      "inode": 3089131764,
+      "device": 2066,
+      "sha256": "ecde4511ffef5a74606cdb3a3c6747c3c24e3c90ba0d5653233e8246d6cadb09"
+    },
+    "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint",
+    "parent_files": [
+      {
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint/model.safetensors",
+        "bytes": 2097259104,
+        "mtime_ns": 1796359486657669696,
+        "inode": 273987722,
+        "device": 2066,
+        "sha256": "2f975f0c8e10eeee8491f62b235366ea5a549898efca205bb1de795888fa874d"
+      },
+      {
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint/recovery.pt",
+        "bytes": 4210473183,
+        "mtime_ns": 1796359489465715441,
+        "inode": 274590540,
+        "device": 2066,
+        "sha256": "e8d4703a1da5480771570a8cd044baea47cb745b7922a19116abf627cddfa612"
+      },
+      {
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint/config.json",
+        "bytes": 1099,
+        "mtime_ns": 1796359486657669696,
+        "inode": 274590539,
+        "device": 2066,
+        "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+      }
+    ],
+    "references": {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/PROBE_REFERENCES.json",
+      "bytes": 440041,
+      "mtime_ns": 1796360706519786174,
+      "inode": 2956065780,
+      "device": 2066,
+      "sha256": "f9cd8552c85634505e6b68cc3e0e2e7770d6aa55c13f2e63b5274d23f3446b3c"
+    },
+    "baseline_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/observer-on/receipt.json",
+    "source": {
+      "execution_commit": "e23611cffabf279b7c21187cb273931a4a216e0e",
+      "files": {
+        "src/graduate/__init__.py": "efbef1168be18bd9463d6ba2af4d99d075e103ad8dc5f1741e6bedb351250c4c",
+        "src/graduate/__main__.py": "54e39f9ddae12131ece099d84c3d72fe0ce97657765b3798aa2e7cac996e5972",
+        "src/graduate/config/__init__.py": "fbcd8923f5ff11c3fc72a41b531cc836aab30f04f9931e4fe8332a61af3daf8e",
+        "src/graduate/config/settings.py": "a184498856e490de9d0c722db4513119d3f3ded4e75cac2209a46ed55fba1df2",
+        "src/graduate/feedback/__init__.py": "7ad427832863c1cd9ba556ced1882aec0170f2d394c4a760e4316aac8a16ef58",
+        "src/graduate/feedback/capture.py": "317007ba726d4b83339722985df579085dc22712df562c61ba9e973092042496",
+        "src/graduate/feedback/collection.py": "243e702c8e655f210440d47c55abb05a817280e16b3593c0fdbaf720d9b2fd84",
+        "src/graduate/feedback/records.py": "0a86d1d29260afbe5b8daf3e2e3aea889c7166e9aa6b507c6a955cfe9321570e",
+        "src/graduate/feedback/requests.py": "aabd606605aa7b8a2d3284451ef6bffb7be90873c44c451cf481aed5aece1a08",
+        "src/graduate/online/__init__.py": "896044a51d04db7aa95a5fec8db81586cc403f26fbb74a7b9888614d16ae6c90",
+        "src/graduate/online/evaluation.py": "7ee5b12a59451531f6c85e6e977c9c60526e129f140f0c9e9800c20301f7aa25",
+        "src/graduate/online/workflow.py": "9743f45e2ff37c035030496ef535459e21291145864bf8ff86ed24f82e602ca3",
+        "src/graduate/serving/__init__.py": "4d93d25d66ed1f4eda827bffc418078bd5846c1cc3830258190c1c6078b8587d",
+        "src/graduate/serving/capture.py": "14064350ec181c0d1cb183c4707a5c82fa99c8c4861ac7fe73a1c12fc30c0f71",
+        "src/graduate/serving/engine.py": "88f3ba027481b2357ff951e66b389d9e53f2af32a81f4bcb18204a4aa3c70acc",
+        "src/graduate/storage.py": "13ff6954a8c866574358876f07200e30a50f7533e495f6a284538bddfdb89ce2",
+        "src/graduate/training/__init__.py": "872f65d89e7a1cc61bd9f1b3e12fb159c198de840fdf34179b0a2de04e953312",
+        "src/graduate/training/batches.py": "89e8f78ce12a0b9edb3a6abe7a41e95bce8a4910378d28d450fe33f1225fc681",
+        "src/graduate/training/checkpoint.py": "ddfe65f3721acae1fcdce8b1361513c014fcaf96a8e76073dd759c28c8c32bda",
+        "src/graduate/training/continuation.py": "4f1e3ff7ef669a658d0f396dcecaf5c8468d35d25995e3044ff9e2f8be72a548",
+        "src/graduate/training/model.py": "9c886cc3bdb97feb50d1c73423e408ade7b7c56087e411aaffc96d17740251e2",
+        "src/graduate/training/objective.py": "2b57ad68e9c0c00529e8a165b6a4a608be9b313ead813b1f24a14bc8a4d44aa8",
+        "src/graduate/training/predictor.py": "68bee7f483d83dbbd4940bb43d2b6aff94c49eecb1e052257f0860f09be160c5",
+        "src/graduate/training/readout.py": "ceb3f04f5f8dbb33e45d0ef30fecacd1c8f09efaf11703421c0f12409061eaff",
+        "src/graduate/training/trainer.py": "fd434c0e9acb9e1b4c0152fa2741725632eed71ee0a4cc971542016865eaeab5",
+        "experiments/ciod_recipe_search/accounting.py": "020d825d1cb76e11b95e76437af691c089119aa120850a1d3ef8a082ca16c6b2",
+        "experiments/ciod_recipe_search/checks.py": "4fb2f13a3c004ff3b3487e24c0e3fbf6d855d301b5f076a04915cc40d04decdd",
+        "experiments/ciod_recipe_search/colocation.py": "7651c326ab2c8fd354efebc106acf7240ec47e38b6dfe88bf3c869f797a5627e",
+        "experiments/ciod_recipe_search/full_colocation.py": "b91c9a8c092aa778d7565e4164e600bc31fba8b0c5e90e31e70138470d67baac",
+        "experiments/ciod_recipe_search/full_colocation_checks.py": "39585604727dcbabf5741acef611149f30f83cf641b874b946cc952d880f1674",
+        "experiments/ciod_recipe_search/phases.py": "5b0865f5c461551baad52636de0c04d4a07be892b6b28444f65a9ac3c432e1ed",
+        "experiments/ciod_recipe_search/prepare.py": "a6d4d1c2e1ec45beadffd4f5b82980ea3d1cd2c35d064a1e03499fff76feaa12",
+        "experiments/ciod_recipe_search/recipes.py": "9d117d69cab90d7cdd469998dc2bf56ab24d144fcde74b529f3963f9c5a94db5",
+        "experiments/ciod_recipe_search/report.py": "31b98548c54802ef681403ccd491024c042af24cffe6ef71fce0bbd31055676a",
+        "experiments/ciod_recipe_search/run_colocation.py": "654293a7efcf999d89cd62bac28b78d4effbd70aa3c53e3dbd2ed082ee34b4a8",
+        "experiments/ciod_recipe_search/supervisor.py": "45db42ca2f95c27462a3551b8c728fa18fb965c69dc40ed43a2424cddfab583c",
+        "experiments/ciod_recipe_search/worker.py": "c5447116ef0a5a9b1c555e556e45b577d78ac0e27191d548aa89ba4bad3d0de2",
+        "experiments/ciod_recipe_search/run.sh": "f9b74e3416dc9c47536f37bf81fc228c8e3cdd2dc4a254d6b0bf54367b2bb13c",
+        "pyproject.toml": "05c71fefc594adabe49f3eb9390153d133a87df8d3c1f00fd2e8c9b7005e0edd"
+      }
+    },
+    "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+    "schedule": [
+      "serial-a",
+      "serial-b",
+      [
+        "concurrent-a",
+        "concurrent-b"
+      ]
+    ],
+    "work_budget": {
+      "eligible_feedback_responses": 512,
+      "training_presentations": 1024,
+      "temporary_adam_steps": 512,
+      "startup_forwards": 8,
+      "startup_backwards": 8,
+      "predictor_response_forwards": 512,
+      "evaluation_generations": 256,
+      "expected_feedback_generations": 512,
+      "feedback_attempt_rule": "collect the sealed stream until128 eligible perclone; preserve/count ineligible attempts"
+    },
+    "criterion": "exact scientific results and resources pass; shorter whole-pair wall time",
+    "phase_policy": "exclusive engine startup/probe, atomic shared collection, shared training, exclusive final evaluation",
+    "temporary_disk_envelope_bytes": 100000000000,
+    "disk_reserve_bytes": 400000000000,
+    "per_pair_timeout_seconds": 7200
+  },
+  "comparison": {
+    "status": "not_admitted",
+    "correctness_passed": true,
+    "resources_passed": true,
+    "total_completion_time_improved": false,
+    "serial_pair_seconds": 1814.0166446641088,
+    "concurrent_pair_seconds": 1844.0217075236142,
+    "completion_time_reduction": -0.01654067670644843,
+    "training_speed_is_a_gate": false,
+    "resources": {
+      "passed": true,
+      "sample_count": 5848,
+      "sampling_errors": [],
+      "missing_gpu_sample_epochs": [],
+      "peak_gpu_used_mib": 51035,
+      "peak_process_tree_rss_bytes": 31235907584,
+      "minimum_gpu_free_mib": 30885,
+      "minimum_host_available_bytes": 127178420224,
+      "gpu_reserve_mib": 8192,
+      "host_reserve_bytes": 32000000000
+    },
+    "comparisons": [
+      {
+        "status": "passed",
+        "criterion": "exact",
+        "on_job": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+        "off_job": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/observer-on/receipt.json",
+        "counts": {
+          "tensors": 234,
+          "scalars": 2800350,
+          "scalar_mismatches": 0
+        },
+        "failures": [],
+        "excluded_fields": [
+          "paths",
+          "timestamps",
+          "session prefixes bound to source IDs",
+          "fit/readout time",
+          "readout peak memory",
+          "evaluation output"
+        ]
+      },
+      {
+        "status": "passed",
+        "criterion": "exact",
+        "scope": "complete E4-to-E5 event",
+        "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+        "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-b/receipt.json",
+        "counts": {
+          "tensors": 746,
+          "scalars": 4481745,
+          "scalar_mismatches": 0
+        },
+        "failures": [],
+        "excluded_fields": [
+          "verified session identities and artifact locations",
+          "collection, preparation, fit, readout and serving timings",
+          "peak memory; compared separately by the resource admission"
+        ],
+        "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_serial-b_state.json",
+        "feedback_generations": [
+          128,
+          128
+        ],
+        "feedback_packets_compared": 128,
+        "evaluation_requests_compared": 64
+      },
+      {
+        "status": "passed",
+        "criterion": "exact",
+        "scope": "complete E4-to-E5 event",
+        "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+        "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-a/receipt.json",
+        "counts": {
+          "tensors": 746,
+          "scalars": 4481745,
+          "scalar_mismatches": 0
+        },
+        "failures": [],
+        "excluded_fields": [
+          "verified session identities and artifact locations",
+          "collection, preparation, fit, readout and serving timings",
+          "peak memory; compared separately by the resource admission"
+        ],
+        "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_concurrent-a_state.json",
+        "feedback_generations": [
+          128,
+          128
+        ],
+        "feedback_packets_compared": 128,
+        "evaluation_requests_compared": 64
+      },
+      {
+        "status": "passed",
+        "criterion": "exact",
+        "scope": "complete E4-to-E5 event",
+        "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+        "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-b/receipt.json",
+        "counts": {
+          "tensors": 746,
+          "scalars": 4481745,
+          "scalar_mismatches": 0
+        },
+        "failures": [],
+        "excluded_fields": [
+          "verified session identities and artifact locations",
+          "collection, preparation, fit, readout and serving timings",
+          "peak memory; compared separately by the resource admission"
+        ],
+        "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_concurrent-b_state.json",
+        "feedback_generations": [
+          128,
+          128
+        ],
+        "feedback_packets_compared": 128,
+        "evaluation_requests_compared": 64
+      },
+      {
+        "status": "passed",
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-leases/phase_events.jsonl",
+        "capacity": 1,
+        "counts": {
+          "requested": 8,
+          "granted": 8,
+          "downgraded_to_shared": 2,
+          "released": 8
+        },
+        "maximum_active_by_gpu": {
+          "GPU-9986735a-3e68-d1bd-5998-9634ef24341e": 1
+        },
+        "failures": []
+      },
+      {
+        "status": "passed",
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-leases/phase_events.jsonl",
+        "capacity": 2,
+        "counts": {
+          "requested": 8,
+          "granted": 8,
+          "downgraded_to_shared": 2,
+          "released": 8
+        },
+        "maximum_active_by_gpu": {
+          "GPU-9986735a-3e68-d1bd-5998-9634ef24341e": 2
+        },
+        "failures": []
+      }
+    ],
+    "parent_preserved": true,
+    "sampling_limit": "0.5s resource samples may miss transients; native per-event peaks retained",
+    "scope": "one complete A0 event perclone; production four-worker admission remains separate"
+  },
+  "phase_audits": [
+    {
+      "status": "passed",
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-leases/phase_events.jsonl",
+      "capacity": 1,
+      "counts": {
+        "requested": 8,
+        "granted": 8,
+        "downgraded_to_shared": 2,
+        "released": 8
+      },
+      "maximum_active_by_gpu": {
+        "GPU-9986735a-3e68-d1bd-5998-9634ef24341e": 1
+      },
+      "failures": []
+    },
+    {
+      "status": "passed",
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-leases/phase_events.jsonl",
+      "capacity": 2,
+      "counts": {
+        "requested": 8,
+        "granted": 8,
+        "downgraded_to_shared": 2,
+        "released": 8
+      },
+      "maximum_active_by_gpu": {
+        "GPU-9986735a-3e68-d1bd-5998-9634ef24341e": 2
+      },
+      "failures": []
+    }
+  ],
+  "scientific_comparisons": [
+    {
+      "path": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/ORIGINAL_PATH_PARITY.json",
+      "result": {
+        "status": "passed",
+        "criterion": "exact",
+        "on_job": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+        "off_job": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/observer-on/receipt.json",
+        "counts": {
+          "tensors": 234,
+          "scalars": 2800350,
+          "scalar_mismatches": 0
+        },
+        "failures": [],
+        "excluded_fields": [
+          "paths",
+          "timestamps",
+          "session prefixes bound to source IDs",
+          "fit/readout time",
+          "readout peak memory",
+          "evaluation output"
+        ]
+      }
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/COMPARE_serial-b.json",
+      "result": {
+        "status": "passed",
+        "criterion": "exact",
+        "scope": "complete E4-to-E5 event",
+        "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+        "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-b/receipt.json",
+        "counts": {
+          "tensors": 746,
+          "scalars": 4481745,
+          "scalar_mismatches": 0
+        },
+        "failures": [],
+        "excluded_fields": [
+          "verified session identities and artifact locations",
+          "collection, preparation, fit, readout and serving timings",
+          "peak memory; compared separately by the resource admission"
+        ],
+        "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_serial-b_state.json",
+        "feedback_generations": [
+          128,
+          128
+        ],
+        "feedback_packets_compared": 128,
+        "evaluation_requests_compared": 64
+      }
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/COMPARE_concurrent-a.json",
+      "result": {
+        "status": "passed",
+        "criterion": "exact",
+        "scope": "complete E4-to-E5 event",
+        "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+        "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-a/receipt.json",
+        "counts": {
+          "tensors": 746,
+          "scalars": 4481745,
+          "scalar_mismatches": 0
+        },
+        "failures": [],
+        "excluded_fields": [
+          "verified session identities and artifact locations",
+          "collection, preparation, fit, readout and serving timings",
+          "peak memory; compared separately by the resource admission"
+        ],
+        "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_concurrent-a_state.json",
+        "feedback_generations": [
+          128,
+          128
+        ],
+        "feedback_packets_compared": 128,
+        "evaluation_requests_compared": 64
+      }
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/COMPARE_concurrent-b.json",
+      "result": {
+        "status": "passed",
+        "criterion": "exact",
+        "scope": "complete E4-to-E5 event",
+        "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+        "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-b/receipt.json",
+        "counts": {
+          "tensors": 746,
+          "scalars": 4481745,
+          "scalar_mismatches": 0
+        },
+        "failures": [],
+        "excluded_fields": [
+          "verified session identities and artifact locations",
+          "collection, preparation, fit, readout and serving timings",
+          "peak memory; compared separately by the resource admission"
+        ],
+        "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_concurrent-b_state.json",
+        "feedback_generations": [
+          128,
+          128
+        ],
+        "feedback_packets_compared": 128,
+        "evaluation_requests_compared": 64
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "name": "serial-a",
+      "status": "completed",
+      "receipt": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/serial-a/receipt.json",
+      "work": {
+        "native_trace_files": 256,
+        "feedback_generations": 128,
+        "eligible_feedback": 128,
+        "ineligible_feedback": 0,
+        "terminal_teacher_forwards": 128,
+        "recorded_presentations": 256,
+        "recorded_adam_rows": 128,
+        "presentations": 256,
+        "adam_steps": 128,
+        "startup_forwards": 2,
+        "startup_backwards": 2,
+        "startup_adam_steps": 0,
+        "predictor_response_forwards": 128,
+        "predictor_head_chunks": 1024,
+        "evaluation_generations": 64,
+        "complete_response_generations": 192
+      },
+      "cost_seconds": {
+        "collection": 135.99415807053447,
+        "feedback_preparation": 24.507258128374815,
+        "teacher_preparation_nested": 19.741188768297434,
+        "training": 560.1592146903276,
+        "training_activation": 1.4841023795306683,
+        "publication_and_offload": 16.818313717842102,
+        "compiler_startup": 9.045704517513514,
+        "predictor_before": 14.743837155401707,
+        "predictor_after": 10.650637172162533,
+        "predictor_fit": 0.06340329721570015,
+        "collection_engine_loading": 30.846956979483366,
+        "collection_engine_shutdown": 0.5456716679036617,
+        "final_evaluation_elapsed": 88.58768964931369,
+        "final_engine_loading": 28.125376988202333,
+        "final_request": 59.94981540739536,
+        "final_native_generation": 58.05151440948248
+      },
+      "execution_commit": "e23611cffabf279b7c21187cb273931a4a216e0e",
+      "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+      "started_epoch": 1796362676.3558311,
+      "ended_epoch": 1796363583.7288134,
+      "elapsed_seconds": 907.3729825019836,
+      "error": null,
+      "event_result": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/serial-a/events/20261204T053804698248Z/event-005/result.json",
+      "event_status": "completed",
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/events/20261204T053804698248Z/event-005/checkpoint",
+      "native_trace_file_scope": "Artifact inventory only: a generation may produce both an engine JSON and a trace JSON. Count completed generations from collection outcomes.",
+      "collection_counts_agree": true,
+      "recipe": {
+        "learning_rate": 0.0003,
+        "effective_learning_rates": [
+          0.0003
+        ],
+        "passes_per_event": 2,
+        "starting_optimizer_steps": 512,
+        "starting_presentations": 1024
+      },
+      "cumulative_optimizer_steps": 640,
+      "cumulative_presentations": 1280,
+      "peak_training_cuda_bytes": 20726293504,
+      "predictor_work": {
+        "before_work": {
+          "response_forwards_attempted": 64,
+          "response_forwards": 64,
+          "head_chunks_attempted": 512,
+          "head_chunks": 512,
+          "blocks": 4096
+        },
+        "after_work": {
+          "response_forwards_attempted": 64,
+          "response_forwards": 64,
+          "head_chunks_attempted": 512,
+          "head_chunks": 512,
+          "blocks": 4096
+        }
+      },
+      "evaluation_validity": {
+        "status": "completed",
+        "valid_executions": 64,
+        "invalid_executions": 0,
+        "failed_executions": 0,
+        "unattempted_executions": 0
+      },
+      "partial_work_caveat": null
+    },
+    {
+      "name": "serial-b",
+      "status": "completed",
+      "receipt": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/serial-b/receipt.json",
+      "work": {
+        "native_trace_files": 256,
+        "feedback_generations": 128,
+        "eligible_feedback": 128,
+        "ineligible_feedback": 0,
+        "terminal_teacher_forwards": 128,
+        "recorded_presentations": 256,
+        "recorded_adam_rows": 128,
+        "presentations": 256,
+        "adam_steps": 128,
+        "startup_forwards": 2,
+        "startup_backwards": 2,
+        "startup_adam_steps": 0,
+        "predictor_response_forwards": 128,
+        "predictor_head_chunks": 1024,
+        "evaluation_generations": 64,
+        "complete_response_generations": 192
+      },
+      "cost_seconds": {
+        "collection": 135.60631194710732,
+        "feedback_preparation": 24.036168720573187,
+        "teacher_preparation_nested": 19.728659238666296,
+        "training": 556.8583655171096,
+        "training_activation": 1.5333698838949203,
+        "publication_and_offload": 15.835900358855724,
+        "compiler_startup": 9.029733549803495,
+        "predictor_before": 14.677424363791943,
+        "predictor_after": 10.721088986843824,
+        "predictor_fit": 0.06277423352003098,
+        "collection_engine_loading": 29.5908681191504,
+        "collection_engine_shutdown": 0.3429936170578003,
+        "final_evaluation_elapsed": 89.10655352845788,
+        "final_engine_loading": 28.781069193035364,
+        "final_request": 59.819046914577484,
+        "final_native_generation": 58.05583395808935
+      },
+      "execution_commit": "e23611cffabf279b7c21187cb273931a4a216e0e",
+      "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+      "started_epoch": 1796363586.6222095,
+      "ended_epoch": 1796364487.9835348,
+      "elapsed_seconds": 901.3613255023956,
+      "error": null,
+      "event_result": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/serial-b/events/20261204T055315007560Z/event-005/result.json",
+      "event_status": "completed",
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-b/events/20261204T055315007560Z/event-005/checkpoint",
+      "native_trace_file_scope": "Artifact inventory only: a generation may produce both an engine JSON and a trace JSON. Count completed generations from collection outcomes.",
+      "collection_counts_agree": true,
+      "recipe": {
+        "learning_rate": 0.0003,
+        "effective_learning_rates": [
+          0.0003
+        ],
+        "passes_per_event": 2,
+        "starting_optimizer_steps": 512,
+        "starting_presentations": 1024
+      },
+      "cumulative_optimizer_steps": 640,
+      "cumulative_presentations": 1280,
+      "peak_training_cuda_bytes": 20726293504,
+      "predictor_work": {
+        "before_work": {
+          "response_forwards_attempted": 64,
+          "response_forwards": 64,
+          "head_chunks_attempted": 512,
+          "head_chunks": 512,
+          "blocks": 4096
+        },
+        "after_work": {
+          "response_forwards_attempted": 64,
+          "response_forwards": 64,
+          "head_chunks_attempted": 512,
+          "head_chunks": 512,
+          "blocks": 4096
+        }
+      },
+      "evaluation_validity": {
+        "status": "completed",
+        "valid_executions": 64,
+        "invalid_executions": 0,
+        "failed_executions": 0,
+        "unattempted_executions": 0
+      },
+      "partial_work_caveat": null
+    },
+    {
+      "name": "concurrent-a",
+      "status": "completed",
+      "receipt": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/concurrent-a/receipt.json",
+      "work": {
+        "native_trace_files": 256,
+        "feedback_generations": 128,
+        "eligible_feedback": 128,
+        "ineligible_feedback": 0,
+        "terminal_teacher_forwards": 128,
+        "recorded_presentations": 256,
+        "recorded_adam_rows": 128,
+        "presentations": 256,
+        "adam_steps": 128,
+        "startup_forwards": 2,
+        "startup_backwards": 2,
+        "startup_adam_steps": 0,
+        "predictor_response_forwards": 128,
+        "predictor_head_chunks": 1024,
+        "evaluation_generations": 64,
+        "complete_response_generations": 192
+      },
+      "cost_seconds": {
+        "collection": 204.30255599692464,
+        "feedback_preparation": 25.883610770106316,
+        "teacher_preparation_nested": 22.349516931921244,
+        "training": 1127.1112396903336,
+        "training_activation": 1.6899713762104511,
+        "publication_and_offload": 17.36169359460473,
+        "compiler_startup": 14.540451277047396,
+        "predictor_before": 19.646599106490612,
+        "predictor_after": 10.700919400900602,
+        "predictor_fit": 0.06888105720281601,
+        "collection_engine_loading": 30.82122866809368,
+        "collection_engine_shutdown": 0.7436835244297981,
+        "final_evaluation_elapsed": 88.88406459242105,
+        "final_engine_loading": 28.29627927020192,
+        "final_request": 59.780527733266354,
+        "final_native_generation": 57.66481551155448
+      },
+      "execution_commit": "e23611cffabf279b7c21187cb273931a4a216e0e",
+      "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+      "started_epoch": 1796364515.2869682,
+      "ended_epoch": 1796366356.0429494,
+      "elapsed_seconds": 1840.7559814453125,
+      "error": null,
+      "event_result": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/concurrent-a/events/20261204T060844290380Z/event-005/result.json",
+      "event_status": "completed",
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-a/events/20261204T060844290380Z/event-005/checkpoint",
+      "native_trace_file_scope": "Artifact inventory only: a generation may produce both an engine JSON and a trace JSON. Count completed generations from collection outcomes.",
+      "collection_counts_agree": true,
+      "recipe": {
+        "learning_rate": 0.0003,
+        "effective_learning_rates": [
+          0.0003
+        ],
+        "passes_per_event": 2,
+        "starting_optimizer_steps": 512,
+        "starting_presentations": 1024
+      },
+      "cumulative_optimizer_steps": 640,
+      "cumulative_presentations": 1280,
+      "peak_training_cuda_bytes": 20726293504,
+      "predictor_work": {
+        "before_work": {
+          "response_forwards_attempted": 64,
+          "response_forwards": 64,
+          "head_chunks_attempted": 512,
+          "head_chunks": 512,
+          "blocks": 4096
+        },
+        "after_work": {
+          "response_forwards_attempted": 64,
+          "response_forwards": 64,
+          "head_chunks_attempted": 512,
+          "head_chunks": 512,
+          "blocks": 4096
+        }
+      },
+      "evaluation_validity": {
+        "status": "completed",
+        "valid_executions": 64,
+        "invalid_executions": 0,
+        "failed_executions": 0,
+        "unattempted_executions": 0
+      },
+      "partial_work_caveat": null
+    },
+    {
+      "name": "concurrent-b",
+      "status": "completed",
+      "receipt": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/concurrent-b/receipt.json",
+      "work": {
+        "native_trace_files": 256,
+        "feedback_generations": 128,
+        "eligible_feedback": 128,
+        "ineligible_feedback": 0,
+        "terminal_teacher_forwards": 128,
+        "recorded_presentations": 256,
+        "recorded_adam_rows": 128,
+        "presentations": 256,
+        "adam_steps": 128,
+        "startup_forwards": 2,
+        "startup_backwards": 2,
+        "startup_adam_steps": 0,
+        "predictor_response_forwards": 128,
+        "predictor_head_chunks": 1024,
+        "evaluation_generations": 64,
+        "complete_response_generations": 192
+      },
+      "cost_seconds": {
+        "collection": 135.9519992172718,
+        "feedback_preparation": 24.53262672573328,
+        "teacher_preparation_nested": 20.216839987784624,
+        "training": 1244.7757778726518,
+        "training_activation": 1.7730592302978039,
+        "publication_and_offload": 16.873271357268095,
+        "compiler_startup": 16.42222150415182,
+        "predictor_before": 22.35760882869363,
+        "predictor_after": 15.524025928229094,
+        "predictor_fit": 0.06829854100942612,
+        "collection_engine_loading": 32.02333130314946,
+        "collection_engine_shutdown": 0.5438816137611866,
+        "final_evaluation_elapsed": 88.80868046730757,
+        "final_engine_loading": 27.84910762310028,
+        "final_request": 60.15843626484275,
+        "final_native_generation": 57.85377972573042
+      },
+      "execution_commit": "e23611cffabf279b7c21187cb273931a4a216e0e",
+      "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+      "started_epoch": 1796364515.2831461,
+      "ended_epoch": 1796366266.870943,
+      "elapsed_seconds": 1751.587797164917,
+      "error": null,
+      "event_result": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/concurrent-b/events/20261204T060844265946Z/event-005/result.json",
+      "event_status": "completed",
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-b/events/20261204T060844265946Z/event-005/checkpoint",
+      "native_trace_file_scope": "Artifact inventory only: a generation may produce both an engine JSON and a trace JSON. Count completed generations from collection outcomes.",
+      "collection_counts_agree": true,
+      "recipe": {
+        "learning_rate": 0.0003,
+        "effective_learning_rates": [
+          0.0003
+        ],
+        "passes_per_event": 2,
+        "starting_optimizer_steps": 512,
+        "starting_presentations": 1024
+      },
+      "cumulative_optimizer_steps": 640,
+      "cumulative_presentations": 1280,
+      "peak_training_cuda_bytes": 20726293504,
+      "predictor_work": {
+        "before_work": {
+          "response_forwards_attempted": 64,
+          "response_forwards": 64,
+          "head_chunks_attempted": 512,
+          "head_chunks": 512,
+          "blocks": 4096
+        },
+        "after_work": {
+          "response_forwards_attempted": 64,
+          "response_forwards": 64,
+          "head_chunks_attempted": 512,
+          "head_chunks": 512,
+          "blocks": 4096
+        }
+      },
+      "evaluation_validity": {
+        "status": "completed",
+        "valid_executions": 64,
+        "invalid_executions": 0,
+        "failed_executions": 0,
+        "unattempted_executions": 0
+      },
+      "partial_work_caveat": null
+    }
+  ],
+  "independent_cpu_audit": {
+    "path": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/attempt-001/independent-audit/AUDIT.json",
+    "status": "passed",
+    "checks": 2617,
+    "failure_count": 0,
+    "seconds": 112.17795777320862,
+    "started_epoch": 1796366465.6702642,
+    "ended_epoch": 1796366577.8482215,
+    "independence": "standalone CPU code; no production comparison imports; shared reviewer context",
+    "audit_code_sha256": "23e8a81fc792f43d6fc1f2bf6dd44f832776b5c1c1815fd96cc36eb3fa73e402",
+    "full_check_sha256": "4fc9340991ffcd5731c365d90e9d3e05ac74a0767fe3360ec1e1cda989847121",
+    "qualified_plan_sha256": "6f32bf96f15b04c6aaee7d4149cb30edb9d5ef12750dadb18c90ecb208d3a306",
+    "elapsed_from_original_stage_a_clock_seconds": 11735.41407084465,
+    "cost_scope": "Additional CPU audit after the native controller ended; excluded from native pair, RUN elapsed and worker sums. It is not new GPU experiment work."
+  },
+  "actual_totals": {
+    "eligible_feedback": 512,
+    "presentations": 1024,
+    "adam_steps": 512,
+    "startup_forwards": 8,
+    "startup_backwards": 8,
+    "startup_adam_steps": 0,
+    "predictor_response_forwards": 512,
+    "evaluation_generations": 256,
+    "feedback_generations": 512,
+    "ineligible_feedback": 0,
+    "complete_response_generations": 768,
+    "terminal_teacher_forwards": 512,
+    "predictor_head_chunks": 4096
+  },
+  "work_checks": {
+    "eligible_feedback": {
+      "actual": 512,
+      "expected": 512,
+      "passed": true
+    },
+    "presentations": {
+      "actual": 1024,
+      "expected": 1024,
+      "passed": true
+    },
+    "adam_steps": {
+      "actual": 512,
+      "expected": 512,
+      "passed": true
+    },
+    "startup_forwards": {
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    "startup_backwards": {
+      "actual": 8,
+      "expected": 8,
+      "passed": true
+    },
+    "startup_adam_steps": {
+      "actual": 0,
+      "expected": 0,
+      "passed": true
+    },
+    "predictor_response_forwards": {
+      "actual": 512,
+      "expected": 512,
+      "passed": true
+    },
+    "evaluation_generations": {
+      "actual": 256,
+      "expected": 256,
+      "passed": true
+    }
+  },
+  "timing_checks": {
+    "recomputed_reduction": -0.01654067670644843,
+    "reported_reduction": -0.01654067670644843,
+    "arithmetic_matches": true,
+    "whole_pair_only_speed_gate": true
+  },
+  "original_stage_a_clock": {
+    "path": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/support/ORIGINAL_CLOCK.json",
+    "started_epoch": 1796354842.4341507,
+    "elapsed_at_attempt_end_seconds": 11560.165474414825,
+    "clock_reset": false
+  },
+  "phase_costs": {
+    "serial-leases": {
+      "lease_wait_seconds_sum": 0.0017576217651367188,
+      "waits": [
+        {
+          "worker_id": "serial-a",
+          "phase": "training",
+          "wait_seconds": 0.0003077983856201172
+        },
+        {
+          "worker_id": "serial-a",
+          "phase": "serving",
+          "wait_seconds": 0.00012111663818359375
+        },
+        {
+          "worker_id": "serial-a",
+          "phase": "training",
+          "wait_seconds": 0.0005109310150146484
+        },
+        {
+          "worker_id": "serial-a",
+          "phase": "serving",
+          "wait_seconds": 0.00013184547424316406
+        },
+        {
+          "worker_id": "serial-b",
+          "phase": "training",
+          "wait_seconds": 0.0002849102020263672
+        },
+        {
+          "worker_id": "serial-b",
+          "phase": "serving",
+          "wait_seconds": 0.00013017654418945312
+        },
+        {
+          "worker_id": "serial-b",
+          "phase": "training",
+          "wait_seconds": 0.00013256072998046875
+        },
+        {
+          "worker_id": "serial-b",
+          "phase": "serving",
+          "wait_seconds": 0.00013828277587890625
+        }
+      ],
+      "lease_active_worker_seconds_sum": 1790.739432811737,
+      "lease_active_union_seconds": 1790.739432811737,
+      "open_tokens": [],
+      "scope": "Allocated phase lifetimes include CPU/readout/publication work; not measured GPU utilization."
+    },
+    "concurrent-leases": {
+      "lease_wait_seconds_sum": 420.35875415802,
+      "waits": [
+        {
+          "worker_id": "concurrent-b",
+          "phase": "training",
+          "wait_seconds": 0.0002968311309814453
+        },
+        {
+          "worker_id": "concurrent-a",
+          "phase": "training",
+          "wait_seconds": 0.0002777576446533203
+        },
+        {
+          "worker_id": "concurrent-b",
+          "phase": "serving",
+          "wait_seconds": 0.0005681514739990234
+        },
+        {
+          "worker_id": "concurrent-a",
+          "phase": "serving",
+          "wait_seconds": 194.63608026504517
+        },
+        {
+          "worker_id": "concurrent-b",
+          "phase": "training",
+          "wait_seconds": 31.06912922859192
+        },
+        {
+          "worker_id": "concurrent-a",
+          "phase": "training",
+          "wait_seconds": 0.000148773193359375
+        },
+        {
+          "worker_id": "concurrent-b",
+          "phase": "serving",
+          "wait_seconds": 105.5834743976593
+        },
+        {
+          "worker_id": "concurrent-a",
+          "phase": "serving",
+          "wait_seconds": 89.06877875328064
+        }
+      ],
+      "lease_active_worker_seconds_sum": 3152.5978260040283,
+      "lease_active_union_seconds": 1831.0668647289276,
+      "open_tokens": [],
+      "scope": "Allocated phase lifetimes include CPU/readout/publication work; not measured GPU utilization."
+    }
+  },
+  "prior_attempts": [
+    {
+      "path": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/full_colocation_audit/received/support/COLOCATION.json",
+      "receipt": {
+        "status": "completed_not_beneficial_for_training",
+        "execution_commit": "f73c1e82e61e3211c7e58e552ec9c48150d83fa2",
+        "main_execution_unchanged": "8646fddf25e628f9d4a5515810edb5b6b679b81d",
+        "presentations": 32,
+        "temporary_optimizer_steps": 16,
+        "startup_forwards": 8,
+        "startup_backwards": 8,
+        "generations": 0,
+        "wall_seconds": 244.4618535041809,
+        "worker_seconds_sum": 310.58929147943854,
+        "worker_seconds_are_not_physical_gpu_card_seconds": true,
+        "comparison": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/COMPARISON.json",
+        "density": 1,
+        "final_report_instruction": "Include this separate engineering qualification cost; do not count its disposable states as trial progress."
+      }
+    }
+  ],
+  "missing_artifacts": [],
+  "cost_rules": [
+    "Worker elapsed sums and pair makespan are different quantities.",
+    "Teacher preparation is nested in feedback preparation; do not double-count.",
+    "Final evaluation elapsed includes loading and request timing; do not add those again.",
+    "Phase lease union includes CPU activity and is not GPU-active time.",
+    "Native graph-capture initialization forwards lack separate exact counters; startup elapsed remains charged.",
+    "One full A0 event per clone is a bounded scheduling test, not all Stage A recipes or eight-event throughput."
+  ]
+}

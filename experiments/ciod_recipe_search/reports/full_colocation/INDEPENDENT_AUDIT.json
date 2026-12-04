@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "started_epoch": 1796366465.6702642,
+  "root": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001",
+  "independence": "standalone CPU code; no production comparison imports; shared reviewer context",
+  "audit_code_sha256": "23e8a81fc792f43d6fc1f2bf6dd44f832776b5c1c1815fd96cc36eb3fa73e402",
+  "full_check_sha256": "4fc9340991ffcd5731c365d90e9d3e05ac74a0767fe3360ec1e1cda989847121",
+  "qualified_plan_sha256": "6f32bf96f15b04c6aaee7d4149cb30edb9d5ef12750dadb18c90ecb208d3a306",
+  "metrics": {
+    "serial_pair_seconds": 1814.0166446641088,
+    "concurrent_pair_seconds": 1844.0217075236142,
+    "completion_time_reduction": -0.01654067670644843,
+    "minimum_GPU_free_MiB": 30885,
+    "minimum_host_available_bytes": 127178420224
+  },
+  "accounting": {
+    "feedback_generations": 512,
+    "eligible_feedback": 512,
+    "training_presentations": 1024,
+    "Adam_steps": 512,
+    "startup_forwards": 8,
+    "startup_backwards": 8,
+    "startup_Adam_steps": 0,
+    "predictor_response_forwards": 512,
+    "evaluation_generations": 256,
+    "complete_response_generations": 768
+  },
+  "phase_audit": {
+    "serial": {
+      "events": 26,
+      "intervals": 10,
+      "peak_active": 1,
+      "exclusive_intervals": 4
+    },
+    "concurrent": {
+      "events": 26,
+      "intervals": 10,
+      "peak_active": 2,
+      "exclusive_intervals": 4
+    }
+  },
+  "timing_bounds": {
+    "serial": {
+      "controller_pair_seconds": 1814.0166446641088,
+      "worker_envelope_seconds": 1811.627703666687
+    },
+    "concurrent": {
+      "controller_pair_seconds": 1844.0217075236142,
+      "worker_envelope_seconds": 1840.7598032951355
+    }
+  },
+  "native_execution_commit": "e23611cffabf279b7c21187cb273931a4a216e0e",
+  "original_campaign_clock": 1796354842.4341507,
+  "independent_admission": false,
+  "ended_epoch": 1796366577.8482215,
+  "seconds": 112.17795777320862,
+  "checks": 2617,
+  "comparisons": {
+    "scalars": 16670905,
+    "tensors": 2472,
+    "tensor_coordinates": 18485796936,
+    "feedback_packet_pairs": 384
+  },
+  "failure_count": 0,
+  "failures": [],
+  "limits": [
+    "One full event per clone; fixed run ordering/cache history, no universal speed guarantee.",
+    "Resource samples can miss transients; native peaks remain in event receipts.",
+    "Pair durations are controller measurements checked against independent worker envelopes.",
+    "Four simultaneous full-pool production admission remains separate."
+  ]
+}
