@@ -92,8 +92,16 @@ def train(arguments):
     observer = (DevelopmentObserver(arguments.root, arguments.trial,
                                     include_parent=arguments.observe_parent)
                 if arguments.observe else None)
+    phase_guard = None
+    if getattr(arguments, "phase_directory", None) is not None:
+        from .phases import PhaseCoordinator
+        phase_guard = PhaseCoordinator(
+            arguments.phase_directory, worker_id=arguments.trial,
+            gpu=os.environ["CUDA_VISIBLE_DEVICES"],
+            training_slots_per_gpu=arguments.training_slots,
+        )
     result = run_online(config, recipe_fork=arguments.fork, event_observer=observer,
-                        initial_references=references)
+                        initial_references=references, phase_guard=phase_guard)
     if result["status"] != "online_completed":
         raise RuntimeError(f"Training stopped before its declared endpoint: {result['status']}")
     return result
@@ -156,6 +164,8 @@ def main():
     parser.add_argument("--checkpoint", type=Path)
     parser.add_argument("--panel", type=Path)
     parser.add_argument("--warmups", type=int, default=0)
+    parser.add_argument("--phase-directory", type=Path)
+    parser.add_argument("--training-slots", type=int, choices=(1, 2), default=1)
     arguments = parser.parse_args()
     arguments.receipt.parent.mkdir(parents=True, exist_ok=True)
     started = time.time()

@@ -17,7 +17,7 @@ from safetensors.torch import load_file
 
 from graduate.config.settings import Configuration
 from graduate.feedback.requests import GenerationRequest
-from graduate.online.workflow import _check_initial_references, run_online
+from graduate.online.workflow import _check_initial_references, _gpu_phase, run_online
 from graduate.training.checkpoint import (
     capture_rng, publish_checkpoint, read_checkpoint, read_recipe_fork,
     restore_recipe_fork, restore_training_state,
@@ -305,6 +305,149 @@ class RuntimeTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "different parents"):
                 run_online(config, recipe_fork=self.root / "different")
         read.assert_not_called()
+
+    def test_phase_default_adds_no_cuda_work_and_guard_cleans_before_release(self):
+        ordering = []
+
+        @contextmanager
+        def guard(name):
+            ordering.append(("enter", name))
+            try:
+                yield
+            finally:
+                ordering.append(("exit", name))
+
+        with patch("torch.cuda.is_initialized", return_value=True), \
+                patch("torch.cuda.synchronize", side_effect=lambda: ordering.append("sync")), \
+                patch("torch.cuda.empty_cache", side_effect=lambda: ordering.append("empty")):
+            with _gpu_phase(None, "training"):
+                ordering.append("default")
+            self.assertEqual(ordering, ["default"])
+            with _gpu_phase(guard, "training"):
+                ordering.append("work")
+        self.assertEqual(ordering, ["default", ("enter", "training"), "work", "sync", "empty",
+                                    ("exit", "training")])
+
+    def test_phase_failure_reaches_guard_without_a_successful_release(self):
+        errors = []
+
+        @contextmanager
+        def guard(_):
+            try:
+                yield
+            except RuntimeError as error:
+                errors.append(str(error))
+                raise
+
+        with patch("torch.cuda.synchronize") as synchronize, \
+                patch("torch.cuda.empty_cache") as empty:
+            with self.assertRaisesRegex(RuntimeError, "native failure"):
+                with _gpu_phase(guard, "training"):
+                    raise RuntimeError("native failure")
+        self.assertEqual(errors, ["native failure"])
+        synchronize.assert_not_called()
+        empty.assert_not_called()
+
+    def test_phase_integration_keeps_restore_probe_collection_training_and_final_order(self):
+        config = self.workflow_fixture()
+        actions = []
+
+        class Guard:
+            active = None
+
+            @contextmanager
+            def __call__(guard, name):
+                self.assertIsNone(guard.active)
+                guard.active = name
+                actions.append(("enter", name))
+                try:
+                    yield
+                finally:
+                    actions.append(("exit", name))
+                    guard.active = None
+
+            def share(guard):
+                self.assertEqual(guard.active, "serving")
+                actions.append("share")
+                guard.active = "collection"
+
+        guard = Guard()
+        current_guard = [None]
+
+        def require(phase):
+            if current_guard[0] is not None:
+                self.assertEqual(current_guard[0].active, phase)
+
+        def load_model(_, device):
+            require("training")
+            self.assertEqual(device, "cpu")
+            model = TinyModel()
+            model.draft_model.load_state_dict(load_file(str(self.parent / "model.safetensors")))
+            return model
+
+        @contextmanager
+        def engine(*_):
+            require("serving")
+            yield object()
+            require("collection")
+
+        def observer(**kwargs):
+            require("serving")
+
+        def collect(*args, **kwargs):
+            require("collection")
+            return {"consumed_requests": 128, "training_responses": 128,
+                    "feedback_manifest": "fixture-manifest.json"}
+
+        def feedback(*_):
+            require("training")
+            return [object()] * 128
+
+        def move(*_):
+            require("training")
+
+        def train(model, optimizer, feedback, event_config, path, **kwargs):
+            require("training")
+            self.assertEqual(event_config.training.passes_per_event, 2)
+            # Tiny CPU update makes RNG/Adam equivalence observable in this fixture.
+            for parameter in model.parameters():
+                parameter.grad = torch.rand_like(parameter)
+            optimizer.step()
+            optimizer.zero_grad(set_to_none=True)
+            random.random()
+            np.random.random()
+            return {"responses": 128, "presentations": 256, "optimizer_steps": 128,
+                    "training_seconds": 1.0}
+
+        def evaluate(*args, **kwargs):
+            require("serving")
+            return {"status": "completed", "records_path": "fixture-final.json"}
+
+        results = []
+        with patch.dict(sys.modules, {"graduate.training.model": SimpleNamespace(load_model=load_model)}), \
+                patch("graduate.online.workflow.collection_engine", engine), \
+                patch("graduate.online.workflow.collect_requests", side_effect=collect), \
+                patch("graduate.online.workflow.load_feedback_pool", side_effect=feedback), \
+                patch("graduate.online.workflow.move_training_state", side_effect=move), \
+                patch("graduate.online.workflow.prepare_training", return_value={"optimizer_steps": 0}), \
+                patch("graduate.online.workflow.train_event", side_effect=train), \
+                patch("graduate.online.workflow.evaluate_checkpoint", side_effect=evaluate), \
+                patch("torch.cuda.reset_peak_memory_stats"), \
+                patch("torch.cuda.max_memory_allocated", return_value=0), \
+                patch("torch.cuda.empty_cache"):
+            for selected_guard in (None, guard):
+                current_guard[0] = selected_guard
+                results.append(run_online(config, event_observer=observer, phase_guard=selected_guard))
+        self.assertEqual(actions, [("enter", "training"), ("exit", "training"),
+                                   ("enter", "serving"), "share", ("exit", "serving"),
+                                   ("enter", "training"), ("exit", "training"),
+                                   ("enter", "serving"), ("exit", "serving")])
+        states = [read_checkpoint(Path(result["final_draft"]), config) for result in results]
+        for name in ("optimizer", "rng", "trainable_names", "training_mode"):
+            self.assert_nested_equal(states[0][name], states[1][name])
+        weights = [load_file(str(Path(result["final_draft"]) / "model.safetensors")) for result in results]
+        self.assert_nested_equal(weights[0], weights[1])
+        self.assertEqual([result["cumulative_optimizer_steps"] for result in results], [640, 640])
 
 
 if __name__ == "__main__":

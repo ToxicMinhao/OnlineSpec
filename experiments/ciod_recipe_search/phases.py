@@ -1,9 +1,9 @@
 """Cooperative GPU phase leases for independent recipe workers.
 
-Training may share a card up to the qualified capacity. Serving is exclusive
-across the campaign, so inline checkpoint-selection probes remain uncontended.
-Workers acquire before GPU activation and release after parking/engine closure;
-the coordinator never suspends a process holding live CUDA work.
+Training and collection may share a card up to the qualified capacity. Serving
+startup and checkpoint-selection probes begin exclusively across the campaign.
+A live engine can downgrade its lease to shared work after its probe finishes.
+Workers release only after parking/engine closure; no live process is suspended.
 """
 
 from contextlib import contextmanager
@@ -119,6 +119,25 @@ class PhaseCoordinator:
             else:
                 state["waiting"] = [row for row in state["waiting"] if row["token"] != request["token"]]
                 self.record("cancelled", request, error=str(error) if error else None)
+            self.grant(state)
+
+    def share(self):
+        """Atomically downgrade this worker's exclusive engine lease.
+
+        The engine stays resident for collection. Existing queue order still
+        prevents new shared work from jumping an earlier exclusive request.
+        An upgrade while holding shared GPU allocations is never supported.
+        """
+        with self.locked_state() as state:
+            owned = [row for row in state["active"].values()
+                     if row["worker_id"] == self.worker_id and row["pid"] == os.getpid()]
+            if len(owned) != 1 or owned[0]["phase"] != "serving" or owned[0].get("failed"):
+                raise ValueError("Only an active exclusive serving lease can become shared work")
+            active = owned[0]
+            if len(state["active"]) != 1:
+                raise RuntimeError("An exclusive serving lease overlapped another active phase")
+            active.update(phase="training", shared_epoch=time.time())
+            self.record("downgraded_to_shared", active, previous_phase="serving")
             self.grant(state)
 
     @contextmanager

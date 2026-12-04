@@ -117,6 +117,67 @@ class PhaseSchedulingTests(unittest.TestCase):
             self.assertEqual([row["action"] for row in events], ["requested", "granted", "released"])
             self.assertGreaterEqual(events[-1]["active_seconds"], 0)
 
+    def test_live_engine_downgrade_admits_shared_work_without_releasing_owner(self):
+        with tempfile.TemporaryDirectory() as directory:
+            engine = PhaseCoordinator(directory, worker_id="engine", gpu="GPU0", training_slots_per_gpu=2)
+            trainer = PhaseCoordinator(directory, worker_id="trainer", gpu="GPU0", training_slots_per_gpu=2)
+            with engine("serving"):
+                waiting = trainer.request("training")
+                before = json.loads(engine.state_path.read_text())
+                self.assertEqual(len(before["active"]), 1)
+                token = next(iter(before["active"]))
+                engine.share()
+                after = json.loads(engine.state_path.read_text())
+                self.assertEqual(set(after["active"]), {token, waiting["token"]})
+                self.assertEqual(after["active"][token]["phase"], "training")
+                self.assertEqual(after["active"][token]["worker_id"], "engine")
+                trainer.release(waiting, entered=True)
+                with self.assertRaisesRegex(ValueError, "exclusive serving"):
+                    engine.share()
+            self.assertEqual(json.loads(engine.state_path.read_text())["active"], {})
+
+    def test_downgrade_respects_single_slot_and_queued_exclusive_priority(self):
+        for capacity in (1, 2):
+            with self.subTest(capacity=capacity), tempfile.TemporaryDirectory() as directory:
+                engine = PhaseCoordinator(directory, worker_id="engine", gpu="GPU0",
+                                          training_slots_per_gpu=capacity)
+                probe = PhaseCoordinator(directory, worker_id="probe", gpu="GPU1",
+                                         training_slots_per_gpu=capacity)
+                trainer = PhaseCoordinator(directory, worker_id="trainer", gpu="GPU0",
+                                           training_slots_per_gpu=capacity)
+                with engine("serving"):
+                    probe_request = probe.request("serving")
+                    training_request = trainer.request("training")
+                    engine.share()
+                    ledger = json.loads(engine.state_path.read_text())
+                    self.assertEqual(len(ledger["active"]), 1)
+                    self.assertEqual([row["worker_id"] for row in ledger["waiting"]], ["probe", "trainer"])
+                ledger = json.loads(engine.state_path.read_text())
+                self.assertEqual([row["worker_id"] for row in ledger["active"].values()], ["probe"])
+                probe.release(probe_request, entered=True)
+                trainer.release(training_request, entered=True)
+
+    def test_downgrade_without_owned_serving_lease_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            coordinator = PhaseCoordinator(directory, worker_id="A0", gpu="GPU0")
+            with self.assertRaisesRegex(ValueError, "exclusive serving"):
+                coordinator.share()
+            with coordinator("training"):
+                with self.assertRaisesRegex(ValueError, "exclusive serving"):
+                    coordinator.share()
+
+    def test_failure_after_downgrade_still_blocks_all_admission(self):
+        with tempfile.TemporaryDirectory() as directory:
+            coordinator = PhaseCoordinator(directory, worker_id="A0", gpu="GPU0")
+            with self.assertRaisesRegex(RuntimeError, "collection failed"):
+                with coordinator("serving"):
+                    coordinator.share()
+                    raise RuntimeError("collection failed")
+            state = json.loads(coordinator.state_path.read_text())
+            retained = next(iter(state["active"].values()))
+            self.assertEqual(retained["phase"], "training")
+            self.assertTrue(retained["failed"])
+
     def test_scope_exception_keeps_blocked_lease_until_verified_process_exit(self):
         with tempfile.TemporaryDirectory() as directory:
             coordinator = PhaseCoordinator(directory, worker_id="A0", gpu="GPU0")
