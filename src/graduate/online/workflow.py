@@ -1,6 +1,7 @@
 """Collect, train and save complete events; evaluate on separate requests."""
 
 from contextlib import contextmanager
+from copy import deepcopy
 from datetime import datetime, timezone
 import gc
 import json
@@ -11,7 +12,8 @@ import torch
 
 from graduate.training.batches import load_feedback_pool, read_feature_layout
 from graduate.training.checkpoint import (
-    preserve_training_rng, publish_checkpoint, read_checkpoint, restore_training_state,
+    preserve_training_rng, publish_checkpoint, read_checkpoint, read_recipe_fork,
+    restore_recipe_fork, restore_training_state,
 )
 from graduate.training.continuation import FrozenPredictor
 from graduate.training.predictor import PredictorHistory
@@ -70,12 +72,43 @@ def collection_engine(config, event_dir):
         write_json(receipt, serving)
 
 
-def run_online(config):
-    """Resume only completed events; partial-event artifacts remain untouched."""
+def _check_initial_references(references, prepared_evaluation, retained=None):
+    """Bind an external canonical panel without changing a resumed run's outputs."""
+    if set(references) != {request.record_id for request, _ in prepared_evaluation}:
+        raise ValueError("Initial reference identities differ from the evaluation panel.")
+    fields = ("record_id", "prompt_ids", "response_ids", "finish_reason")
+    for request, prompt in prepared_evaluation:
+        reference = references[request.record_id]
+        if (reference.get("record_id") != request.record_id
+                or reference.get("prompt_ids") != prompt
+                or any(name not in reference for name in fields)):
+            raise ValueError(f"Initial reference input or output is incomplete for {request.record_id}.")
+        if retained is not None:
+            previous = retained.get(request.record_id)
+            if previous is None or any(reference[name] != previous.get(name) for name in fields):
+                raise ValueError(f"Initial reference changes the retained canonical output for {request.record_id}.")
+    if retained is not None and set(retained) != set(references):
+        raise ValueError("Initial reference identities differ from retained references.")
+
+
+def run_online(config, *, recipe_fork=None, event_observer=None, initial_references=None):
+    """Run ordinary online learning, with explicit optional experiment hooks.
+
+    recipe_fork names a complete parent and permits only LR/pass changes. The
+    observer receives a published event's serving engine before the next
+    collection, or the existing final evaluation to reuse. It receives no
+    training state and must evaluate with capture=False. RNG is preserved even
+    if it fails; ordinary callers have neither hook enabled.
+    """
     from graduate.training.model import load_model
 
     model = optimizer = None
     active_checkpoint = config.online.resume_from
+    if recipe_fork is not None:
+        recipe_fork = Path(recipe_fork)
+        if active_checkpoint is not None and Path(active_checkpoint) != recipe_fork:
+            raise ValueError("Recipe fork and resume pointer name different parents.")
+        active_checkpoint = recipe_fork
     if active_checkpoint is None:
         requests = read_requests(config.collection.requests)
         evaluation_requests = read_requests(config.evaluation.requests, role="evaluation")
@@ -92,7 +125,8 @@ def run_online(config):
         }
         active_draft = config.models.draft
     else:
-        recovery = read_checkpoint(active_checkpoint, config)
+        reader = read_recipe_fork if recipe_fork is not None else read_checkpoint
+        recovery = reader(active_checkpoint, config)
         progress = recovery["progress"]
         prepared_requests = restore_requests(progress["feedback_inputs"])
         prepared_evaluation = restore_requests(progress["evaluation_inputs"])
@@ -110,6 +144,10 @@ def run_online(config):
         previous = progress["initial_evaluation"]
         progress["initial_evaluation"] = {"references": previous["references"],
                                           "result_path": previous.get("result_path")}
+    if initial_references is not None:
+        retained = (progress["initial_evaluation"]["references"]
+                    if progress["initial_evaluation"] is not None else None)
+        _check_initial_references(initial_references, prepared_evaluation, retained)
 
     completed_before = len(progress["events"])
     remaining_events = config.online.events - completed_before
@@ -138,13 +176,17 @@ def run_online(config):
         "configuration": config.model_dump(mode="json"),
         "requests": progress["feedback_inputs"], "evaluation_requests": progress["evaluation_inputs"],
         "resumed_from": str(active_checkpoint) if active_checkpoint else None,
+        "recipe_fork": str(recipe_fork) if recipe_fork else None,
     })
     if active_checkpoint is not None:
         restored_config = config.with_draft(active_checkpoint)
         model = load_model(restored_config, "cpu")
         optimizer = make_optimizer(model, config.training)
         # Model construction can consume RNG. Restore only after it has finished.
-        restore_training_state(model, optimizer, recovery)
+        if recipe_fork is None:
+            restore_training_state(model, optimizer, recovery)
+        else:
+            restore_recipe_fork(model, optimizer, recovery, config.training)
         del recovery
 
     started = time.perf_counter()
@@ -157,6 +199,21 @@ def run_online(config):
     def save_phase(phase):
         result["phase"] = phase
         write_json(run_dir / "result.json", result)
+
+    def observe(event, serving_config, generator, evaluation=None):
+        if event_observer is None:
+            return
+        # Copies prevent an observer from modifying the restored input stream
+        # or canonical outputs. Evaluation's engine is deliberately borrowed.
+        with preserve_training_rng():
+            event_observer(
+                event=event, config=serving_config,
+                requests=deepcopy(prepared_evaluation),
+                destination=run_dir / f"evaluation-event-{event:03d}",
+                generator=generator,
+                references=deepcopy(progress["initial_evaluation"]["references"]),
+                evaluation=deepcopy(evaluation),
+            )
 
     for event_index in range(completed_before + 1, config.online.events + 1):
         if progress["request_offset"] == len(prepared_requests):
@@ -183,17 +240,22 @@ def run_online(config):
         # exits before loading feedback or moving any training state onto CUDA.
         with preserve_training_rng():
             with collection_engine(serving_config, event_dir) as generator:
+                existing_evaluation = None
                 if progress["initial_evaluation"] is None:
                     save_phase("initial_evaluation")
                     initial_evaluation = evaluate_checkpoint(
                         serving_config, prepared_evaluation, run_dir / "evaluation-initial",
-                        generator=generator,
+                        generator=generator, references=initial_references,
                     )
                     result["initial_evaluation_path"] = str(run_dir / "evaluation-initial/result.json")
                     progress["initial_evaluation"] = {
                         "result_path": result["initial_evaluation_path"],
                         "references": json.loads(Path(initial_evaluation["references_path"]).read_text()),
                     }
+                    existing_evaluation = initial_evaluation
+                if event_observer is not None:
+                    save_phase("event_observer")
+                    observe(event_index - 1, serving_config, generator, existing_evaluation)
                 save_phase("collection")
                 collection = collect_requests(
                     serving_config, prepared_requests[progress["request_offset"]:], event_dir / "collection",
@@ -242,6 +304,15 @@ def run_online(config):
             before["peak_cuda_bytes"] = torch.cuda.max_memory_allocated()
             torch.cuda.reset_peak_memory_stats()
         save_phase("training")
+        effective_learning_rates = [float(group["lr"]) for group in optimizer.param_groups]
+        recipe = {
+            "learning_rate": config.training.learning_rate,
+            "effective_learning_rates": effective_learning_rates,
+            "passes_per_event": config.training.passes_per_event,
+            "starting_optimizer_steps": progress["optimizer_steps"],
+            "starting_presentations": progress["presentations"],
+        }
+        write_json(event_dir / "training_recipe.json", recipe)
         training = train_event(
             model, optimizer, feedback, event_config, event_dir / "presentations.jsonl",
             predictor=predictor,
@@ -287,6 +358,7 @@ def run_online(config):
             "training_objective": event_config.objective.continuation,
             "serving_path": str(event_dir / "serving.json"),
             "collection_path": str(event_dir / "collection/result.json"), "training": training,
+            "recipe": recipe,
             "draft_used_for_collection": str(serving_config.models.draft),
             "published_draft": str(checkpoint_path), "result_path": str(event_dir / "result.json"),
             "training_activation_seconds": training_activation_seconds,
@@ -326,10 +398,11 @@ def run_online(config):
         save_phase("final_evaluation")
         final_config = config.with_draft(active_draft)
         with preserve_training_rng():
-            evaluate_checkpoint(
+            final_evaluation = evaluate_checkpoint(
                 final_config, prepared_evaluation, run_dir / "evaluation-final",
                 references=progress["initial_evaluation"]["references"],
             )
+            observe(len(progress["events"]), final_config, None, final_evaluation)
         result["final_evaluation_path"] = str(run_dir / "evaluation-final/result.json")
         result["status"] = "online_completed"
 
