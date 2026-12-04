@@ -1,0 +1,115 @@
+{
+  "schema": "ciod_recipe_search_inputs_v1",
+  "root": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203",
+  "configs": {
+    "parent": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/parent.toml",
+    "A0": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A0.toml",
+    "A1": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A1.toml",
+    "A2": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A2.toml",
+    "A3": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A3.toml",
+    "A4": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A4.toml",
+    "A5": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A5.toml",
+    "A6": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/configs/A6.toml"
+  },
+  "adaptation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/adaptation.json",
+  "dev_select": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/dev_select.json",
+  "dev_probe": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/dev_probe.json",
+  "warmup": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/warmup.json",
+  "input_bindings": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/INPUT_BINDINGS.json",
+  "selection": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/SELECTION.json",
+  "recipes": [
+    {
+      "trial": "A0",
+      "passes": 2,
+      "learning_rate": 0.0003,
+      "completed_event": 12,
+      "new_feedback_responses": 1024,
+      "total_feedback_responses": 1536,
+      "new_presentations": 2048,
+      "total_presentations": 3072,
+      "new_optimizer_updates": 1024,
+      "total_optimizer_updates": 1536
+    },
+    {
+      "trial": "A1",
+      "passes": 1,
+      "learning_rate": 0.0003,
+      "completed_event": 12,
+      "new_feedback_responses": 1024,
+      "total_feedback_responses": 1536,
+      "new_presentations": 1024,
+      "total_presentations": 2048,
+      "new_optimizer_updates": 512,
+      "total_optimizer_updates": 1024
+    },
+    {
+      "trial": "A2",
+      "passes": 4,
+      "learning_rate": 0.0003,
+      "completed_event": 12,
+      "new_feedback_responses": 1024,
+      "total_feedback_responses": 1536,
+      "new_presentations": 4096,
+      "total_presentations": 5120,
+      "new_optimizer_updates": 2048,
+      "total_optimizer_updates": 2560
+    },
+    {
+      "trial": "A3",
+      "passes": 2,
+      "learning_rate": 0.00015,
+      "completed_event": 12,
+      "new_feedback_responses": 1024,
+      "total_feedback_responses": 1536,
+      "new_presentations": 2048,
+      "total_presentations": 3072,
+      "new_optimizer_updates": 1024,
+      "total_optimizer_updates": 1536
+    },
+    {
+      "trial": "A4",
+      "passes": 2,
+      "learning_rate": 0.0006,
+      "completed_event": 12,
+      "new_feedback_responses": 1024,
+      "total_feedback_responses": 1536,
+      "new_presentations": 2048,
+      "total_presentations": 3072,
+      "new_optimizer_updates": 1024,
+      "total_optimizer_updates": 1536
+    },
+    {
+      "trial": "A5",
+      "passes": 4,
+      "learning_rate": 0.00015,
+      "completed_event": 12,
+      "new_feedback_responses": 1024,
+      "total_feedback_responses": 1536,
+      "new_presentations": 4096,
+      "total_presentations": 5120,
+      "new_optimizer_updates": 2048,
+      "total_optimizer_updates": 2560
+    },
+    {
+      "trial": "A6",
+      "passes": 1,
+      "learning_rate": 0.0006,
+      "completed_event": 12,
+      "new_feedback_responses": 1024,
+      "total_feedback_responses": 1536,
+      "new_presentations": 1024,
+      "total_presentations": 2048,
+      "new_optimizer_updates": 512,
+      "total_optimizer_updates": 1024
+    }
+  ],
+  "shared_parent": {
+    "completed_events": 4,
+    "eligible_feedback": 512,
+    "presentations": 1024,
+    "optimizer_updates": 512,
+    "initial_predictor": null
+  },
+  "new_branch_optimizer_updates": 8192,
+  "canonical_references": "Establish once from compatible shared E4, then use identical subset maps"
+}
