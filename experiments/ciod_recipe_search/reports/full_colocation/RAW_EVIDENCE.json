@@ -1,0 +1,16 @@
+{
+  "archive": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/compact_attempt-001.tar.gz",
+  "bytes": 53377425,
+  "sha256": "d62bc130b9709f054a0781731e24d1a18c99234203c061e6c986c971446e188e",
+  "raw_compact_files": 3447,
+  "raw_compact_bytes": 465517173,
+  "verified_fenrir_copy": {
+    "status": "verified",
+    "archive_sha256": "d62bc130b9709f054a0781731e24d1a18c99234203c061e6c986c971446e188e",
+    "archive_bytes": 53377425,
+    "received_directory": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/full_colocation_audit/received",
+    "audit_status": "passed"
+  },
+  "native_root": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001",
+  "retained_contents": "All raw compact request/trace, presentation, predictor, evaluation, resource and phase records; tensor payloads are handled by the separate retirement ledger."
+}

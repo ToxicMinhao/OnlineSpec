@@ -1,0 +1,28 @@
+{
+  "trial": "A1",
+  "pid": 4152666,
+  "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A1/20261204T101935813065Z/event-008/checkpoint",
+  "event": 8,
+  "status": "completed_saved_boundary_handover",
+  "signal": "SIGINT",
+  "recorded_epoch": 1796382647.0588403,
+  "accumulation": 0,
+  "optimizer_steps": 768,
+  "presentations": 1536,
+  "request_offset": 1024,
+  "queued_serving_request": {
+    "token": "0a8297594517406ca3494fdde0d5fd6a",
+    "worker_id": "A1",
+    "pid": 4152666,
+    "process_group": 4152666,
+    "gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+    "phase": "serving",
+    "requested_epoch": 1796382641.827589,
+    "sequence": 713
+  },
+  "no_active_worker_phase": true,
+  "no_gpu_children": true,
+  "reason": "Apply authorized reference policy while preserving complete event; no in-flight response or optimizer step interrupted.",
+  "ended_epoch": 1796382650.2504117,
+  "worker_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/A1/receipt.json"
+}

@@ -1,0 +1,170 @@
+{
+  "scope": "All original stopped-probe output differences; later resumed/final differences will be included by the campaign reporter.",
+  "rows": [
+    {
+      "trial": "A0",
+      "event": 7,
+      "request_id": "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/event-007/checkpoint",
+      "output_tokens": 792,
+      "reference_output_tokens": 792,
+      "finish_reason": "eos",
+      "reference_finish_reason": "eos",
+      "differences": [
+        {
+          "position": 783,
+          "actual": 369,
+          "reference": 311
+        },
+        {
+          "position": 784,
+          "actual": 2155,
+          "reference": 3705
+        },
+        {
+          "position": 785,
+          "actual": 1946,
+          "reference": 2155
+        }
+      ],
+      "raw": {
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0018-01.json",
+        "bytes": 124562,
+        "sha256": "316ee62f823d301fcd877d02a47cdfb798cf45374bf5dd0f791d8dc1acee44aa"
+      },
+      "classification": "unclassified_difference; native acceptance/commit audit passed"
+    },
+    {
+      "trial": "A2",
+      "event": 9,
+      "request_id": "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A2/20261204T065718650697Z/event-009/checkpoint",
+      "output_tokens": 792,
+      "reference_output_tokens": 792,
+      "finish_reason": "eos",
+      "reference_finish_reason": "eos",
+      "differences": [
+        {
+          "position": 783,
+          "actual": 369,
+          "reference": 311
+        },
+        {
+          "position": 784,
+          "actual": 2155,
+          "reference": 3705
+        },
+        {
+          "position": 785,
+          "actual": 1946,
+          "reference": 2155
+        }
+      ],
+      "raw": {
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A2/20261204T065718650697Z/evaluation-event-009/raw/0018-01.json",
+        "bytes": 125204,
+        "sha256": "6694f23ba3a1af80767a7dff771b5a5cbbb088d2b912a888ca755ae2c996340f"
+      },
+      "classification": "unclassified_difference; native acceptance/commit audit passed"
+    },
+    {
+      "trial": "A3",
+      "event": 9,
+      "request_id": "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A3/20261204T091616368305Z/event-009/checkpoint",
+      "output_tokens": 792,
+      "reference_output_tokens": 792,
+      "finish_reason": "eos",
+      "reference_finish_reason": "eos",
+      "differences": [
+        {
+          "position": 783,
+          "actual": 369,
+          "reference": 311
+        },
+        {
+          "position": 784,
+          "actual": 2155,
+          "reference": 3705
+        },
+        {
+          "position": 785,
+          "actual": 1946,
+          "reference": 2155
+        }
+      ],
+      "raw": {
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A3/20261204T091616368305Z/evaluation-event-009/raw/0018-01.json",
+        "bytes": 125930,
+        "sha256": "945d5bd6de2ac83053452a8e4221f540b551a12c26c2bbc928eda4ec49909c92"
+      },
+      "classification": "unclassified_difference; native acceptance/commit audit passed"
+    },
+    {
+      "trial": "A4",
+      "event": 5,
+      "request_id": "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A4/20261204T094955887407Z/event-005/checkpoint",
+      "output_tokens": 792,
+      "reference_output_tokens": 792,
+      "finish_reason": "eos",
+      "reference_finish_reason": "eos",
+      "differences": [
+        {
+          "position": 783,
+          "actual": 369,
+          "reference": 311
+        },
+        {
+          "position": 784,
+          "actual": 2155,
+          "reference": 3705
+        },
+        {
+          "position": 785,
+          "actual": 1946,
+          "reference": 2155
+        }
+      ],
+      "raw": {
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A4/20261204T094955887407Z/evaluation-event-005/raw/0018-01.json",
+        "bytes": 137516,
+        "sha256": "1c66134513b793fb3b44dbda818af14ebaedd00bcc72ce20be6feb04f1b07016"
+      },
+      "classification": "unclassified_difference; native acceptance/commit audit passed"
+    },
+    {
+      "trial": "A5",
+      "event": 8,
+      "request_id": "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A5/20261204T075350370896Z/event-008/checkpoint",
+      "output_tokens": 792,
+      "reference_output_tokens": 792,
+      "finish_reason": "eos",
+      "reference_finish_reason": "eos",
+      "differences": [
+        {
+          "position": 783,
+          "actual": 369,
+          "reference": 311
+        },
+        {
+          "position": 784,
+          "actual": 2155,
+          "reference": 3705
+        },
+        {
+          "position": 785,
+          "actual": 1946,
+          "reference": 2155
+        }
+      ],
+      "raw": {
+        "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A5/20261204T075350370896Z/evaluation-event-008/raw/0018-01.json",
+        "bytes": 122531,
+        "sha256": "2a0211d3039cfc2929befcbc06d8640ae282713ef990b56b70b83db6c6189472"
+      },
+      "classification": "unclassified_difference; native acceptance/commit audit passed"
+    }
+  ]
+}

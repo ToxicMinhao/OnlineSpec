@@ -1,0 +1,42 @@
+{
+  "adaptation.json": {
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/adaptation.json",
+    "bytes": 7092586,
+    "sha256": "dcfc4b35303b4df1ce7e97d2e0c68b25833043c68c19c07a36bdea6663f72d82"
+  },
+  "dev_select.json": {
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/dev_select.json",
+    "bytes": 234825,
+    "sha256": "044d3fc59b379a2dd5bb154c58e106590f2adb40cb3bc953773d13958a374e0c"
+  },
+  "dev_probe.json": {
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/dev_probe.json",
+    "bytes": 56555,
+    "sha256": "9f4bb260f252723577e4ab249ab6715af4c2effaa27ed75f8978f30c5818a0cd"
+  },
+  "warmup.json": {
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/warmup.json",
+    "bytes": 1877,
+    "sha256": "624005194528523ae1308f353b7010aa7f00e3a0ef6ca08ed949683802c5f431"
+  },
+  "INPUT_BINDINGS.json": {
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/INPUT_BINDINGS.json",
+    "bytes": 29141036,
+    "sha256": "65bc8f1efaa28a0a1381a7fbcab9708936fd8c9ea349511235e6a866098284aa"
+  },
+  "SELECTION.json": {
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/SELECTION.json",
+    "bytes": 1751984,
+    "sha256": "ed6a9e9d3648087b04ee688d444c63bd10a10704d515371ba8b55e063efe8d79"
+  },
+  "INPUT_PLAN.json": {
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/INPUT_PLAN.json",
+    "bytes": 4181,
+    "sha256": "56162b556ef4f2071679772cef061e9acaece0bec4cc4613b88fe15d3e76170c"
+  },
+  "PROBE_REFERENCES.json": {
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/PROBE_REFERENCES.json",
+    "bytes": 440041,
+    "sha256": "f9cd8552c85634505e6b68cc3e0e2e7770d6aa55c13f2e63b5274d23f3446b3c"
+  }
+}

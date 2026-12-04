@@ -1,0 +1,68 @@
+{
+  "execution_commit": "a66286247ad03818ae8235d30165188f9178e43c",
+  "source": "/data/sources/minhao/ciod_e7_diagnostic_repair_20261204",
+  "original_clock": {
+    "started_epoch": 1796354842.4341507,
+    "source": "original failed parent controller receipt"
+  },
+  "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+  "generation_budget": 2,
+  "optimizer_steps": 0,
+  "extra_warmups": 0,
+  "observed_position": 1450,
+  "disk_free_bytes": 1027447390208,
+  "peak_writes_budget": 100000000,
+  "cases": {
+    "E4": {
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint",
+      "raw": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/canonical/evaluation/raw/0018-01.json",
+      "native": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/canonical/native/000018.json"
+    },
+    "E7": {
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/event-007/checkpoint",
+      "raw": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0018-01.json",
+      "native": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/event-008/native/000018.json"
+    }
+  },
+  "weights": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "2f975f0c8e10eeee8491f62b235366ea5a549898efca205bb1de795888fa874d"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/event-007/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "62bcd1ff7471a035f5f36ba2003a49ca575aa8ed27e254bf27abdb7abc0f9280"
+    }
+  ],
+  "quiet_admission": {
+    "parked_campaign_pids": [
+      4064206,
+      4120120
+    ],
+    "gpu_processes": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e, 4064206, 558\nGPU-c6943f33-bcd0-a724-0b35-f77af6b0a3f1, 4120120, 558"
+  },
+  "inputs": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/canonical/evaluation/raw/0018-01.json",
+      "bytes": 129357,
+      "sha256": "6bf7e55bd3ecd31f4cce8c1194272beaf5e647bd9c819171ae7be6296c30e5a1"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/canonical/native/000018.json",
+      "bytes": 248990,
+      "sha256": "fbdf638c539167aee15cd963b58c0cfc2272844af7aa7c2ff4a86fd077a76e15"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0018-01.json",
+      "bytes": 124562,
+      "sha256": "316ee62f823d301fcd877d02a47cdfb798cf45374bf5dd0f791d8dc1acee44aa"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/event-008/native/000018.json",
+      "bytes": 238482,
+      "sha256": "60f077a4e22e01bc3a61de0c34076e18ff8dce54bc02987bb065fbeeeb9947e2"
+    }
+  ]
+}

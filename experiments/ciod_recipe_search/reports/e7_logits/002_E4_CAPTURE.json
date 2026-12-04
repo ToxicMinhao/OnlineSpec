@@ -1,0 +1,391 @@
+{
+  "armed": true,
+  "absolute_position": 1450,
+  "expected_input_ids": [
+    5316,
+    311,
+    912,
+    803,
+    4419,
+    0,
+    151645,
+    271,
+    151645,
+    151645,
+    151645,
+    151645,
+    151645,
+    151645,
+    151645,
+    151645
+  ],
+  "rows": [
+    {
+      "row": 12,
+      "position": 1450,
+      "input_ids": [
+        3897,
+        382,
+        10061,
+        752,
+        1414,
+        421,
+        498,
+        4172,
+        1075,
+        311,
+        912,
+        419,
+        311,
+        2924,
+        803,
+        1034
+      ],
+      "positions": [
+        1438,
+        1439,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1445,
+        1446,
+        1447,
+        1448,
+        1449,
+        1450,
+        1451,
+        1452,
+        1453
+      ],
+      "logit_positions": [
+        1438,
+        1439,
+        1440,
+        1441,
+        1442,
+        1443,
+        1444,
+        1445,
+        1446,
+        1447,
+        1448,
+        1449,
+        1450,
+        1451,
+        1452,
+        1453
+      ],
+      "seq_lens": [
+        1438
+      ],
+      "forward_mode": "5",
+      "can_run_graph": true,
+      "dtype": "torch.float32",
+      "shape": [
+        151936
+      ],
+      "tensor_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/diagnostics/e7_logits_attempt002/E4/LOGITS_000.pt",
+      "matches_expected_input_ids": false,
+      "stage": "native ModelRunner output before verification logits adjustments",
+      "finite": true,
+      "argmax": 264,
+      "top_ids": [
+        264,
+        458,
+        279,
+        697,
+        2441,
+        894,
+        16435,
+        13027
+      ],
+      "top_values": [
+        34.25,
+        30.125,
+        25.25,
+        24.75,
+        23.875,
+        22.75,
+        22.375,
+        22.125
+      ],
+      "maximizer_ids": [
+        264
+      ],
+      "rival_logits": {
+        "311": 13.625,
+        "369": 13.6875
+      }
+    },
+    {
+      "row": 2,
+      "position": 1450,
+      "input_ids": [
+        5602,
+        279,
+        7709,
+        476,
+        912,
+        803,
+        4419,
+        0,
+        151645,
+        151645,
+        151645,
+        151645,
+        151645,
+        151645,
+        151645,
+        151645
+      ],
+      "positions": [
+        1448,
+        1449,
+        1450,
+        1451,
+        1452,
+        1453,
+        1454,
+        1455,
+        1456,
+        1457,
+        1458,
+        1459,
+        1460,
+        1461,
+        1462,
+        1463
+      ],
+      "logit_positions": [
+        1448,
+        1449,
+        1450,
+        1451,
+        1452,
+        1453,
+        1454,
+        1455,
+        1456,
+        1457,
+        1458,
+        1459,
+        1460,
+        1461,
+        1462,
+        1463
+      ],
+      "seq_lens": [
+        1448
+      ],
+      "forward_mode": "5",
+      "can_run_graph": true,
+      "dtype": "torch.float32",
+      "shape": [
+        151936
+      ],
+      "tensor_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/diagnostics/e7_logits_attempt002/E4/LOGITS_001.pt",
+      "matches_expected_input_ids": false,
+      "stage": "native ModelRunner output before verification logits adjustments",
+      "finite": true,
+      "argmax": 476,
+      "top_ids": [
+        476,
+        320,
+        11,
+        4623,
+        369,
+        315,
+        0,
+        311
+      ],
+      "top_values": [
+        28.375,
+        27.75,
+        26.125,
+        25.125,
+        24.375,
+        23.75,
+        23.0,
+        22.875
+      ],
+      "maximizer_ids": [
+        476
+      ],
+      "rival_logits": {
+        "311": 22.875,
+        "369": 24.375
+      }
+    },
+    {
+      "row": 0,
+      "position": 1450,
+      "input_ids": [
+        5316,
+        311,
+        912,
+        803,
+        4419,
+        0,
+        151645,
+        271,
+        151645,
+        151645,
+        151645,
+        151645,
+        151645,
+        151645,
+        151645,
+        151645
+      ],
+      "positions": [
+        1450,
+        1451,
+        1452,
+        1453,
+        1454,
+        1455,
+        1456,
+        1457,
+        1458,
+        1459,
+        1460,
+        1461,
+        1462,
+        1463,
+        1464,
+        1465
+      ],
+      "logit_positions": [
+        1450,
+        1451,
+        1452,
+        1453,
+        1454,
+        1455,
+        1456,
+        1457,
+        1458,
+        1459,
+        1460,
+        1461,
+        1462,
+        1463,
+        1464,
+        1465
+      ],
+      "seq_lens": [
+        1450
+      ],
+      "forward_mode": "5",
+      "can_run_graph": true,
+      "dtype": "torch.float32",
+      "shape": [
+        151936
+      ],
+      "tensor_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/diagnostics/e7_logits_attempt002/E4/LOGITS_002.pt",
+      "matches_expected_input_ids": true,
+      "stage": "native ModelRunner output before verification logits adjustments",
+      "finite": true,
+      "argmax": 311,
+      "top_ids": [
+        369,
+        311,
+        4623,
+        476,
+        320,
+        7709,
+        0,
+        11
+      ],
+      "top_values": [
+        27.125,
+        27.125,
+        26.75,
+        25.75,
+        24.125,
+        22.5,
+        22.125,
+        21.625
+      ],
+      "maximizer_ids": [
+        311,
+        369
+      ],
+      "rival_logits": {
+        "311": 27.125,
+        "369": 27.125
+      }
+    }
+  ],
+  "counts": {
+    "startup": {
+      "target": {
+        "runner_forwards": {
+          "attempted": 0,
+          "completed": 0
+        },
+        "decode_capture_forwards": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "prefill_body_forwards": {
+          "attempted": 150,
+          "completed": 150
+        }
+      },
+      "draft": {
+        "runner_forwards": {
+          "attempted": 0,
+          "completed": 0
+        },
+        "decode_capture_forwards": {
+          "attempted": 3,
+          "completed": 3
+        },
+        "prefill_body_forwards": {
+          "attempted": 0,
+          "completed": 0
+        }
+      }
+    },
+    "request": {
+      "target": {
+        "runner_forwards": {
+          "attempted": 154,
+          "completed": 154
+        },
+        "decode_capture_forwards": {
+          "attempted": 0,
+          "completed": 0
+        },
+        "prefill_body_forwards": {
+          "attempted": 0,
+          "completed": 0
+        }
+      },
+      "draft": {
+        "runner_forwards": {
+          "attempted": 153,
+          "completed": 153
+        },
+        "decode_capture_forwards": {
+          "attempted": 0,
+          "completed": 0
+        },
+        "prefill_body_forwards": {
+          "attempted": 0,
+          "completed": 0
+        }
+      }
+    }
+  },
+  "extra_model_forwards": 0,
+  "counter_scopes": {
+    "runner_forwards": "ModelRunner.forward calls, including graph replay",
+    "decode_capture_forwards": "Actual decode capture/warmup forward callbacks",
+    "prefill_body_forwards": "Prefill _run_forward calls, including dummy/capture body calls",
+    "aggregation": "Separate API/body observations can overlap; do not sum as physical forwards"
+  }
+}

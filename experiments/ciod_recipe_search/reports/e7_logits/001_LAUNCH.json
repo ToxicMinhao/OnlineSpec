@@ -1,0 +1,18 @@
+{
+  "pid": 4121550,
+  "started_epoch": 1796375872.5701406,
+  "command": [
+    "bash",
+    "/data/sources/minhao/ciod_e7_diagnostic_20261204/experiments/ciod_recipe_search/run.sh",
+    "-m",
+    "experiments.ciod_recipe_search.e7_diagnostic",
+    "run",
+    "--root",
+    "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203",
+    "--output",
+    "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/diagnostics/e7_logits_attempt001"
+  ],
+  "source_commit": "f0f5267f044fcdddb89c2c7e147b3c054932b177",
+  "output": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/diagnostics/e7_logits_attempt001",
+  "gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e"
+}

@@ -1,0 +1,11 @@
+............./data/sources/minhao/DFlash-Research/training/specforge/modeling/draft/llama3_eagle.py:33: UserWarning: flash_attn is not found, falling back to flex_attention. Please install flash_attn if you want to use the flash attention backend.
+  warnings.warn(
+/data/conda_envs/minhao/dflash_specforge_20261022/lib/python3.12/site-packages/torch/jit/_script.py:365: DeprecationWarning: `torch.jit.script_method` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+....................................................................................................................Event 5 complete: 640 cumulative AdamW steps; checkpoint /data/sources/minhao/tmp/ciod-runtime-zhklgekn/runs/20261204T064048716228Z/event-005/checkpoint
+Event 5 complete: 640 cumulative AdamW steps; checkpoint /data/sources/minhao/tmp/ciod-runtime-zhklgekn/runs/20261204T064048888914Z/event-005/checkpoint
+.................
+----------------------------------------------------------------------
+Ran 146 tests in 2.895s
+
+OK

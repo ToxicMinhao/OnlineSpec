@@ -1,0 +1,107 @@
+{
+  "status": "completed",
+  "started_epoch": 1796359902.4753096,
+  "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+  "execution_commit": "f73c1e82e61e3211c7e58e552ec9c48150d83fa2",
+  "jobs": [
+    {
+      "name": "serial-a",
+      "pid": 3936684,
+      "command": [
+        "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+        "-m",
+        "experiments.ciod_recipe_search.colocation",
+        "worker",
+        "--plan",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/PLAN.json",
+        "--output",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/serial-a",
+        "--phase-directory",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/serial-leases",
+        "--training-slots",
+        "1"
+      ],
+      "started_epoch": 1796359909.232948
+    },
+    {
+      "name": "serial-b",
+      "pid": 3937792,
+      "command": [
+        "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+        "-m",
+        "experiments.ciod_recipe_search.colocation",
+        "worker",
+        "--plan",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/PLAN.json",
+        "--output",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/serial-b",
+        "--phase-directory",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/serial-leases",
+        "--training-slots",
+        "1"
+      ],
+      "started_epoch": 1796359977.2397747
+    },
+    {
+      "name": "concurrent-a",
+      "pid": 3938748,
+      "command": [
+        "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+        "-m",
+        "experiments.ciod_recipe_search.colocation",
+        "worker",
+        "--plan",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/PLAN.json",
+        "--output",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/concurrent-a",
+        "--phase-directory",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/concurrent-leases",
+        "--training-slots",
+        "2",
+        "--start-file",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/RELEASE.json"
+      ],
+      "started_epoch": 1796360031.2446887
+    },
+    {
+      "name": "concurrent-b",
+      "pid": 3938749,
+      "command": [
+        "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+        "-m",
+        "experiments.ciod_recipe_search.colocation",
+        "worker",
+        "--plan",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/PLAN.json",
+        "--output",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/concurrent-b",
+        "--phase-directory",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/concurrent-leases",
+        "--training-slots",
+        "2",
+        "--start-file",
+        "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/RELEASE.json"
+      ],
+      "started_epoch": 1796360031.2454243
+    }
+  ],
+  "work_budget": {
+    "presentations": 32,
+    "temporary_adam_steps": 16,
+    "startup_forwards": 8,
+    "startup_backwards": 8,
+    "generations": 0
+  },
+  "admission": {
+    "disk_free_bytes": 1117102354432,
+    "host_available_bytes": 152927113216,
+    "active_gpu_processes": "",
+    "required_disk_bytes": 430000000000,
+    "required_host_bytes": 122000000000
+  },
+  "comparison_status": "failed",
+  "higher_density_admitted": false,
+  "ended_epoch": 1796360146.9371624,
+  "elapsed_seconds": 244.4618535041809,
+  "cleanup_errors": []
+}

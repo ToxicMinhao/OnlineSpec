@@ -1,0 +1,22 @@
+{
+  "A0": {
+    "event": 7,
+    "retained_valid_native_rows": 19,
+    "remaining": 45
+  },
+  "A2": {
+    "event": 9,
+    "retained_valid_native_rows": 19,
+    "remaining": 45
+  },
+  "A4": {
+    "event": 5,
+    "retained_valid_native_rows": 19,
+    "remaining": 45
+  },
+  "A5": {
+    "event": 8,
+    "retained_valid_native_rows": 19,
+    "remaining": 45
+  }
+}

@@ -1,0 +1,325 @@
+{
+  "status": "completed",
+  "started_epoch": 1796376381.6488166,
+  "arms": {
+    "E4": {
+      "exit_code": 0,
+      "receipt": {
+        "arm": "E4",
+        "status": "completed",
+        "started_epoch": 1796377366.5506985,
+        "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint",
+        "optimizer_steps": 0,
+        "generation_attempts": 1,
+        "execution_commit": "a66286247ad03818ae8235d30165188f9178e43c",
+        "loading_seconds": 32.02488851547241,
+        "selected_logit_rows": [
+          {
+            "row": 0,
+            "position": 1450,
+            "input_ids": [
+              5316,
+              311,
+              912,
+              803,
+              4419,
+              0,
+              151645,
+              271,
+              151645,
+              151645,
+              151645,
+              151645,
+              151645,
+              151645,
+              151645,
+              151645
+            ],
+            "positions": [
+              1450,
+              1451,
+              1452,
+              1453,
+              1454,
+              1455,
+              1456,
+              1457,
+              1458,
+              1459,
+              1460,
+              1461,
+              1462,
+              1463,
+              1464,
+              1465
+            ],
+            "logit_positions": [
+              1450,
+              1451,
+              1452,
+              1453,
+              1454,
+              1455,
+              1456,
+              1457,
+              1458,
+              1459,
+              1460,
+              1461,
+              1462,
+              1463,
+              1464,
+              1465
+            ],
+            "seq_lens": [
+              1450
+            ],
+            "forward_mode": "5",
+            "can_run_graph": true,
+            "dtype": "torch.float32",
+            "shape": [
+              151936
+            ],
+            "tensor_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/diagnostics/e7_logits_attempt002/E4/LOGITS_002.pt",
+            "matches_expected_input_ids": true,
+            "stage": "native ModelRunner output before verification logits adjustments",
+            "finite": true,
+            "argmax": 311,
+            "top_ids": [
+              369,
+              311,
+              4623,
+              476,
+              320,
+              7709,
+              0,
+              11
+            ],
+            "top_values": [
+              27.125,
+              27.125,
+              26.75,
+              25.75,
+              24.125,
+              22.5,
+              22.125,
+              21.625
+            ],
+            "maximizer_ids": [
+              311,
+              369
+            ],
+            "rival_logits": {
+              "311": 27.125,
+              "369": 27.125
+            }
+          }
+        ],
+        "agreement": {
+          "response_ids": true,
+          "termination": true,
+          "trace": true,
+          "native_blocks": true,
+          "prefill_forwards": true,
+          "target_graph_flags": true,
+          "target_logit_binding": true
+        },
+        "completed_generations": 1,
+        "native_generation_seconds": 2.6606792397797108,
+        "runtime": {
+          "backend": "sglang_fa3",
+          "capture_backend": "sglang_live_capture",
+          "sglang_version": "0.5.18",
+          "sglang_kernel_version": "0.4.6.post1",
+          "torch_version": "2.13.0",
+          "transformers_version": "5.12.1",
+          "engine_source_file": "/data/conda_envs/minhao/dflash_specforge_20261022/lib/python3.12/site-packages/sglang/srt/entrypoints/engine.py",
+          "cuda_home": "/usr/local/cuda",
+          "memory_fraction": 0.88,
+          "max_total_tokens": 4112,
+          "draft_block_size": 16,
+          "target_attention_backend": "fa3",
+          "draft_attention_backend": "fa3",
+          "cuda_graph_max_batch_size": 1,
+          "terminal_feature": "separate full-context native target forward, final row retained",
+          "target_prefill_backend": "fa3",
+          "target_decode_backend": "fa3",
+          "target_attention_class": "FlashAttentionBackend",
+          "draft_prefill_backend": "fa3",
+          "draft_decode_backend": "fa3",
+          "draft_attention_class": "FlashAttentionBackend"
+        },
+        "peak_cuda_bytes": 20343804416,
+        "finished_epoch": 1796377401.7601504,
+        "elapsed_seconds": 35.2094521522522
+      }
+    },
+    "E7": {
+      "exit_code": 0,
+      "receipt": {
+        "arm": "E7",
+        "status": "completed",
+        "started_epoch": 1796377404.2439668,
+        "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/event-007/checkpoint",
+        "optimizer_steps": 0,
+        "generation_attempts": 1,
+        "execution_commit": "a66286247ad03818ae8235d30165188f9178e43c",
+        "loading_seconds": 31.263466835021973,
+        "selected_logit_rows": [
+          {
+            "row": 0,
+            "position": 1450,
+            "input_ids": [
+              5316,
+              311,
+              912,
+              803,
+              4419,
+              0,
+              151645,
+              271,
+              151645,
+              151645,
+              151645,
+              151645,
+              151645,
+              151645,
+              151645,
+              151645
+            ],
+            "positions": [
+              1450,
+              1451,
+              1452,
+              1453,
+              1454,
+              1455,
+              1456,
+              1457,
+              1458,
+              1459,
+              1460,
+              1461,
+              1462,
+              1463,
+              1464,
+              1465
+            ],
+            "logit_positions": [
+              1450,
+              1451,
+              1452,
+              1453,
+              1454,
+              1455,
+              1456,
+              1457,
+              1458,
+              1459,
+              1460,
+              1461,
+              1462,
+              1463,
+              1464,
+              1465
+            ],
+            "seq_lens": [
+              1450
+            ],
+            "forward_mode": "5",
+            "can_run_graph": true,
+            "dtype": "torch.float32",
+            "shape": [
+              151936
+            ],
+            "tensor_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/diagnostics/e7_logits_attempt002/E7/LOGITS_003.pt",
+            "matches_expected_input_ids": true,
+            "stage": "native ModelRunner output before verification logits adjustments",
+            "finite": true,
+            "argmax": 369,
+            "top_ids": [
+              369,
+              311,
+              4623,
+              476,
+              320,
+              7709,
+              0,
+              11
+            ],
+            "top_values": [
+              27.125,
+              27.0,
+              26.75,
+              25.75,
+              24.125,
+              22.5,
+              22.125,
+              21.625
+            ],
+            "maximizer_ids": [
+              369
+            ],
+            "rival_logits": {
+              "311": 27.0,
+              "369": 27.125
+            }
+          }
+        ],
+        "agreement": {
+          "response_ids": true,
+          "termination": true,
+          "trace": true,
+          "native_blocks": true,
+          "prefill_forwards": true,
+          "target_graph_flags": true,
+          "target_logit_binding": true
+        },
+        "completed_generations": 1,
+        "native_generation_seconds": 2.5406690798699856,
+        "runtime": {
+          "backend": "sglang_fa3",
+          "capture_backend": "sglang_live_capture",
+          "sglang_version": "0.5.18",
+          "sglang_kernel_version": "0.4.6.post1",
+          "torch_version": "2.13.0",
+          "transformers_version": "5.12.1",
+          "engine_source_file": "/data/conda_envs/minhao/dflash_specforge_20261022/lib/python3.12/site-packages/sglang/srt/entrypoints/engine.py",
+          "cuda_home": "/usr/local/cuda",
+          "memory_fraction": 0.88,
+          "max_total_tokens": 4112,
+          "draft_block_size": 16,
+          "target_attention_backend": "fa3",
+          "draft_attention_backend": "fa3",
+          "cuda_graph_max_batch_size": 1,
+          "terminal_feature": "separate full-context native target forward, final row retained",
+          "target_prefill_backend": "fa3",
+          "target_decode_backend": "fa3",
+          "target_attention_class": "FlashAttentionBackend",
+          "draft_prefill_backend": "fa3",
+          "draft_decode_backend": "fa3",
+          "draft_attention_class": "FlashAttentionBackend"
+        },
+        "peak_cuda_bytes": 20343804416,
+        "finished_epoch": 1796377438.5690503,
+        "elapsed_seconds": 34.32508373260498
+      }
+    }
+  },
+  "lease": {
+    "token": "9c7b5786a7c74d85b9150ec202dc0497",
+    "worker_id": "E7-logit-diagnostic",
+    "pid": 4129617,
+    "process_group": 4129617,
+    "gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+    "phase": "serving",
+    "requested_epoch": 1796376381.649155,
+    "sequence": 535,
+    "granted_epoch": 1796377361.398827,
+    "wait_seconds": 979.7496721744537
+  },
+  "reproduction_passed": true,
+  "checkpoint_files_unchanged": true,
+  "finished_epoch": 1796377443.7856717,
+  "elapsed_seconds": 1062.1368551254272
+}

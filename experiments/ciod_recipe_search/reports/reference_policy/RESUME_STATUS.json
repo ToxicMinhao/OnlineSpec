@@ -1,0 +1,105 @@
+{
+  "recorded_epoch": 1796383181.0891395,
+  "execution_commit": "d0c39e45a2ef50cbc55ae26a07c5a3340e62edb8",
+  "campaign_status": "running",
+  "active_jobs": {
+    "reference-record-A0": {
+      "pid": 4192712,
+      "gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e"
+    },
+    "reference-record-A2": {
+      "pid": 4193860,
+      "gpu": "GPU-c6943f33-bcd0-a724-0b35-f77af6b0a3f1"
+    }
+  },
+  "continuation_plan_sha256": "d3c261c0cffea03bc6c4f22366c3e9cbe7cc604940345fba9df9bab0bb772eb3",
+  "first_resumed_probe": {
+    "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/event-007/checkpoint",
+    "planned_executions": 64,
+    "references_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T111333914926Z/evaluation-event-007/references.json",
+    "requests_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T111333914926Z/evaluation-event-007/requests.json",
+    "records_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T111333914926Z/evaluation-event-007/records.json",
+    "failed_executions": 0,
+    "loading_seconds": 0.0,
+    "engine_ownership": "caller; see event serving costs",
+    "peak_scope": "engine lifetime, including prior requests if borrowed",
+    "latency_scope": "wall time around generator.generate, including local trace, IPC and disk work",
+    "native_latency_scope": "elapsed synchronous engine.generate API time; excludes surrounding trace RPC/file work",
+    "reference_scope": "agreement with the first native speculative execution; not target-only",
+    "reference_policy": "record",
+    "completed_records": [
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0000-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0001-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0002-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0003-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0004-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0005-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0006-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0007-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0008-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0009-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0010-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0011-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0012-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0013-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0014-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0015-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0016-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0017-01.json",
+      "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/evaluation-event-007/raw/0018-01.json"
+    ],
+    "reuse_scope": "Retained row timings describe their original executions; elapsed and peak describe this invocation.",
+    "runtime": {
+      "backend": "sglang_fa3",
+      "capture_backend": "sglang_live_capture",
+      "sglang_version": "0.5.18",
+      "sglang_kernel_version": "0.4.6.post1",
+      "torch_version": "2.13.0",
+      "transformers_version": "5.12.1",
+      "engine_source_file": "/data/conda_envs/minhao/dflash_specforge_20261022/lib/python3.12/site-packages/sglang/srt/entrypoints/engine.py",
+      "cuda_home": "/usr/local/cuda",
+      "memory_fraction": 0.88,
+      "max_total_tokens": 4112,
+      "draft_block_size": 16,
+      "target_attention_backend": "fa3",
+      "draft_attention_backend": "fa3",
+      "cuda_graph_max_batch_size": 1,
+      "terminal_feature": "separate full-context native target forward, final row retained",
+      "target_prefill_backend": "fa3",
+      "target_decode_backend": "fa3",
+      "target_attention_class": "FlashAttentionBackend",
+      "draft_prefill_backend": "fa3",
+      "draft_decode_backend": "fa3",
+      "draft_attention_class": "FlashAttentionBackend"
+    },
+    "peak_cuda_bytes": 20343804416,
+    "status": "completed",
+    "valid_executions": 64,
+    "invalid_executions": 0,
+    "reference_mismatches": 1,
+    "reused_executions": 19,
+    "new_executions": 45,
+    "unattempted_executions": 0,
+    "elapsed_seconds": 42.81103693321347,
+    "metrics_valid": true,
+    "totals": {
+      "verification_calls": 3586,
+      "accepted_draft_tokens": 19294,
+      "output_tokens": 22883,
+      "committed_progress": 22819,
+      "mean_request_seconds": 58.825997706502676,
+      "mean_native_generation_seconds": 56.97529589384794
+    },
+    "repeat_seconds": [
+      58.825997706502676
+    ],
+    "repeat_native_seconds": [
+      56.97529589384794
+    ]
+  },
+  "original_clock": {
+    "started_epoch": 1796354842.4341507,
+    "source": "original failed parent controller receipt"
+  },
+  "free_disk_bytes": 947319762944
+}

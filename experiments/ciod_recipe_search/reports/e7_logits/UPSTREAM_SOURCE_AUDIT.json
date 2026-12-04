@@ -1,0 +1,20 @@
+{
+  "files": {
+    "sglang/srt/speculative/dflash_worker_v2.py": "99a606e7b5e16747237a7278ef8af74317ddd28a7d08a6030fc1e34ac9e2e575",
+    "sglang/kernels/ops/speculative/dflash.py": "f4cc3f2539a9ae6b1db0c0704f88bff557afc88f6bf25269e33ed13d574373b5",
+    "sglang/srt/managers/scheduler.py": "968a507c1919cb5293cc72a7dc033f2415cb27430c79cb00f0a3893a3b8e011c",
+    "sglang/srt/managers/scheduler_components/batch_result_processor.py": "702ecd7d908fb15b9c079e837ce72982492fd0cb1bf9436dcf0cdcd0d6c03873",
+    "sglang/srt/layers/attention/flashattention_backend.py": "c401e8c9acadff8845906f5d386c2cc318ba818712f161b1e5b591baa1f0dd79",
+    "sglang/kernels/ops/kvcache/cache_move.py": "eabca144a116c58141342d6dc6471e8244216776a3b1692aae6abc9e73d7b75a"
+  },
+  "remote_files": {
+    "sglang/srt/speculative/dflash_worker_v2.py": "99a606e7b5e16747237a7278ef8af74317ddd28a7d08a6030fc1e34ac9e2e575",
+    "sglang/kernels/ops/speculative/dflash.py": "f4cc3f2539a9ae6b1db0c0704f88bff557afc88f6bf25269e33ed13d574373b5",
+    "sglang/srt/managers/scheduler.py": "968a507c1919cb5293cc72a7dc033f2415cb27430c79cb00f0a3893a3b8e011c",
+    "sglang/srt/managers/scheduler_components/batch_result_processor.py": "702ecd7d908fb15b9c079e837ce72982492fd0cb1bf9436dcf0cdcd0d6c03873",
+    "sglang/srt/layers/attention/flashattention_backend.py": "c401e8c9acadff8845906f5d386c2cc318ba818712f161b1e5b591baa1f0dd79",
+    "sglang/kernels/ops/kvcache/cache_move.py": "eabca144a116c58141342d6dc6471e8244216776a3b1692aae6abc9e73d7b75a"
+  },
+  "exact_match": true,
+  "scope": "Six inspected SGLang 0.5.18 KV/verification source files match byte-for-byte on Fenrir and A800; this is not a KV-value comparison."
+}

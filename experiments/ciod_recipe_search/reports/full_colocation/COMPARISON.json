@@ -1,0 +1,152 @@
+{
+  "status": "not_admitted",
+  "correctness_passed": true,
+  "resources_passed": true,
+  "total_completion_time_improved": false,
+  "serial_pair_seconds": 1814.0166446641088,
+  "concurrent_pair_seconds": 1844.0217075236142,
+  "completion_time_reduction": -0.01654067670644843,
+  "training_speed_is_a_gate": false,
+  "resources": {
+    "passed": true,
+    "sample_count": 5848,
+    "sampling_errors": [],
+    "missing_gpu_sample_epochs": [],
+    "peak_gpu_used_mib": 51035,
+    "peak_process_tree_rss_bytes": 31235907584,
+    "minimum_gpu_free_mib": 30885,
+    "minimum_host_available_bytes": 127178420224,
+    "gpu_reserve_mib": 8192,
+    "host_reserve_bytes": 32000000000
+  },
+  "comparisons": [
+    {
+      "status": "passed",
+      "criterion": "exact",
+      "on_job": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+      "off_job": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/observer-on/receipt.json",
+      "counts": {
+        "tensors": 234,
+        "scalars": 2800350,
+        "scalar_mismatches": 0
+      },
+      "failures": [],
+      "excluded_fields": [
+        "paths",
+        "timestamps",
+        "session prefixes bound to source IDs",
+        "fit/readout time",
+        "readout peak memory",
+        "evaluation output"
+      ]
+    },
+    {
+      "status": "passed",
+      "criterion": "exact",
+      "scope": "complete E4-to-E5 event",
+      "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+      "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-b/receipt.json",
+      "counts": {
+        "tensors": 746,
+        "scalars": 4481745,
+        "scalar_mismatches": 0
+      },
+      "failures": [],
+      "excluded_fields": [
+        "verified session identities and artifact locations",
+        "collection, preparation, fit, readout and serving timings",
+        "peak memory; compared separately by the resource admission"
+      ],
+      "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_serial-b_state.json",
+      "feedback_generations": [
+        128,
+        128
+      ],
+      "feedback_packets_compared": 128,
+      "evaluation_requests_compared": 64
+    },
+    {
+      "status": "passed",
+      "criterion": "exact",
+      "scope": "complete E4-to-E5 event",
+      "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+      "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-a/receipt.json",
+      "counts": {
+        "tensors": 746,
+        "scalars": 4481745,
+        "scalar_mismatches": 0
+      },
+      "failures": [],
+      "excluded_fields": [
+        "verified session identities and artifact locations",
+        "collection, preparation, fit, readout and serving timings",
+        "peak memory; compared separately by the resource admission"
+      ],
+      "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_concurrent-a_state.json",
+      "feedback_generations": [
+        128,
+        128
+      ],
+      "feedback_packets_compared": 128,
+      "evaluation_requests_compared": 64
+    },
+    {
+      "status": "passed",
+      "criterion": "exact",
+      "scope": "complete E4-to-E5 event",
+      "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+      "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-b/receipt.json",
+      "counts": {
+        "tensors": 746,
+        "scalars": 4481745,
+        "scalar_mismatches": 0
+      },
+      "failures": [],
+      "excluded_fields": [
+        "verified session identities and artifact locations",
+        "collection, preparation, fit, readout and serving timings",
+        "peak memory; compared separately by the resource admission"
+      ],
+      "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_concurrent-b_state.json",
+      "feedback_generations": [
+        128,
+        128
+      ],
+      "feedback_packets_compared": 128,
+      "evaluation_requests_compared": 64
+    },
+    {
+      "status": "passed",
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-leases/phase_events.jsonl",
+      "capacity": 1,
+      "counts": {
+        "requested": 8,
+        "granted": 8,
+        "downgraded_to_shared": 2,
+        "released": 8
+      },
+      "maximum_active_by_gpu": {
+        "GPU-9986735a-3e68-d1bd-5998-9634ef24341e": 1
+      },
+      "failures": []
+    },
+    {
+      "status": "passed",
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-leases/phase_events.jsonl",
+      "capacity": 2,
+      "counts": {
+        "requested": 8,
+        "granted": 8,
+        "downgraded_to_shared": 2,
+        "released": 8
+      },
+      "maximum_active_by_gpu": {
+        "GPU-9986735a-3e68-d1bd-5998-9634ef24341e": 2
+      },
+      "failures": []
+    }
+  ],
+  "parent_preserved": true,
+  "sampling_limit": "0.5s resource samples may miss transients; native per-event peaks retained",
+  "scope": "one complete A0 event perclone; production four-worker admission remains separate"
+}

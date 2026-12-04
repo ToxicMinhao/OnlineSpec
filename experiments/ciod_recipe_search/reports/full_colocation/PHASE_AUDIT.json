@@ -1,0 +1,32 @@
+[
+  {
+    "status": "passed",
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-leases/phase_events.jsonl",
+    "capacity": 1,
+    "counts": {
+      "requested": 8,
+      "granted": 8,
+      "downgraded_to_shared": 2,
+      "released": 8
+    },
+    "maximum_active_by_gpu": {
+      "GPU-9986735a-3e68-d1bd-5998-9634ef24341e": 1
+    },
+    "failures": []
+  },
+  {
+    "status": "passed",
+    "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/concurrent-leases/phase_events.jsonl",
+    "capacity": 2,
+    "counts": {
+      "requested": 8,
+      "granted": 8,
+      "downgraded_to_shared": 2,
+      "released": 8
+    },
+    "maximum_active_by_gpu": {
+      "GPU-9986735a-3e68-d1bd-5998-9634ef24341e": 2
+    },
+    "failures": []
+  }
+]

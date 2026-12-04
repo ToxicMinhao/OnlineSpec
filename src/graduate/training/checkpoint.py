@@ -92,6 +92,20 @@ def publish_checkpoint(model, optimizer, config, progress: dict, destination: Pa
 
 def read_checkpoint(path: Path, config):
     """Read a committed boundary, rejecting changed learning or serving recipes."""
+    return _read_checkpoint(path, config, recipe_fork=False)
+
+
+def read_recipe_fork(path: Path, config):
+    """Read an explicit experiment fork allowing only LR and pass-count changes.
+
+    Unlike ordinary resume, this deliberately begins a changed recipe from the
+    parent's complete state. All data, objective, predictor and serving settings
+    must still match. The next publication records the new configuration.
+    """
+    return _read_checkpoint(path, config, recipe_fork=True)
+
+
+def _read_checkpoint(path: Path, config, *, recipe_fork):
     path = Path(path)
     if path.name.endswith(".pending"):
         raise ValueError("A pending checkpoint is not a committed event boundary.")
@@ -115,8 +129,15 @@ def read_checkpoint(path: Path, config):
                                       if key not in operational}}
     current_recipe = {**current, "online": {key: value for key, value in current["online"].items()
                                           if key not in operational}}
+    if recipe_fork:
+        saved_recipe["training"] = {
+            **saved_recipe["training"],
+            **{name: current_recipe["training"][name]
+               for name in ("learning_rate", "passes_per_event")},
+        }
     if saved_recipe != current_recipe:
-        raise ValueError("Resume configuration changes the saved training, serving or input contract.")
+        operation = "Recipe fork" if recipe_fork else "Resume"
+        raise ValueError(f"{operation} configuration changes the saved training, serving or input contract.")
     if config.predictor_training is not None and (
             state["schema_version"] != 2 or state.get("predictor_history") is None
             or state["predictor_history"]["schema"] != "graduate_predictor_history_v2"):
@@ -140,3 +161,12 @@ def restore_training_state(model, optimizer, state):
     # Model construction and optimizer loading may consume RNG. Restore it last,
     # never reseed: the next shuffle and anchor draw continue the saved sequence.
     restore_rng(state["rng"])
+
+
+def restore_recipe_fork(model, optimizer, state, training):
+    """Keep the parent's Adam moments/counters, then apply the requested LR."""
+    restore_training_state(model, optimizer, state)
+    # load_state_dict restores the parent's parameter-group LR. Override only
+    # after that load; every other optimizer field remains the parent's value.
+    for group in optimizer.param_groups:
+        group["lr"] = training.learning_rate

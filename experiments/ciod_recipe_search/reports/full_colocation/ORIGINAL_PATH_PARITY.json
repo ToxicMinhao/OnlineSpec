@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "criterion": "exact",
+  "on_job": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+  "off_job": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/observer-on/receipt.json",
+  "counts": {
+    "tensors": 234,
+    "scalars": 2800350,
+    "scalar_mismatches": 0
+  },
+  "failures": [],
+  "excluded_fields": [
+    "paths",
+    "timestamps",
+    "session prefixes bound to source IDs",
+    "fit/readout time",
+    "readout peak memory",
+    "evaluation output"
+  ]
+}

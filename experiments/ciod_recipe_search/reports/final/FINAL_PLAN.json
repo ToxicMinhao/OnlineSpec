@@ -1,0 +1,336 @@
+{
+  "candidates": [
+    {
+      "candidate_id": "PARENT_E04",
+      "trial": "PARENT",
+      "event": 4,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint",
+      "learning_rate": 0.0003,
+      "passes": 2,
+      "total_feedback": 512,
+      "total_updates": 512,
+      "new_updates": 0,
+      "presentations": 1024,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/evaluation-final/result.json",
+      "native_seconds": 57.91702351719141,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A0_E12",
+      "trial": "A0",
+      "event": 12,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T111333914926Z/event-012/checkpoint",
+      "learning_rate": 0.0003,
+      "passes": 2,
+      "total_feedback": 1536,
+      "total_updates": 1536,
+      "new_updates": 1024,
+      "presentations": 3072,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T111333914926Z/evaluation-final/result.json",
+      "native_seconds": 55.5706300213933,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A0_E10",
+      "trial": "A0",
+      "event": 10,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T111333914926Z/event-010/checkpoint",
+      "learning_rate": 0.0003,
+      "passes": 2,
+      "total_feedback": 1280,
+      "total_updates": 1280,
+      "new_updates": 768,
+      "presentations": 2560,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T111333914926Z/evaluation-event-010/result.json",
+      "native_seconds": 55.395358085632324,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A1_E12",
+      "trial": "A1",
+      "event": 12,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A1/20261204T143945162976Z/event-012/checkpoint",
+      "learning_rate": 0.0003,
+      "passes": 1,
+      "total_feedback": 1536,
+      "total_updates": 1024,
+      "new_updates": 512,
+      "presentations": 2048,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A1/20261204T143945162976Z/evaluation-final/result.json",
+      "native_seconds": 55.54777595773339,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A2_E12",
+      "trial": "A2",
+      "event": 12,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A2/20261204T111458979238Z/event-012/checkpoint",
+      "learning_rate": 0.0003,
+      "passes": 4,
+      "total_feedback": 1536,
+      "total_updates": 2560,
+      "new_updates": 2048,
+      "presentations": 5120,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A2/20261204T111458979238Z/evaluation-final/result.json",
+      "native_seconds": 55.661072842776775,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A2_E10",
+      "trial": "A2",
+      "event": 10,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A2/20261204T111458979238Z/event-010/checkpoint",
+      "learning_rate": 0.0003,
+      "passes": 4,
+      "total_feedback": 1280,
+      "total_updates": 2048,
+      "new_updates": 1536,
+      "presentations": 4096,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A2/20261204T111458979238Z/evaluation-event-010/result.json",
+      "native_seconds": 55.314745619893074,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A3_E12",
+      "trial": "A3",
+      "event": 12,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A3/20261204T131930186390Z/event-012/checkpoint",
+      "learning_rate": 0.00015,
+      "passes": 2,
+      "total_feedback": 1536,
+      "total_updates": 1536,
+      "new_updates": 1024,
+      "presentations": 3072,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A3/20261204T131930186390Z/evaluation-final/result.json",
+      "native_seconds": 55.06862377747893,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A3_E10",
+      "trial": "A3",
+      "event": 10,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A3/20261204T131930186390Z/event-010/checkpoint",
+      "learning_rate": 0.00015,
+      "passes": 2,
+      "total_feedback": 1280,
+      "total_updates": 1280,
+      "new_updates": 768,
+      "presentations": 2560,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A3/20261204T131930186390Z/evaluation-event-010/result.json",
+      "native_seconds": 54.889876794070005,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A4_E12",
+      "trial": "A4",
+      "event": 12,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A4/20261204T143927348760Z/event-012/checkpoint",
+      "learning_rate": 0.0006,
+      "passes": 2,
+      "total_feedback": 1536,
+      "total_updates": 1536,
+      "new_updates": 1024,
+      "presentations": 3072,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A4/20261204T143927348760Z/evaluation-final/result.json",
+      "native_seconds": 59.68733457475901,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A5_E12",
+      "trial": "A5",
+      "event": 12,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A5/20261204T124035684612Z/event-012/checkpoint",
+      "learning_rate": 0.00015,
+      "passes": 4,
+      "total_feedback": 1536,
+      "total_updates": 2560,
+      "new_updates": 2048,
+      "presentations": 5120,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A5/20261204T124035684612Z/evaluation-final/result.json",
+      "native_seconds": 55.11298121139407,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A5_E10",
+      "trial": "A5",
+      "event": 10,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A5/20261204T124035684612Z/event-010/checkpoint",
+      "learning_rate": 0.00015,
+      "passes": 4,
+      "total_feedback": 1280,
+      "total_updates": 2048,
+      "new_updates": 1536,
+      "presentations": 4096,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A5/20261204T124035684612Z/evaluation-event-010/result.json",
+      "native_seconds": 54.72397333756089,
+      "evaluations": []
+    },
+    {
+      "candidate_id": "A6_E12",
+      "trial": "A6",
+      "event": 12,
+      "checkpoint": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-012/checkpoint",
+      "learning_rate": 0.0006,
+      "passes": 1,
+      "total_feedback": 1536,
+      "total_updates": 1024,
+      "new_updates": 512,
+      "presentations": 2048,
+      "evaluation": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/evaluation-final/result.json",
+      "native_seconds": 61.34844567626715,
+      "evaluations": []
+    }
+  ],
+  "order": [
+    [
+      1,
+      "PARENT_E04"
+    ],
+    [
+      1,
+      "A0_E12"
+    ],
+    [
+      1,
+      "A0_E10"
+    ],
+    [
+      1,
+      "A1_E12"
+    ],
+    [
+      1,
+      "A2_E12"
+    ],
+    [
+      1,
+      "A2_E10"
+    ],
+    [
+      1,
+      "A3_E12"
+    ],
+    [
+      1,
+      "A3_E10"
+    ],
+    [
+      1,
+      "A4_E12"
+    ],
+    [
+      1,
+      "A5_E12"
+    ],
+    [
+      1,
+      "A5_E10"
+    ],
+    [
+      1,
+      "A6_E12"
+    ],
+    [
+      2,
+      "A6_E12"
+    ],
+    [
+      2,
+      "A5_E10"
+    ],
+    [
+      2,
+      "A5_E12"
+    ],
+    [
+      2,
+      "A4_E12"
+    ],
+    [
+      2,
+      "A3_E10"
+    ],
+    [
+      2,
+      "A3_E12"
+    ],
+    [
+      2,
+      "A2_E10"
+    ],
+    [
+      2,
+      "A2_E12"
+    ],
+    [
+      2,
+      "A1_E12"
+    ],
+    [
+      2,
+      "A0_E10"
+    ],
+    [
+      2,
+      "A0_E12"
+    ],
+    [
+      2,
+      "PARENT_E04"
+    ],
+    [
+      3,
+      "A3_E12"
+    ],
+    [
+      3,
+      "A3_E10"
+    ],
+    [
+      3,
+      "A4_E12"
+    ],
+    [
+      3,
+      "A5_E12"
+    ],
+    [
+      3,
+      "A5_E10"
+    ],
+    [
+      3,
+      "A6_E12"
+    ],
+    [
+      3,
+      "PARENT_E04"
+    ],
+    [
+      3,
+      "A0_E12"
+    ],
+    [
+      3,
+      "A0_E10"
+    ],
+    [
+      3,
+      "A1_E12"
+    ],
+    [
+      3,
+      "A2_E12"
+    ],
+    [
+      3,
+      "A2_E10"
+    ]
+  ],
+  "scored_generations": 9216,
+  "warmup_rule": "first two fixed dev_select requests before each checkpoint/repeat; excluded from scoring",
+  "warmup_generations": 72,
+  "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+  "both_cards_quiet": true,
+  "reference_policy": "record"
+}

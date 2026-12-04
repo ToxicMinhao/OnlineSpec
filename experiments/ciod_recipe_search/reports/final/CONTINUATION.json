@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "plan_sha256": "d3c261c0cffea03bc6c4f22366c3e9cbe7cc604940345fba9df9bab0bb772eb3",
+  "attempt_id": "reference-record-20261204",
+  "original_clock_sha256": "d9d273fe7c7b6344b251b6e3fbbcd31064006806387a56595e79158ee78374ac",
+  "execution_commit": "d0c39e45a2ef50cbc55ae26a07c5a3340e62edb8",
+  "controller_pid": 4192194,
+  "started_epoch": 1796382804.4303648,
+  "previous_campaign": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/continuations/reference-record-20261204/PREVIOUS_CAMPAIGN.json",
+  "reference_policy": "record",
+  "scientific_settings_changed": false,
+  "authoritative_attempts": {
+    "A0": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/reference-record-A0/receipt.json",
+    "A2": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/reference-record-A2/receipt.json",
+    "A5": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/reference-record-A5/receipt.json",
+    "A3": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/reference-record-A3/receipt.json",
+    "A4": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/reference-record-A4/receipt.json",
+    "A1": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/reference-record-A1/receipt.json",
+    "A6": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/jobs/reference-record-A6/receipt.json"
+  },
+  "final_manifest": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/continuations/reference-record-20261204/FINAL_MEASUREMENTS.json",
+  "finished_epoch": 1796416411.9781754,
+  "elapsed_seconds": 33607.54781079292,
+  "original_clock_unchanged": true
+}

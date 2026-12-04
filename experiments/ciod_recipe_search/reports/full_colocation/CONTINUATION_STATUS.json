@@ -1,0 +1,25 @@
+{
+  "status": "running",
+  "phase": "A2",
+  "started_epoch": 1796354842.4341507,
+  "updated_epoch": 1796367669.5577185,
+  "elapsed_seconds": 12827.123567819595,
+  "execution_commit": "3f97e8c8abef839a080647e757d4cec7c3fd5b27",
+  "active_jobs": {
+    "A0": {
+      "pid": 4035324,
+      "gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e"
+    },
+    "A2": {
+      "pid": 4035455,
+      "gpu": "GPU-c6943f33-bcd0-a724-0b35-f77af6b0a3f1"
+    }
+  },
+  "failed_jobs": [],
+  "phase_coordination": {
+    "quiet_probes": true,
+    "max_workers_per_gpu": 1,
+    "max_active_workers": 2,
+    "directory": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/quiet-phases"
+  }
+}

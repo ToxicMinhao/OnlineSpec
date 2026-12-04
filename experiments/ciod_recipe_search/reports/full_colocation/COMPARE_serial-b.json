@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "criterion": "exact",
+  "scope": "complete E4-to-E5 event",
+  "reference_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-a/receipt.json",
+  "other_receipt": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/serial-b/receipt.json",
+  "counts": {
+    "tensors": 746,
+    "scalars": 4481745,
+    "scalar_mismatches": 0
+  },
+  "failures": [],
+  "excluded_fields": [
+    "verified session identities and artifact locations",
+    "collection, preparation, fit, readout and serving timings",
+    "peak memory; compared separately by the resource admission"
+  ],
+  "state_report": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/full_colocation/attempt-001/COMPARE_serial-b_state.json",
+  "feedback_generations": [
+    128,
+    128
+  ],
+  "feedback_packets_compared": 128,
+  "evaluation_requests_compared": 64
+}

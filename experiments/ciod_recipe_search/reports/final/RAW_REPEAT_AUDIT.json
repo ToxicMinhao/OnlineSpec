@@ -1,0 +1,63 @@
+{
+  "status": "passed",
+  "checks": 129026,
+  "failures": [],
+  "rows": 9216,
+  "candidate_requests": 3072,
+  "requests": 256,
+  "report_sha256": "faac404908c182bff391854f4ba1e11612aecddea64c5dd83ce95ed81762bb54",
+  "canonical_differences_by_candidate": {
+    "PARENT_E04": [],
+    "A0_E12": [
+      "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "opencode:48f3aa942daaba89eaf367cae0b4d129f08ac777248778a434a59b942ee7a528",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ],
+    "A0_E10": [
+      "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "opencode:48f3aa942daaba89eaf367cae0b4d129f08ac777248778a434a59b942ee7a528"
+    ],
+    "A1_E12": [
+      "opencode:410364f9d1cd42ccb8f9c210b3a35b2a6fea590fba76bc055c2addc9031d2af8",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ],
+    "A2_E12": [
+      "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ],
+    "A2_E10": [
+      "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "opencode:48f3aa942daaba89eaf367cae0b4d129f08ac777248778a434a59b942ee7a528",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ],
+    "A3_E12": [
+      "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ],
+    "A3_E10": [
+      "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "opencode:48f3aa942daaba89eaf367cae0b4d129f08ac777248778a434a59b942ee7a528",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ],
+    "A4_E12": [
+      "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "opencode:48f3aa942daaba89eaf367cae0b4d129f08ac777248778a434a59b942ee7a528",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ],
+    "A5_E12": [
+      "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ],
+    "A5_E10": [
+      "opencode:a769e44a33dca68e3ed3663c7598123161d12652972a1cdecfb916d61814f619",
+      "opencode:48f3aa942daaba89eaf367cae0b4d129f08ac777248778a434a59b942ee7a528",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ],
+    "A6_E12": [
+      "opencode:410364f9d1cd42ccb8f9c210b3a35b2a6fea590fba76bc055c2addc9031d2af8",
+      "opencode:48f3aa942daaba89eaf367cae0b4d129f08ac777248778a434a59b942ee7a528",
+      "opencode:fee0fb507d6bf241d4ad88bdc7602bd24c4e94c599c4fd728fd2ad05795e8592"
+    ]
+  },
+  "scope": "Independent raw token/termination/count consistency, panel/checkpoint identity and report timer equality. Native trace validity flags are checked; this audit does not reimplement the native verifier or load tensors."
+}

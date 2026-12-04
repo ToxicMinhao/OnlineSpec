@@ -1,0 +1,7 @@
+{
+  "recorded_epoch": 1796355768.616063,
+  "user_instruction": "Use ARS to retry the experiment and modify the ars experiment workflow, you can auto-retry as long as you think the problem is fixed.",
+  "scope": "Retry repaired CIOD Stage A startup and continue unchanged through successful qualification, all seven trials and repeated measurement. Future diagnosed/fixed failures may be retried without another routine confirmation, preserving evidence, original clock and costs.",
+  "original_clock_epoch": 1796354842.4341507,
+  "source_commit": "c0b77b92346f0a488e0dac691594fff9038256ce"
+}

@@ -1,0 +1,741 @@
+{
+  "status": "passed",
+  "attempt": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002",
+  "audit_script": {
+    "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/audit.py",
+    "bytes": 24440,
+    "sha256": "b78453ec9b91e66506472b5a5789a8e0eda344dba7b40e11e78d32401a489e69"
+  },
+  "new_gpu_work": 0,
+  "production_comparison_helpers_called": 0,
+  "execution_commit": "a66286247ad03818ae8235d30165188f9178e43c",
+  "source": "/data/sources/minhao/ciod_e7_diagnostic_repair_20261204",
+  "manifest_sha256": "8b0ed50ce98ad27e8d7a4831d460ed2a274cc2c065703cd317e79bc09a223b80",
+  "run_sha256": "909028b91dd9912de5c1653df488abf33cb13f9325558141211698b3e583b6de",
+  "original_clock": {
+    "started_epoch": 1796354842.4341507,
+    "source": "original failed parent controller receipt"
+  },
+  "physical_gpu": "GPU-9986735a-3e68-d1bd-5998-9634ef24341e",
+  "arms": {
+    "E4": {
+      "native_reproduction_passed": true,
+      "native_reproduction_checks": {
+        "response_ids": true,
+        "termination": true,
+        "trace": true,
+        "native_blocks": true,
+        "prefill_forwards": true,
+        "target_graph_flags": true
+      },
+      "logit_capture_passed": true,
+      "prompt_tokens": 668,
+      "output_tokens": 792,
+      "verification_calls": 153,
+      "accepted_draft_tokens": 639,
+      "committed_progress": 791,
+      "finish_reason": "eos",
+      "prefill_forwards": 1,
+      "captured_rows": 3,
+      "observed_block": {
+        "candidates": [
+          5316,
+          311,
+          912,
+          803,
+          4419,
+          0,
+          151645,
+          271,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "posterior": [
+          311,
+          3705,
+          803,
+          4419,
+          476,
+          151645,
+          271,
+          73594,
+          271,
+          271,
+          271,
+          271,
+          271,
+          151645,
+          151645,
+          151645
+        ],
+        "positions": [
+          1450,
+          1451,
+          1452,
+          1453,
+          1454,
+          1455,
+          1456,
+          1457,
+          1458,
+          1459,
+          1460,
+          1461,
+          1462,
+          1463,
+          1464,
+          1465
+        ],
+        "progress": 2,
+        "target_cuda_graph": true
+      },
+      "selected_logit_row": {
+        "row": 0,
+        "position": 1450,
+        "input_ids": [
+          5316,
+          311,
+          912,
+          803,
+          4419,
+          0,
+          151645,
+          271,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "positions": [
+          1450,
+          1451,
+          1452,
+          1453,
+          1454,
+          1455,
+          1456,
+          1457,
+          1458,
+          1459,
+          1460,
+          1461,
+          1462,
+          1463,
+          1464,
+          1465
+        ],
+        "logit_positions": [
+          1450,
+          1451,
+          1452,
+          1453,
+          1454,
+          1455,
+          1456,
+          1457,
+          1458,
+          1459,
+          1460,
+          1461,
+          1462,
+          1463,
+          1464,
+          1465
+        ],
+        "seq_lens": [
+          1450
+        ],
+        "forward_mode": "5",
+        "can_run_graph": true,
+        "dtype": "torch.float32",
+        "shape": [
+          151936
+        ],
+        "tensor_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/diagnostics/e7_logits_attempt002/E4/LOGITS_002.pt",
+        "matches_expected_input_ids": true,
+        "stage": "native ModelRunner output before verification logits adjustments",
+        "finite": true,
+        "argmax": 311,
+        "top_ids": [
+          369,
+          311,
+          4623,
+          476,
+          320,
+          7709,
+          0,
+          11
+        ],
+        "top_values": [
+          27.125,
+          27.125,
+          26.75,
+          25.75,
+          24.125,
+          22.5,
+          22.125,
+          21.625
+        ],
+        "maximizer_ids": [
+          311,
+          369
+        ],
+        "rival_logits": {
+          "311": 27.125,
+          "369": 27.125
+        }
+      },
+      "counter_ledger": {
+        "counts": {
+          "startup": {
+            "target": {
+              "runner_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "decode_capture_forwards": {
+                "attempted": 3,
+                "completed": 3
+              },
+              "prefill_body_forwards": {
+                "attempted": 150,
+                "completed": 150
+              }
+            },
+            "draft": {
+              "runner_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "decode_capture_forwards": {
+                "attempted": 3,
+                "completed": 3
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            }
+          },
+          "request": {
+            "target": {
+              "runner_forwards": {
+                "attempted": 154,
+                "completed": 154
+              },
+              "decode_capture_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            },
+            "draft": {
+              "runner_forwards": {
+                "attempted": 153,
+                "completed": 153
+              },
+              "decode_capture_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            }
+          }
+        },
+        "scopes": {
+          "runner_forwards": "ModelRunner.forward calls, including graph replay",
+          "decode_capture_forwards": "Actual decode capture/warmup forward callbacks",
+          "prefill_body_forwards": "Prefill _run_forward calls, including dummy/capture body calls",
+          "aggregation": "Separate API/body observations can overlap; do not sum as physical forwards"
+        },
+        "nonadditive": "API calls and capture-body callbacks overlap; no physical-forward total is inferred.",
+        "expected_request_target_runner_calls": 154
+      },
+      "costs": {
+        "loading_seconds": 32.02488851547241,
+        "native_generation_seconds": 2.6606792397797108,
+        "elapsed_seconds": 35.2094521522522,
+        "peak_cuda_bytes": 20343804416
+      }
+    },
+    "E7": {
+      "native_reproduction_passed": true,
+      "native_reproduction_checks": {
+        "response_ids": true,
+        "termination": true,
+        "trace": true,
+        "native_blocks": true,
+        "prefill_forwards": true,
+        "target_graph_flags": true
+      },
+      "logit_capture_passed": true,
+      "prompt_tokens": 668,
+      "output_tokens": 792,
+      "verification_calls": 146,
+      "accepted_draft_tokens": 646,
+      "committed_progress": 791,
+      "finish_reason": "eos",
+      "prefill_forwards": 1,
+      "captured_rows": 4,
+      "observed_block": {
+        "candidates": [
+          5316,
+          311,
+          912,
+          803,
+          4419,
+          0,
+          151645,
+          271,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "posterior": [
+          369,
+          3705,
+          803,
+          4419,
+          476,
+          151645,
+          271,
+          73594,
+          271,
+          271,
+          271,
+          271,
+          271,
+          151645,
+          151645,
+          151645
+        ],
+        "positions": [
+          1450,
+          1451,
+          1452,
+          1453,
+          1454,
+          1455,
+          1456,
+          1457,
+          1458,
+          1459,
+          1460,
+          1461,
+          1462,
+          1463,
+          1464,
+          1465
+        ],
+        "progress": 1,
+        "target_cuda_graph": true
+      },
+      "selected_logit_row": {
+        "row": 0,
+        "position": 1450,
+        "input_ids": [
+          5316,
+          311,
+          912,
+          803,
+          4419,
+          0,
+          151645,
+          271,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645,
+          151645
+        ],
+        "positions": [
+          1450,
+          1451,
+          1452,
+          1453,
+          1454,
+          1455,
+          1456,
+          1457,
+          1458,
+          1459,
+          1460,
+          1461,
+          1462,
+          1463,
+          1464,
+          1465
+        ],
+        "logit_positions": [
+          1450,
+          1451,
+          1452,
+          1453,
+          1454,
+          1455,
+          1456,
+          1457,
+          1458,
+          1459,
+          1460,
+          1461,
+          1462,
+          1463,
+          1464,
+          1465
+        ],
+        "seq_lens": [
+          1450
+        ],
+        "forward_mode": "5",
+        "can_run_graph": true,
+        "dtype": "torch.float32",
+        "shape": [
+          151936
+        ],
+        "tensor_path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/diagnostics/e7_logits_attempt002/E7/LOGITS_003.pt",
+        "matches_expected_input_ids": true,
+        "stage": "native ModelRunner output before verification logits adjustments",
+        "finite": true,
+        "argmax": 369,
+        "top_ids": [
+          369,
+          311,
+          4623,
+          476,
+          320,
+          7709,
+          0,
+          11
+        ],
+        "top_values": [
+          27.125,
+          27.0,
+          26.75,
+          25.75,
+          24.125,
+          22.5,
+          22.125,
+          21.625
+        ],
+        "maximizer_ids": [
+          369
+        ],
+        "rival_logits": {
+          "311": 27.0,
+          "369": 27.125
+        }
+      },
+      "counter_ledger": {
+        "counts": {
+          "startup": {
+            "target": {
+              "runner_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "decode_capture_forwards": {
+                "attempted": 3,
+                "completed": 3
+              },
+              "prefill_body_forwards": {
+                "attempted": 150,
+                "completed": 150
+              }
+            },
+            "draft": {
+              "runner_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "decode_capture_forwards": {
+                "attempted": 3,
+                "completed": 3
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            }
+          },
+          "request": {
+            "target": {
+              "runner_forwards": {
+                "attempted": 147,
+                "completed": 147
+              },
+              "decode_capture_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            },
+            "draft": {
+              "runner_forwards": {
+                "attempted": 146,
+                "completed": 146
+              },
+              "decode_capture_forwards": {
+                "attempted": 0,
+                "completed": 0
+              },
+              "prefill_body_forwards": {
+                "attempted": 0,
+                "completed": 0
+              }
+            }
+          }
+        },
+        "scopes": {
+          "runner_forwards": "ModelRunner.forward calls, including graph replay",
+          "decode_capture_forwards": "Actual decode capture/warmup forward callbacks",
+          "prefill_body_forwards": "Prefill _run_forward calls, including dummy/capture body calls",
+          "aggregation": "Separate API/body observations can overlap; do not sum as physical forwards"
+        },
+        "nonadditive": "API calls and capture-body callbacks overlap; no physical-forward total is inferred.",
+        "expected_request_target_runner_calls": 147
+      },
+      "costs": {
+        "loading_seconds": 31.263466835021973,
+        "native_generation_seconds": 2.5406690798699856,
+        "elapsed_seconds": 34.32508373260498,
+        "peak_cuda_bytes": 20343804416
+      }
+    }
+  },
+  "comparison": {
+    "output_differences": [
+      {
+        "output_index": 783,
+        "E4": 311,
+        "E7": 369
+      },
+      {
+        "output_index": 784,
+        "E4": 3705,
+        "E7": 2155
+      },
+      {
+        "output_index": 785,
+        "E4": 2155,
+        "E7": 1946
+      }
+    ],
+    "first_output_difference": 783,
+    "shared_output_prefix_tokens": 783,
+    "native_reproduction_passed": true,
+    "logit_capture_passed": true,
+    "exact_vector_equality": false,
+    "different_logit_coordinates": 131192,
+    "maximum_absolute_logit_difference": 0.125,
+    "logit_difference_l2": 11.74076380642251,
+    "logit_summaries": {
+      "E4": {
+        "argmax": 311,
+        "exact_maximizer_ids": [
+          311,
+          369
+        ],
+        "has_exact_maximum_tie": true,
+        "score_311": 27.125,
+        "score_369": 27.125,
+        "score_311_minus_369": 0.0
+      },
+      "E7": {
+        "argmax": 369,
+        "exact_maximizer_ids": [
+          369
+        ],
+        "has_exact_maximum_tie": false,
+        "score_311": 27.0,
+        "score_369": 27.125,
+        "score_311_minus_369": -0.125
+      }
+    },
+    "scope": "Native represented logits at the same current input block; no independent mathematical oracle or KV-tensor comparison."
+  },
+  "native_checkpoint_hashes": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "2f975f0c8e10eeee8491f62b235366ea5a549898efca205bb1de795888fa874d"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A0/20261204T065709342264Z/event-007/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "62bcd1ff7471a035f5f36ba2003a49ca575aa8ed27e254bf27abdb7abc0f9280"
+    }
+  ],
+  "work": {
+    "generation_attempts": 2,
+    "completed_generations": 2,
+    "optimizer_steps": 0,
+    "extra_generation_warmups": 0,
+    "run_elapsed_seconds_including_queue": 1062.1368551254272
+  },
+  "limitations": [
+    "Checkpoint immutability is authenticated by the native before/after file-hash receipt; model bytes were not copied or independently rehashed on Fenrir.",
+    "Quiet admission is recorded by the native coordinator and process inspection; this package alone does not replay the complete campaign phase history.",
+    "Forward API counts and capture-body callback counts can overlap and are reported separately, never summed as physical forwards.",
+    "The passive logit copies add diagnostic overhead; these request times are not serving benchmarks.",
+    "The audit checks the native represented output, not a higher-precision oracle, the internal KV tensors, or a specific kernel cause."
+  ],
+  "checks": 4455,
+  "failures": 0,
+  "failed_checks": [],
+  "elapsed_seconds": 0.9938828945159912,
+  "files": [
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/MANIFEST.json",
+      "bytes": 3180,
+      "sha256": "8b0ed50ce98ad27e8d7a4831d460ed2a274cc2c065703cd317e79bc09a223b80"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/RUN.json",
+      "bytes": 9478,
+      "sha256": "909028b91dd9912de5c1653df488abf33cb13f9325558141211698b3e583b6de"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/retained/E4/raw.json",
+      "bytes": 129357,
+      "sha256": "6bf7e55bd3ecd31f4cce8c1194272beaf5e647bd9c819171ae7be6296c30e5a1"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/retained/E4/native.json",
+      "bytes": 248990,
+      "sha256": "fbdf638c539167aee15cd963b58c0cfc2272844af7aa7c2ff4a86fd077a76e15"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E4/receipt.json",
+      "bytes": 3497,
+      "sha256": "8981f5f0c77a1a760a04774effbf8729434c0b218206c38414ccbe5c8b4bd952"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E4/generation.json",
+      "bytes": 123138,
+      "sha256": "201b3bc8a72d8403e22f10ac0c29b348ece1a9bef45b4b72df88c08e55d2c14a"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E4/native/000000.json",
+      "bytes": 248990,
+      "sha256": "fbdf638c539167aee15cd963b58c0cfc2272844af7aa7c2ff4a86fd077a76e15"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E4/native/000000-engine.json",
+      "bytes": 12328,
+      "sha256": "d68f74e551e81168b5501b8783de04d2cbaffdebde2c23c96befabedd0a4e410"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E4/CAPTURE.json",
+      "bytes": 7134,
+      "sha256": "ae25ff6cb196bd11d018fb068b9267b2f8e67436f19be279f75dd8b142a6696a"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E4/config.json",
+      "bytes": 1959,
+      "sha256": "6fa4c4e9e4ec72771e598747223aabc79967c15de23b9efdeac130179c551027"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E4/LOGITS_000.pt",
+      "bytes": 609342,
+      "sha256": "7fd1e64669193b51df123fcc05ab289c6a591ddc7569a800ba09bdf8fa02ee98"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E4/LOGITS_001.pt",
+      "bytes": 609342,
+      "sha256": "5d70642db849a62c40ee43cff6e0321e387aa1df7609c98d372c2d411c38f4c3"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E4/LOGITS_002.pt",
+      "bytes": 609342,
+      "sha256": "2178b378b0fc74413919760c5f6d37ca9cdff4fc97b01c53212db3650ac8ab66"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/retained/E7/raw.json",
+      "bytes": 124562,
+      "sha256": "316ee62f823d301fcd877d02a47cdfb798cf45374bf5dd0f791d8dc1acee44aa"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/retained/E7/native.json",
+      "bytes": 238482,
+      "sha256": "60f077a4e22e01bc3a61de0c34076e18ff8dce54bc02987bb065fbeeeb9947e2"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/receipt.json",
+      "bytes": 3485,
+      "sha256": "feafd312eb1d4410a138f21cfb936a6d73a3015ad283f420dcafec0196020f4e"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/generation.json",
+      "bytes": 118342,
+      "sha256": "f91dfcc241199b820496dded209e8241f4cc84672bc75b8894b5a534036502b5"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/native/000000.json",
+      "bytes": 238482,
+      "sha256": "60f077a4e22e01bc3a61de0c34076e18ff8dce54bc02987bb065fbeeeb9947e2"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/native/000000-engine.json",
+      "bytes": 12328,
+      "sha256": "1ea9c5b69a03814655ca49157742ec9437c9d0e58ea4e0b3584728f92d67f6be"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/CAPTURE.json",
+      "bytes": 8816,
+      "sha256": "e75959c599a4c7c2ac9a46a8fc6abffda7a3c2e2520bd8559bde3116e42881fb"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/config.json",
+      "bytes": 1962,
+      "sha256": "1834be9bcfe764dd3b2673089ac9499261e6612767dc3d6b549f7feac48780c0"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/LOGITS_000.pt",
+      "bytes": 609342,
+      "sha256": "7f075d87569fad5967a961bad6fa8fbb8200a9566fab39528779948a86dde79b"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/LOGITS_001.pt",
+      "bytes": 609342,
+      "sha256": "de380510c99663eac06ff49abd4b3d81b877a56b97b04353f570a0a51a187558"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/LOGITS_002.pt",
+      "bytes": 609342,
+      "sha256": "9716fe018846740c003f61a08bd5c17c97985afd5c5a1e2ee7549fd63dfd5d76"
+    },
+    {
+      "path": "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_recipe_search_20261203/e7_native_diagnostic_20261204/evidence/e7_logits_attempt002/E7/LOGITS_003.pt",
+      "bytes": 609342,
+      "sha256": "b031a90ca56e8f8f9463d0080767335a0e528ceeab68d038d943562f968b7de9"
+    }
+  ]
+}
