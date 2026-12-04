@@ -1,0 +1,9 @@
+{
+  "free_bytes": 949013307392,
+  "remaining_events": 34,
+  "max_checkpoint_bytes": 6312611850,
+  "overlap_feature_history_staging_allowance": 80000000000,
+  "peak_planned_new_bytes": 294628802900,
+  "reserve_bytes": 400000000000,
+  "recorded_epoch": 1796382731.847439
+}

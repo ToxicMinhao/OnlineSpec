@@ -1,0 +1,17 @@
+{
+  "before": "3f97e8c8abef839a080647e757d4cec7c3fd5b27",
+  "execution_commit": "d0c39e45a2ef50cbc55ae26a07c5a3340e62edb8",
+  "protected_paths": [
+    "src/graduate/training",
+    "src/graduate/serving",
+    "src/graduate/feedback",
+    "src/graduate/config",
+    "experiments/ciod_recipe_search/recipes.py",
+    "experiments/ciod_recipe_search/run.sh"
+  ],
+  "changed_protected_files": [],
+  "scientific_settings_change": false,
+  "serving_verifier_change": false,
+  "training_implementation_change": false,
+  "qualification": "210 CPU tests passed on A800; 76 previously recorded native executions independently audited; no added GPU qualification updates or generations"
+}
