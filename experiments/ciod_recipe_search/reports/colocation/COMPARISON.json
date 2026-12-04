@@ -1,0 +1,59 @@
+{
+  "status": "failed",
+  "criterion": "exact",
+  "scope": "training_only",
+  "jobs": [
+    "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/serial-a",
+    "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/serial-b",
+    "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/concurrent-a",
+    "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/qualification/colocation/attempt-001/concurrent-b"
+  ],
+  "counts": {
+    "tensors": 702,
+    "scalars": 5964984,
+    "scalar_mismatches": 0
+  },
+  "failures": [],
+  "resource_limits": {
+    "gpu_reserve_mib": 8192,
+    "host_reserve_bytes": 32000000000
+  },
+  "accounting": {
+    "completed": true,
+    "observed_presentations": 32,
+    "observed_optimizer_steps": 16,
+    "elapsed_process_seconds": 310.58929147943854,
+    "startup_forwards": 8,
+    "startup_backwards": 8,
+    "generations": 0,
+    "failed_or_incomplete_workers": [],
+    "unknown_inflight_work_possible": false,
+    "serial_training_seconds": 48.76731027290225,
+    "concurrent_training_makespan_seconds": 54.4344295039773,
+    "concurrent_overlap_seconds": 54.36291416361928,
+    "start_skew_seconds": 0.0003503374755382538,
+    "aggregate_throughput_ratio": 0.8958909042913552,
+    "throughput_improved": false,
+    "serial_worker_seconds": 117.42015764117241,
+    "concurrent_worker_makespan_seconds": 96.88811323046684,
+    "overall_throughput_ratio": 1.2119149989211389,
+    "overall_throughput_improved": true,
+    "restore_seconds": [
+      3.4495254456996918,
+      3.4445708133280277,
+      3.4965410232543945,
+      3.495041713118553
+    ],
+    "startup_seconds": [
+      24.166857197880745,
+      10.261798828840256,
+      17.99193688482046,
+      18.02271480485797
+    ]
+  },
+  "exact_state_and_logs_passed": true,
+  "sampled_minimum_free_gpu_mib": 39289,
+  "sampled_minimum_available_host_bytes": 130133618688,
+  "resource_passed": true,
+  "sampling_limit": "0.5-second samples can miss transients; PyTorch allocated/reserved peaks are retained per worker"
+}

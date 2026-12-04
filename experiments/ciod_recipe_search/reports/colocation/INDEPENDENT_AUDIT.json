@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "execution_commit": "f73c1e82e61e3211c7e58e552ec9c48150d83fa2",
+  "independence": "separate receipt arithmetic, phase/resource audit and direct CPU tensor comparison; shared context",
+  "checks": 85,
+  "failures": [],
+  "metrics": {
+    "serial_training_seconds": 48.76731027290225,
+    "concurrent_training_makespan_seconds": 54.4344295039773,
+    "aggregate_throughput_ratio": 0.8958909042913552,
+    "serial_worker_seconds": 117.42015764117241,
+    "concurrent_worker_makespan_seconds": 96.88811323046684,
+    "overall_throughput_ratio": 1.2119149989211389,
+    "observed_presentations": 32,
+    "observed_optimizer_steps": 16,
+    "startup_forwards": 8,
+    "startup_backwards": 8,
+    "generations": 0
+  },
+  "minimum_free_gpu_mib": 39289,
+  "minimum_available_host_bytes": 130133618688,
+  "higher_density_admitted": false,
+  "state_comparison": {
+    "counts": {
+      "tensors": 702,
+      "scalar_values": 5952168
+    },
+    "failures": [],
+    "passed": true,
+    "seconds": 14.339149236679077,
+    "cuda_initialized": false
+  },
+  "limits": [
+    "One bounded pair, four retained long responses, fixed order/cache history; not a campaign speed guarantee.",
+    "Concurrent automatic two-second barrier is charged to whole-worker timing; serial has no added wait.",
+    "Four full128-response CPU pools require separate resource admission.",
+    "GPU samples are 0.5-second observations, not continuous physical peak capture."
+  ],
+  "raw_receipt": "/home/minhao2/EAGLE_SPEC/research/ciod_recipe_search_20261203/colocation_audit/RAW.json",
+  "evidence_identities": {
+    "RUN.json": {
+      "sha256": "46e75dbfd59070165989d69c5dde0db115adcd63cc56df9b3233290ccc0ecd62",
+      "bytes": 4116
+    },
+    "PLAN.json": {
+      "sha256": "e8a576f18828756e56203f4a9dba5144c45123310d9cc5cbb923799d8325327d",
+      "bytes": 14058
+    },
+    "COMPARISON.json": {
+      "sha256": "00b743ccf5f6672baccdb647f02cc710b9e95316b9fa8d69d5fc44cb8feb9cfe",
+      "bytes": 2151
+    },
+    "RELEASE.json": {
+      "sha256": "7be861fa167af50cc6344996b45acf38652d9a361d05f1e446e243117fb91dd1",
+      "bytes": 39
+    },
+    "concurrent-a/receipt.json": {
+      "sha256": "64ae52b405e5c4b53f557d7be67a94009a493006d27ea5ea6a1454979400328b",
+      "bytes": 2618
+    },
+    "concurrent-b/receipt.json": {
+      "sha256": "0e98674d42cc2ec570e0a80637496696e93845d4a4ae09fbfe8453ccc8f0beeb",
+      "bytes": 2615
+    },
+    "serial-a/receipt.json": {
+      "sha256": "ff62f068d60e79abc5ed805f65531ef26c3e7479bb0ec587288d5ba4d119790f",
+      "bytes": 2504
+    },
+    "serial-b/receipt.json": {
+      "sha256": "75bab380df5bdfb109fa36ec34f3ac0056b9277f47482c30b2405a6f846b7c99",
+      "bytes": 2503
+    },
+    "concurrent-a/READY.json": {
+      "sha256": "17b86fd67ecfc7e377ca168636d59dd144e1a9eed6ceae240c71ba07508748ba",
+      "bytes": 143
+    },
+    "concurrent-b/READY.json": {
+      "sha256": "970e7495692c341c2751aa7f068a7d2e6c87abf6175f933854b1933848b112d9",
+      "bytes": 143
+    },
+    "serial-a/READY.json": {
+      "sha256": "2675b2dfc6f295293108863945b79ea81ebbf739039db0f0a493d99bd4682150",
+      "bytes": 143
+    },
+    "serial-b/READY.json": {
+      "sha256": "5e2e85aab4b9812f67f51784da56acbad272db5ce0978aef66426edfc1109bc6",
+      "bytes": 142
+    },
+    "concurrent-a/resources.jsonl": {
+      "sha256": "3055ff5cb9080b752625e0616ab5cc2a3ab6b21c9a3b10a1447cdf4ae2062961",
+      "bytes": 53936
+    },
+    "concurrent-b/resources.jsonl": {
+      "sha256": "9372da287efb3d41ba0f60528199079948dbc9282207bbc0b587da21adb5f7ec",
+      "bytes": 54318
+    },
+    "serial-a/resources.jsonl": {
+      "sha256": "683f4af6c13fc82146de58d88b67f8c857597b30da42c706a2c0d97b601ae05b",
+      "bytes": 36371
+    },
+    "serial-b/resources.jsonl": {
+      "sha256": "c7bdc0afa8a4f9efced4d55232403e99e94edfe7caba9006ed92cdbc9c041c05",
+      "bytes": 28424
+    },
+    "concurrent-a/presentations.jsonl": {
+      "sha256": "34717a9e40624992030a49f950d820bb9778b33aee93a86c20b080d256ef48cc",
+      "bytes": 27964
+    },
+    "concurrent-b/presentations.jsonl": {
+      "sha256": "34717a9e40624992030a49f950d820bb9778b33aee93a86c20b080d256ef48cc",
+      "bytes": 27964
+    },
+    "serial-a/presentations.jsonl": {
+      "sha256": "34717a9e40624992030a49f950d820bb9778b33aee93a86c20b080d256ef48cc",
+      "bytes": 27964
+    },
+    "serial-b/presentations.jsonl": {
+      "sha256": "34717a9e40624992030a49f950d820bb9778b33aee93a86c20b080d256ef48cc",
+      "bytes": 27964
+    },
+    "concurrent-leases/phase_state.json": {
+      "sha256": "38542f36a4d211a26134328182b1bb4b1eed08325ee57e364e89d24f8247034a",
+      "bytes": 103
+    },
+    "serial-leases/phase_state.json": {
+      "sha256": "2e698e6216bdee3ecc6f0621c6c4ff8508617718f89a1dd52863386646e6877f",
+      "bytes": 103
+    },
+    "concurrent-leases/phase_events.jsonl": {
+      "sha256": "8e4ed204f4556d8417a6ce9a75f74593d9ec8099688ffd87e4ebb6c1ed07c766",
+      "bytes": 2127
+    },
+    "serial-leases/phase_events.jsonl": {
+      "sha256": "d95b603a1f2cf7b6097421cd821be1ce6b44fe2a0c5184234617ffdd22993404",
+      "bytes": 2118
+    }
+  }
+}
