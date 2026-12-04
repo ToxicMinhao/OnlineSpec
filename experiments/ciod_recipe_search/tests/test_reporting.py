@@ -9,6 +9,7 @@ import numpy as np
 
 from experiments.ciod_recipe_search.report import (
     build_report, choose_checkpoints, compare_requests, load_candidate,
+    qualification_costs, qualification_markdown,
 )
 
 
@@ -134,6 +135,42 @@ class ReportingTests(unittest.TestCase):
             self.assertEqual(summary["status"], "incomplete_baseline")
             self.assertNotIn("matched_e12", summary)
             self.assertTrue((root / "report/REPORT.md").exists())
+
+    def test_engineering_supplements_keep_actual_work_separate_and_unknowns_visible(self):
+        supplements = [
+            {"path": "/qualification/COLOCATION.json", "sha256": "tiny", "record": {
+                "status": "completed_not_beneficial_for_training", "presentations": 32,
+                "temporary_optimizer_steps": 16, "startup_forwards": 8, "startup_backwards": 8,
+                "generations": 0, "wall_seconds": 244.462, "worker_seconds_sum": 310.589}},
+            {"path": "/qualification/FULL_COLOCATION.json", "sha256": "full", "record": {
+                "status": "failed", "presentations": 256, "temporary_optimizer_steps": 128,
+                "planned_generations": 768, "failure": "interrupted; attempted request unknown"}},
+        ]
+        costs = {"qualification_supplements": supplements}
+        rows = qualification_costs(costs)
+        self.assertEqual([row["temporary_optimizer_steps"] for row in rows], [16, 128])
+        self.assertIsNone(rows[1]["generations"])
+        text = qualification_markdown(rows)
+        self.assertIn("failed", text)
+        self.assertIn("not recorded", text)
+        self.assertIn("neither occupied GPU-card time", text)
+        self.assertNotIn("768", text)
+        self.assertEqual(costs["qualification_supplements"], supplements)
+
+    def test_incomplete_report_still_publishes_engineering_costs_and_failure_receipts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            costs = {"qualification_supplements": [{"path": "/FULL_COLOCATION.json", "sha256": "bound",
+                     "record": {"status": "failed", "temporary_optimizer_steps": 128,
+                                "attempts": [{"error": "retained failure", "unknown_inflight": True}]}}]}
+            manifest = {"execution_commit": "test", "bootstrap_seed": 17, "candidates": [],
+                        "trials": [{"trial": "A0", "status": "failed"}], "costs": costs}
+            path = root / "manifest.json"
+            path.write_text(json.dumps(manifest))
+            summary = build_report(path, root / "report")
+            self.assertEqual(summary["costs"], costs)
+            self.assertIn("FULL_COLOCATION", (root / "report/REPORT.md").read_text())
+            self.assertIn("bound", (root / "report/QUALIFICATION_COSTS.csv").read_text())
 
 
 if __name__ == "__main__":

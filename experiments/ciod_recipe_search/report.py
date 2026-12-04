@@ -221,12 +221,62 @@ def markdown_table(rows, *, best=False):
     return "\n".join(lines)
 
 
+def qualification_costs(costs):
+    """Keep disposable engineering checks separate from scientific trial work.
+
+    Only recorded actual totals populate this view. Detailed attempts and any
+    unknown work stay verbatim in SUMMARY.json's qualification supplements.
+    """
+    fields = ("status", "execution_commit", "presentations", "temporary_optimizer_steps",
+              "startup_forwards", "startup_backwards", "generations", "wall_seconds",
+              "worker_seconds_sum")
+    return [{"check": Path(item["path"]).stem,
+             **{field: item["record"].get(field) for field in fields},
+             "source_path": item["path"], "source_sha256": item["sha256"]}
+            for item in costs.get("qualification_supplements", [])]
+
+
+def qualification_markdown(rows):
+    if not rows:
+        return "No separate engineering qualification supplement was supplied; this does not establish zero additional work."
+
+    def value(item):
+        if item is None:
+            return "not recorded"
+        return f"{item:.3f}" if isinstance(item, float) else str(item)
+
+    lines = ["Disposable scheduling checks are additional engineering qualification, separate from parent/trial "
+             "progress and the observer-OFF control. Their actual recorded work is retained even for failed or "
+             "unfavorable outcomes; planned counts never replace missing actual counts.", "",
+             "| Check | Retained status | Commit | Presentations | Temporary Adam steps | Startup F/B | Generations | Elapsed s | Summed worker s |",
+             "|---|---|---|---:|---:|---:|---:|---:|---:|"]
+    for row in rows:
+        lines.append(f"| {row['check']} | {value(row['status'])} | `{value(row['execution_commit'])}` | "
+                     f"{value(row['presentations'])} | {value(row['temporary_optimizer_steps'])} | "
+                     f"{value(row['startup_forwards'])}/{value(row['startup_backwards'])} | "
+                     f"{value(row['generations'])} | {value(row['wall_seconds'])} | "
+                     f"{value(row['worker_seconds_sum'])} |")
+    lines += ["", "`COLOCATION` is the earlier tiny training fixture; `FULL_COLOCATION` is the later complete-event "
+              "check. The earlier fixture used a stricter training-plus-total-time gate; the full-event check uses "
+              "total pair completion time for speed admission. Their outcomes must be interpreted under their own "
+              "recorded protocols.", "",
+              "Summed worker wall time counts overlapping workers separately. It is neither occupied GPU-card time "
+              "nor GPU-kernel time when workers share a card. Elapsed time, worker sums and phase/component timers "
+              "overlap and must not be added into a fabricated total. `QUALIFICATION_COSTS.csv` carries the source "
+              "paths and digests; the full supplements, including failure/retry accounting, remain in `SUMMARY.json`. "
+              "All checks remain charged to the original Stage A clock."]
+    return "\n".join(lines)
+
+
 def build_report(manifest_path, output):
     manifest_path, output = Path(manifest_path), Path(output)
     manifest = read_json(manifest_path)
     output.mkdir(parents=True, exist_ok=True)
     campaign_costs = manifest.get("costs", {})
     write_csv(output / "JOB_COSTS.csv", campaign_costs.get("jobs", []))
+    engineering_costs = qualification_costs(campaign_costs)
+    write_csv(output / "QUALIFICATION_COSTS.csv", engineering_costs)
+    engineering_text = qualification_markdown(engineering_costs)
     event_costs, startup_costs = [], []
     for run in campaign_costs.get("training_audit", {}).get("runs", []):
         for event in run["events"]:
@@ -271,7 +321,8 @@ def build_report(manifest_path, output):
             "# CIOD Stage A: incomplete comparison\n\n"
             "Valid shared E4 and A0 E12 measurements are both required for the prespecified views. "
             "At least one is unavailable. Completed request/repeat records and failures remain saved; "
-            "no replacement baseline or winner is selected. See SUMMARY.json and FAILURES.json.\n")
+            "no replacement baseline or winner is selected. See SUMMARY.json and FAILURES.json.\n\n"
+            "## Additional engineering qualification costs\n\n" + engineering_text + "\n")
         return summary
     request_ids = [row["record_id"] for row in samples[incumbent["candidate_id"]]]
     for candidate in valid:
@@ -370,7 +421,11 @@ Acceptance is accepted draft tokens divided by verification calls; output progre
 
 `MATCHED_E12.csv`, `BEST_MEASURED.csv`, `EVENT_CURVES.csv`, `PER_REQUEST.csv`, `ALL_REPEATS.csv`, `REPEAT_TOTALS.csv` and `MEASUREMENT_COSTS.csv` retain the tables. `SUMMARY.json` binds checkpoint locations, parent/fork/observer checks, requested/effective recipes and separately recorded costs. `FAILURES.json` retains invalid or incomplete candidate measurement failures. Trial status is retained even when no endpoint is measurable. Monitoring cost is part of the search, not ordinary unmonitored deployment cost.
 
-`JOB_COSTS.csv`, `EVENT_COSTS.csv` and `STARTUP_COSTS.csv` separate process occupancy, event components and disposable startup. Teacher preparation is nested inside feedback preparation. Event/component times and process elapsed time overlap; they must not be summed into a fabricated total. `EVENT_CURVES.svg` is the standalone curve figure.
+`JOB_COSTS.csv`, `EVENT_COSTS.csv` and `STARTUP_COSTS.csv` separate worker wall time, event components and disposable startup. Teacher preparation is nested inside feedback preparation. Event/component times and process elapsed time overlap; they must not be summed into a fabricated total. Summed worker wall time is not occupied GPU-card time when workers overlap on one card. `EVENT_CURVES.svg` is the standalone curve figure.
+
+## Additional engineering qualification costs
+
+{engineering_text}
 
 Measured candidates: {len(valid)} of {len(candidates)}. Invalid/incomplete candidates: {len(failures)}. No missing candidate was replaced. The implementation and this report stop at Stage A; longer confirmation requires a separately declared startup policy and follow-up decision.
 """
