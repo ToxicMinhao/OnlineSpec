@@ -1,9 +1,12 @@
 """CPU checks of selection, raw accounting and output-tolerant repeated analysis."""
 
 import json
+from contextlib import nullcontext
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
+from unittest.mock import patch
 
 from experiments.ciod_full_curve.analysis import (
     analyze_curve, load_evaluation, paired_bootstrap, select_plateau,
@@ -219,6 +222,88 @@ class BootstrapAndOrderTests(unittest.TestCase):
         self.assertEqual(first, second)
         for bound in first["time_reduction_percent_95_percent_interval"]:
             self.assertAlmostEqual(bound, 10)
+
+
+class RemeasurementOrchestrationTests(unittest.TestCase):
+    def test_eight_activations_use_record_only_single_repeats_and_rotated_exact_panel(self):
+        """Exercise the production orchestrator without importing GPU packages."""
+        class Config:
+            def __init__(self, draft="/checkpoint/E0"):
+                self.models = SimpleNamespace(target=Path("/target"), draft=Path(draft))
+                self.evaluation = SimpleNamespace(repeats=99)
+                self.evaluation.model_copy = lambda update: SimpleNamespace(**update)
+
+            def model_copy(self, update):
+                self.evaluation = update["evaluation"]
+                return self
+
+            def model_dump(self, mode):
+                return {"serving": {"greedy": True}}
+
+            def with_draft(self, draft):
+                other = Config(draft)
+                other.evaluation = self.evaluation
+                return other
+
+        calls, loadings, guards = [], [], []
+
+        def fake_evaluate(config, prepared, output, *, references, generator, reference_policy):
+            calls.append({"checkpoint": str(config.models.draft), "repeats": config.evaluation.repeats,
+                          "policy": reference_policy, "ids": [request.record_id for request, _ in prepared],
+                          "prompts": [prompt for _, prompt in prepared], "references": references})
+            return {"status": "completed", "metrics_valid": True, "elapsed_seconds": 1, "peak_cuda_bytes": 2}
+
+        def fake_load(config, output):
+            loadings.append(str(config.models.draft))
+            return nullcontext(object())
+
+        def fake_guard(root):
+            def guard(phase):
+                guards.append(phase)
+                return nullcontext()
+            return guard
+
+        modules = {
+            "graduate.config.settings": SimpleNamespace(load_config=lambda path: Config()),
+            "graduate.feedback.requests": SimpleNamespace(restore_requests=lambda rows: [
+                (SimpleNamespace(record_id=row["record_id"]), row["prompt_ids"]) for row in rows]),
+            "graduate.online.evaluation": SimpleNamespace(evaluate_checkpoint=fake_evaluate,
+                                                          reference_input_errors=lambda prepared, references: []),
+            "graduate.serving.engine": SimpleNamespace(load_generator=fake_load),
+            "graduate.training.checkpoint": SimpleNamespace(preserve_training_rng=nullcontext),
+        }
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            points = curve([110] + [100] * 58)
+            curve_path = root / "curve.json"
+            write_json(curve_path, {"points": points})
+            write_json(root / "analysis" / "selection.json", {
+                **select_plateau(points), "curve_sha256": sha256(curve_path), "raw_verified": True})
+            references = {f"r{i}": {"record_id": f"r{i}", "prompt_ids": [i]} for i in range(256)}
+            write_json(root / "E00" / "references.json", references)
+            write_json(root / "E00" / "result.json", {"references_path": str(root / "E00" / "references.json")})
+            write_json(root / "E00" / "inputs.json", {
+                "requests": list(references.values()),
+                "configuration": {"models": {"target": "/target"}, "serving": {"greedy": True}}})
+            config_path = root / "config.toml"
+            config_path.write_text("# fake configuration\n")
+            with (patch.dict("sys.modules", modules), patch.dict("os.environ", {"CUDA_VISIBLE_DEVICES": "0"}),
+                  patch("experiments.ciod_full_curve.resources.QuietServing", fake_guard),
+                  patch("experiments.ciod_full_curve.remeasure.analyze_curve") as analyze):
+                result = run_remeasurement(root, config_path)
+                self.assertEqual(run_remeasurement(root, config_path), result)
+                analyze.assert_called_once_with(root.resolve(), require_complete=True)
+        self.assertEqual(len(calls), 8)
+        self.assertEqual(loadings, ["/checkpoint/E01", "/checkpoint/E58", "/checkpoint/E58", "/checkpoint/E01",
+                                   "/checkpoint/E01", "/checkpoint/E58", "/checkpoint/E58", "/checkpoint/E01"])
+        self.assertEqual(guards, ["serving"] * 8)
+        self.assertEqual(result["status"], "completed")
+        self.assertEqual(result["planned_timed_generations"], 2048)
+        for call, planned in zip(calls, activation_plan()):
+            self.assertEqual(call["repeats"], 1)
+            self.assertEqual(call["policy"], "record")
+            self.assertEqual(call["prompts"], [[i] for i in planned["request_ordinals"]])
+            self.assertEqual(len(call["ids"]), 256)
 
 
 if __name__ == "__main__":
