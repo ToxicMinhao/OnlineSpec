@@ -1,0 +1,49 @@
+test_complete_schedule_reuses_endpoints_and_has_no_special_fourth_event (experiments.ciod_full_curve.test_runner.FullCurveTests.test_complete_schedule_reuses_endpoints_and_has_no_special_fourth_event) ... ok
+test_event_audit_checks_actual_recipe_and_cumulative_steps (experiments.ciod_full_curve.test_runner.FullCurveTests.test_event_audit_checks_actual_recipe_and_cumulative_steps) ... ok
+test_feature_retirement_restores_thread_setting_on_failure_and_skips_finished_receipt (experiments.ciod_full_curve.test_runner.FullCurveTests.test_feature_retirement_restores_thread_setting_on_failure_and_skips_finished_receipt) ... ok
+test_missing_native_endpoint_or_incomplete_evaluation_fails (experiments.ciod_full_curve.test_runner.FullCurveTests.test_missing_native_endpoint_or_incomplete_evaluation_fails) ... ok
+test_recipe_guard_has_no_legacy_learning_rate (experiments.ciod_full_curve.test_runner.FullCurveTests.test_recipe_guard_has_no_legacy_learning_rate) ... ok
+test_rolling_recovery_retention_preserves_all_exports_and_latest_two (experiments.ciod_full_curve.test_runner.FullCurveTests.test_rolling_recovery_retention_preserves_all_exports_and_latest_two) ... ok
+test_run_uses_qualified_workflow_and_explicit_endpoint_reuse_on_resume (experiments.ciod_full_curve.test_runner.FullCurveTests.test_run_uses_qualified_workflow_and_explicit_endpoint_reuse_on_resume) ... FAIL
+test_exhaustion_is_explicit (experiments.ciod_full_curve.tests.test_prepare.ReserveTests.test_exhaustion_is_explicit) ... ok
+test_order_exclusions_and_deduplication (experiments.ciod_full_curve.tests.test_prepare.ReserveTests.test_order_exclusions_and_deduplication) ... ok
+test_token_or_normalized_duplicate_is_excluded (experiments.ciod_full_curve.tests.test_prepare.ReserveTests.test_token_or_normalized_duplicate_is_excluded) ... ok
+test_existing_training_process_context_is_allowed_on_gpu0 (experiments.ciod_full_curve.tests.test_resources.QuietTests.test_existing_training_process_context_is_allowed_on_gpu0) ... ok
+test_other_card_work_stops_before_serving (experiments.ciod_full_curve.tests.test_resources.QuietTests.test_other_card_work_stops_before_serving) ... ok
+test_quiet_serving_and_training_have_distinct_checks (experiments.ciod_full_curve.tests.test_resources.QuietTests.test_quiet_serving_and_training_have_distinct_checks) ... ok
+test_wrong_gpu_assignment_stops (experiments.ciod_full_curve.tests.test_resources.QuietTests.test_wrong_gpu_assignment_stops) ... ok
+test_bootstrap_is_paired_and_reproducible (experiments.ciod_full_curve.tests.test_analysis.BootstrapAndOrderTests.test_bootstrap_is_paired_and_reproducible) ... ok
+test_bootstrap_uses_ratio_of_totals (experiments.ciod_full_curve.tests.test_analysis.BootstrapAndOrderTests.test_bootstrap_uses_ratio_of_totals) ... ok
+test_pair_orders_rotations_and_coverage (experiments.ciod_full_curve.tests.test_analysis.BootstrapAndOrderTests.test_pair_orders_rotations_and_coverage) ... ok
+test_bad_native_time_rejected (experiments.ciod_full_curve.tests.test_analysis.PlateauTests.test_bad_native_time_rejected) ... ok
+test_candidate_must_start_by_49 (experiments.ciod_full_curve.tests.test_analysis.PlateauTests.test_candidate_must_start_by_49) ... ok
+test_earliest_stable_event (experiments.ciod_full_curve.tests.test_analysis.PlateauTests.test_earliest_stable_event) ... ok
+test_later_material_gain_breaks_early_flat (experiments.ciod_full_curve.tests.test_analysis.PlateauTests.test_later_material_gain_breaks_early_flat) ... ok
+test_later_regression_also_breaks_early_flat (experiments.ciod_full_curve.tests.test_analysis.PlateauTests.test_later_regression_also_breaks_early_flat) ... ok
+test_no_plateau_is_not_last_or_best_checkpoint (experiments.ciod_full_curve.tests.test_analysis.PlateauTests.test_no_plateau_is_not_last_or_best_checkpoint) ... ok
+test_requires_whole_curve (experiments.ciod_full_curve.tests.test_analysis.PlateauTests.test_requires_whole_curve) ... ok
+test_single_late_spike_does_not_break_rolling_median_rule (experiments.ciod_full_curve.tests.test_analysis.PlateauTests.test_single_late_spike_does_not_break_rolling_median_rule) ... ok
+test_changed_curve_invalidates_selection (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_changed_curve_invalidates_selection) ... ok
+test_complete_unverified_analysis_cannot_seal_selection (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_complete_unverified_analysis_cannot_seal_selection) ... ok
+test_incremental_analysis_cannot_seal_selection (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_incremental_analysis_cannot_seal_selection) ... ok
+test_load_rebuilds_native_counts (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_load_rebuilds_native_counts) ... ok
+test_no_plateau_skips_native_execution (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_no_plateau_skips_native_execution) ... ok
+test_partial_panel_rejected (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_partial_panel_rejected) ... ok
+test_raw_count_tampering_rejected (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_raw_count_tampering_rejected) ... ok
+test_repeat_order_must_be_balanced (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_repeat_order_must_be_balanced) ... ok
+test_repeat_outputs_counts_and_lengths_may_vary (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_repeat_outputs_counts_and_lengths_may_vary) ... ok
+test_repeat_panel_prompt_difference_rejected (experiments.ciod_full_curve.tests.test_analysis.RawAndRepeatedTests.test_repeat_panel_prompt_difference_rejected) ... ok
+
+======================================================================
+FAIL: test_run_uses_qualified_workflow_and_explicit_endpoint_reuse_on_resume (experiments.ciod_full_curve.test_runner.FullCurveTests.test_run_uses_qualified_workflow_and_explicit_endpoint_reuse_on_resume)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/minhao2/EAGLE_SPEC_ARCHIVE/20261021_dflash_foundation/research/ciod_full_curve_20261205/checkout/experiments/ciod_full_curve/test_runner.py", line 141, in test_run_uses_qualified_workflow_and_explicit_endpoint_reuse_on_resume
+    self.assertEqual(set(native.call_args.kwargs),
+AssertionError: Items in the first set but not the second:
+'phase_guard'
+
+----------------------------------------------------------------------
+Ran 35 tests in 0.632s
+
+FAILED (failures=1)
