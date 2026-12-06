@@ -1,0 +1,2 @@
+comparison,metric,estimate,lower_95,upper_95,bootstrap_draws,seed,unit,scope
+CIOD E58 versus CIOD E37,native_time_reduction_percent,1.002321011308449,0.2451851111176776,1.673608460811281,10000,20261205,paired request after averaging four actual repeats,"conditional on this fixed development panel and trained checkpoints; unadjusted, no training-seed or selection uncertainty"

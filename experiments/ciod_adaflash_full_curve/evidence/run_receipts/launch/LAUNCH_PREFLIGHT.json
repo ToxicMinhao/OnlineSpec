@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "epoch": 1796476714.075784,
+  "source_files": 113,
+  "source_manifest_sha256": "ea0b7f4d9de7d15ebf099ca9062a82a7c6b94c3615327544d65c99bd19d41526",
+  "source_change_since_initial_seal": "Portable CPU test fixture only; no production or experiment runner change.",
+  "configurations_unchanged_since_preflight": true,
+  "free_bytes": 724046086144,
+  "reserve_bytes": 400000000000,
+  "peak_new_bytes": 322000000000,
+  "cpu_tests_passed_a800": 59,
+  "gpu_qualification_reused": "Ada8generation qualification and CIOD3generation completion repair; no new Adam qualification",
+  "old_source_commit": "f76d4b391acb343152b6d54758f86bbd6035f881",
+  "execution_identity": "Derived isolated sources authenticated by SOURCE_IDENTITY.json; not an unmodified Git commit."
+}

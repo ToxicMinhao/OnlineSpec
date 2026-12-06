@@ -1,0 +1,25 @@
+{
+  "boundary": "completed_event",
+  "accumulation": 0,
+  "optimizer_steps": 1280,
+  "presentations": 2560,
+  "events": 10,
+  "request_offset": 1280,
+  "optimizer_groups": 1,
+  "adam_tensors": 58,
+  "rng_keys": [
+    "python",
+    "numpy",
+    "torch",
+    "cuda"
+  ],
+  "predictor_transitions": 10,
+  "checkpoint": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/trajectory/20261205T071150611766Z/event-010/checkpoint",
+  "files": {
+    "model.safetensors": "88f4ce8dd9854d5333867bae9c35c251a83f88e590e8707e74edfde51b851a35",
+    "config.json": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102",
+    "recovery.pt": "adfc10da5ca997c792f1440fafbb73f0fd515866a93c46ea3817e2362958cbcd"
+  },
+  "restoration": "Native loader restores complete model/optimizer and RNG after construction; no reseed.",
+  "startup": "Two disposable F/B,0Adam, RNG restored; no E1-E10 training repeated."
+}

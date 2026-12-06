@@ -1,0 +1,122 @@
+{
+  "status": "sealed",
+  "projection": {
+    "path": "/data/sources/minhao/runs/dflash_opencode_native_comparison_20261120/data_inventory/SOURCE_INPUTS_PRIVATE.jsonl",
+    "bytes": 52298315,
+    "sha256": "6690e15b8e41d5be45c4dd4fcd06e7f3ff1c6ba8347fdf4313fbca763f43677e"
+  },
+  "prior_inputs": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/adaptation.json",
+      "bytes": 7092586,
+      "sha256": "dcfc4b35303b4df1ce7e97d2e0c68b25833043c68c19c07a36bdea6663f72d82"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/dev_select.json",
+      "bytes": 234825,
+      "sha256": "044d3fc59b379a2dd5bb154c58e106590f2adb40cb3bc953773d13958a374e0c"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/INPUT_BINDINGS.json",
+      "bytes": 29141036,
+      "sha256": "65bc8f1efaa28a0a1381a7fbcab9708936fd8c9ea349511235e6a866098284aa"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/sealed/SELECTION.json",
+      "bytes": 1751984,
+      "sha256": "ed6a9e9d3648087b04ee688d444c63bd10a10704d515371ba8b55e063efe8d79"
+    }
+  ],
+  "inputs": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/sealed/INPUT_BINDINGS.json",
+      "bytes": 30106547,
+      "sha256": "6778e6cbf5b8c30ec46a08e7c06bf3aef593b508f297a6f6e704dd2436115c04"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/sealed/adaptation.json",
+      "bytes": 7337473,
+      "sha256": "67cc4c927216bae8c5ca5b5c49e6732518c8efb3eb8cf714041e8f50cb6e0e3d"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/sealed/dev_select.json",
+      "bytes": 234825,
+      "sha256": "044d3fc59b379a2dd5bb154c58e106590f2adb40cb3bc953773d13958a374e0c"
+    }
+  ],
+  "configuration": {
+    "models": {
+      "target": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target",
+      "draft": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/draft"
+    },
+    "training": {
+      "seed": 17,
+      "responses_per_event": 128,
+      "passes_per_event": 2,
+      "max_optimizer_steps_per_event": null,
+      "microbatch_size": 1,
+      "accumulation_steps": 2,
+      "context_limit": 4096,
+      "max_anchors_per_response": 512,
+      "projection_chunk_blocks": 8,
+      "learning_rate": 0.00015,
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "loss_decay_gamma": 7.0,
+      "shuffle_responses": true,
+      "parameter_dtype": "bfloat16",
+      "probability_dtype": "bfloat16",
+      "optimizer": "bf16_adamw",
+      "learning_rate_schedule": "constant",
+      "attention_backend": "flex_attention"
+    },
+    "objective": {
+      "first_error_redistribution_fraction": 0.5,
+      "prefix_probability_smoothing": 0.5,
+      "prefix_relative_cap": 0.25,
+      "denominator_epsilon": 1e-06,
+      "continuation": "adapt",
+      "predictor": null
+    },
+    "serving": {
+      "runtime": "sglang",
+      "context_limit": 4096,
+      "block_size": 16,
+      "max_new_tokens": 2048,
+      "concurrency": 1,
+      "greedy": true,
+      "parameter_dtype": "bfloat16",
+      "attention_backend": "fa3",
+      "memory_fraction": 0.88,
+      "chunked_prefill_tokens": 4096,
+      "cuda_graphs": true,
+      "cuda_graph_max_batch_size": 1
+    },
+    "collection": {
+      "requests": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/sealed/adaptation.json"
+    },
+    "online": {
+      "output_dir": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/trajectory",
+      "events": 58,
+      "resume_from": null
+    },
+    "evaluation": {
+      "requests": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/sealed/dev_select.json",
+      "repeats": 1
+    },
+    "predictor_training": {
+      "responses": 64,
+      "anchors": 64,
+      "seed": 20261130
+    }
+  },
+  "training_eligible_target": 7424,
+  "original_ordered_inputs": 7424,
+  "reserve_inputs": 256,
+  "development_requests": 256,
+  "reserve_order": "Unused pinned training-reservoir inputs in ascending raw_index order",
+  "reserve_use": "Only if earlier responses are ineligible; stop if exhausted, never shrink an event",
+  "answers_or_model_outputs_used_for_selection": false,
+  "exposure": "Existing study development panel; prior training-input exposure is permitted",
+  "prompt_tokens_revalidated": 7680
+}

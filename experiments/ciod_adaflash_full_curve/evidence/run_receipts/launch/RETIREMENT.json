@@ -1,0 +1,462 @@
+{
+  "status": "retired",
+  "started_epoch": 1796476449.6617846,
+  "free_before": 698966269952,
+  "retained": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "122fa3edeab5d0422b81aee68fa3a550f6afea838cf73115754913d3b53ad102"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "10996cd7d1e50b8c4e1ec9120739386b327abfb1eb18058e12c3f5e1a3833775"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "02a8b76b11df9d3185207f5b3177c701c10038070315a79effe1b53ff83133e1"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "7fad4746d60efd9e837ecf9fc6b3a1266fabe474278b5b3da3a0a16447eab901"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "53b7000c8f86ba75a6522304009917e9ba3193181915e0dc94146442201d81ef"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "18f0c70d5ec7b44d74659336a567ff4db0db7ca1900f9500edd29f616fdffd3f"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-011/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "cb095794a923ff15f7d104369dd65b21d0ab759da07bae8b191187e91254ad57"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-011/checkpoint/recovery.pt",
+      "bytes": 4218408735,
+      "sha256": "43d294d0e415ebfeeceac21feb114faa6ebdaa135e6ee5c1b83deed00ce6acfd"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-012/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "sha256": "1ccaf6fe4fbbf396e8dbf690a1d82e1b96e53a0e2e4d39fdf18c513bbbf0e12e"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-012/checkpoint/recovery.pt",
+      "bytes": 4219481951,
+      "sha256": "82b77ea35d36b69723eaa176c22559bb4e55c12c78f85b4576cc739671c3a362"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/result.json",
+      "bytes": 1888,
+      "sha256": "18a0764201ed0354065ea84623066112549957366564877fc8d480a8f1cbd032"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/presentations.jsonl",
+      "bytes": 333518,
+      "sha256": "410735cea073cbfd2c37148de0f81d8bb48f23108f1a11269039f75ab025733d"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/checkpoint/config.json",
+      "bytes": 1099,
+      "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_adaflash_full_20261205/A6_E05_RETIRED_STATE_METADATA.json",
+      "bytes": 33851914,
+      "sha256": "8987ec1ffac0b723adc54a510ea2bb1b5dab764a94ce0a0cfc3b2376b8078507"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/predictor/history.json",
+      "bytes": 12939483,
+      "sha256": "c05dd9848f59fca6303d465a6bea54403e5fc97069eb9096bc243eb7e9b1a358"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/predictor/result.json",
+      "bytes": 1303,
+      "sha256": "aec5c1e73f9a5a18bcecf12205974e47b9c2ce668db472d3a570bc50a014acad"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/collection/result.json",
+      "bytes": 821,
+      "sha256": "0ecdde5f94ac72c871b089c0a61be4acbdf0d27e46e0d1d16f589d1464d2b2cb"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/collection/manifest.json",
+      "bytes": 40451,
+      "sha256": "6658591766ea20f84cda438527b63fb4f3ac38eedcb442915f4eb2150fdcf904"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/collection/outcomes.json",
+      "bytes": 93651,
+      "sha256": "314f92171052bd0035ea343acd19144f587df86412e049ad13ff3a6dae126d4a"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/result.json",
+      "bytes": 1767,
+      "sha256": "08d852d141c5706295fe897c5c605f5e9b6a17302e34836f6e6ed3c23980341a"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/presentations.jsonl",
+      "bytes": 334590,
+      "sha256": "564f5df957b01f57a74a08de19d680ac910d1d0b7375378c11b2f848dda7b576"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/checkpoint/config.json",
+      "bytes": 1099,
+      "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_adaflash_full_20261205/A6_E06_RETIRED_STATE_METADATA.json",
+      "bytes": 33852441,
+      "sha256": "067bac29e6f618cdf0d96e740e631d7f62587c42cb6ee51e47836973c1d186ed"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/predictor/history.json",
+      "bytes": 15742755,
+      "sha256": "ecab9bd95902eae537649a2b0f3bc7ee82e4e0b7abec771249e3c0936cd21e17"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/predictor/result.json",
+      "bytes": 1318,
+      "sha256": "440d13e0419747c21696e316175c1f4d8f97e44fc5c0f1068571a154a68b2fab"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/collection/result.json",
+      "bytes": 821,
+      "sha256": "97c6a4bc1dda826ea587f0f47a424a858e323d0d6f17de73eb27a0cc46e7573c"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/collection/manifest.json",
+      "bytes": 40451,
+      "sha256": "75c00a41a18f58bbc4dd64d0ec6d4e23cf16c1f23fb68379a770e9eb8c1718a4"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/collection/outcomes.json",
+      "bytes": 93663,
+      "sha256": "15208465fafc66f4700843370d89cf4b81725842afdb8627762dc47e30305a46"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/result.json",
+      "bytes": 1766,
+      "sha256": "7a78438181da24ca694043d34eb59d83b1424f355cb3452cc871e5bf81dfbfba"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/presentations.jsonl",
+      "bytes": 327555,
+      "sha256": "e62a521c4e9c01806300c18fe4c66e57fb4abb989aa7008b1105a70ab8abde1f"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/checkpoint/config.json",
+      "bytes": 1099,
+      "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_adaflash_full_20261205/A6_E07_RETIRED_STATE_METADATA.json",
+      "bytes": 33852968,
+      "sha256": "20f79a82fbd75be492b5c5885c4dac8a78eef6b3981e0c75799c6acc9f55082c"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/predictor/history.json",
+      "bytes": 18594214,
+      "sha256": "821b2f1a88e84ab01fe62b938e444b6c598d63b5ea197ccbc378866b92af1ff1"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/predictor/result.json",
+      "bytes": 1328,
+      "sha256": "72a4f2d5300e9e3f5d8240693aa400832a05fc1eaac693fb463c8b90f0a6212b"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/collection/result.json",
+      "bytes": 821,
+      "sha256": "be714f9a7a817d199472067016da81b4119a56c771a0722b6048616bad7f37ce"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/collection/manifest.json",
+      "bytes": 40451,
+      "sha256": "8fb5c9d2ee9f35a76d2b7263d28bd711656b24fc276c7c29b1ee7695fa3298aa"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/collection/outcomes.json",
+      "bytes": 93659,
+      "sha256": "2e308bb7628b16ab3be01a37c27766e140e8edc29a4e584ca595ba3250a4c1ce"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/result.json",
+      "bytes": 1767,
+      "sha256": "4de7f25f64e709fdf8d6a5cb684ae7b20684b43b9b3eea111f5a83bcf03d054b"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/presentations.jsonl",
+      "bytes": 335998,
+      "sha256": "888be2d4b1782b0a2047822c3ff26221228521c188b5f1fe58f26a7e053babf4"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/checkpoint/config.json",
+      "bytes": 1099,
+      "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_adaflash_full_20261205/A6_E08_RETIRED_STATE_METADATA.json",
+      "bytes": 33853496,
+      "sha256": "4c4f9c86f421057f49acd76c5b1acbf4ee73338ee35fa2aa85894d7954b83e82"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/predictor/history.json",
+      "bytes": 21607993,
+      "sha256": "238765960a17d9f5df1d54d11cfbe0bc052f9734ee986a58dff9d1f20e4624df"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/predictor/result.json",
+      "bytes": 1341,
+      "sha256": "4ba5260f6df8afaaec320e551b0af5dae193df408205663a24d96436d98956ac"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/collection/result.json",
+      "bytes": 821,
+      "sha256": "dd2c7203cc93f0833f1d0b444e558d3b532ff982ffcc22c176e921c78e19aef1"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/collection/manifest.json",
+      "bytes": 40451,
+      "sha256": "f142b74487c54976c9b8b6d74caafcb6f61369a0e8d174b43fb92d40a29e6008"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/collection/outcomes.json",
+      "bytes": 93660,
+      "sha256": "c55a1ef051332ddcdaef335a1a9eb8ea7967bec24a206acace73ae1620c09e22"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/result.json",
+      "bytes": 1766,
+      "sha256": "976a0b9eb32f3416874a45ef6179f2ec1f4d287ee998f53e65c5f637395236f9"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/presentations.jsonl",
+      "bytes": 337666,
+      "sha256": "b966aa5a7f6f9d6a84b49e820367dac7c6f509da2efece0c5353e6a33f34c485"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/checkpoint/config.json",
+      "bytes": 1099,
+      "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_adaflash_full_20261205/A6_E09_RETIRED_STATE_METADATA.json",
+      "bytes": 33854023,
+      "sha256": "ce1fab32e2acf90ca04726a8703c56dfe49e22632605eae2e05dacefcfa29723"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/predictor/history.json",
+      "bytes": 24353959,
+      "sha256": "5ae83ef1e9954f8536af7f45585f52e0086c1fabd7ae5e28eff723a34c7b98ac"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/predictor/result.json",
+      "bytes": 1354,
+      "sha256": "a06283ffb4bbca52884260b447fa6e3d9aab738ae0f2352a1d1ada40b5174718"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/collection/result.json",
+      "bytes": 821,
+      "sha256": "03814c146fca0d6d7e018d8df48adc2faa48af05f50dbc138177cf5338e036fd"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/collection/manifest.json",
+      "bytes": 40451,
+      "sha256": "2c80da2a4bd64543b8fedfb56d367f38a42296f97d7251984598236bc091bfff"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/collection/outcomes.json",
+      "bytes": 93674,
+      "sha256": "3acdf3964db1662cb09879c7d40715a74f0352f88d9257f5735bc0ace7024844"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/result.json",
+      "bytes": 1768,
+      "sha256": "769e3c2d97829ce2c0c12fe31e6bc0445b7af17780ab457ef8d8e5c37e404c92"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/presentations.jsonl",
+      "bytes": 328724,
+      "sha256": "a6901c25256fe08d4fed28d36fe285d0e779c90734b16369ff246860a5b0e544"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/checkpoint/config.json",
+      "bytes": 1099,
+      "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_adaflash_full_20261205/A6_E10_RETIRED_STATE_METADATA.json",
+      "bytes": 33854551,
+      "sha256": "c69c6550d098ca0f3457b84be58978eeaf14964f611c5d0f95e12a63b1d6f5ea"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/predictor/history.json",
+      "bytes": 27146495,
+      "sha256": "a2ab987227d149bac3951bc0b039407c6277b177847ff88312154f07714c1c4e"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/predictor/result.json",
+      "bytes": 1371,
+      "sha256": "476e24640b582920c8a82fef811d8f8166778e4b55ad90d0c211ca8a50ffc2c5"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/collection/result.json",
+      "bytes": 821,
+      "sha256": "9f73f9494cd88492ac8c2ec3d1f64d3dcb084aa9d74b6e83ba344477a2c92a87"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/collection/manifest.json",
+      "bytes": 40451,
+      "sha256": "09c5bd2db01150710362207b1043e83dc74e13b1d9da81408138aa24774c1a32"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/collection/outcomes.json",
+      "bytes": 93666,
+      "sha256": "fdc8057baf9f36e5c120a5a169fbbfc6e6dfb8d3cddd2100d732b3277babff99"
+    }
+  ],
+  "candidates": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/checkpoint/recovery.pt",
+      "bytes": 4211496159,
+      "sha256": "3fc29f125e5c367036d0ad327799cf9ad1b18a5ba1ebb7b4d1d5fdf4cc8aecc7"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/checkpoint/recovery.pt",
+      "bytes": 4212628831,
+      "sha256": "97af63252ba00431b4f3d614e570869af0d45fc63350010f18ebea49ce10ec5a"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/checkpoint/recovery.pt",
+      "bytes": 4213778719,
+      "sha256": "0553e19db33f771913f42ad7b3ff89fa31b0b6021720021963f6280494f494ce"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/checkpoint/recovery.pt",
+      "bytes": 4214993951,
+      "sha256": "e4e13ab38339b430a5ffbb8cd3d4bbe8ded56d939b2bab8e181498eca40a8d1a"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/checkpoint/recovery.pt",
+      "bytes": 4216101087,
+      "sha256": "66888e7d30b8ec2cb556b0ae3c17317b3587d4f673a9b3e9ebcfb5c689a1c526"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/checkpoint/recovery.pt",
+      "bytes": 4217227935,
+      "sha256": "c9530d0dc0d52f17258796d3892bd8e2b9b26ebbe9167ff060ae97c78f61401b"
+    }
+  ],
+  "lost_capability": "Exact Adam/RNG continuation from A6 E5-E10; retained exports still support every serving replay. Deleted optimizer tensors must not be described as archived.",
+  "retired": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-005/checkpoint/recovery.pt",
+      "bytes": 4211496159,
+      "sha256": "3fc29f125e5c367036d0ad327799cf9ad1b18a5ba1ebb7b4d1d5fdf4cc8aecc7"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-006/checkpoint/recovery.pt",
+      "bytes": 4212628831,
+      "sha256": "97af63252ba00431b4f3d614e570869af0d45fc63350010f18ebea49ce10ec5a"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-007/checkpoint/recovery.pt",
+      "bytes": 4213778719,
+      "sha256": "0553e19db33f771913f42ad7b3ff89fa31b0b6021720021963f6280494f494ce"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-008/checkpoint/recovery.pt",
+      "bytes": 4214993951,
+      "sha256": "e4e13ab38339b430a5ffbb8cd3d4bbe8ded56d939b2bab8e181498eca40a8d1a"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-009/checkpoint/recovery.pt",
+      "bytes": 4216101087,
+      "sha256": "66888e7d30b8ec2cb556b0ae3c17317b3587d4f673a9b3e9ebcfb5c689a1c526"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/trials/A6/20261204T155446868771Z/event-010/checkpoint/recovery.pt",
+      "bytes": 4217227935,
+      "sha256": "c9530d0dc0d52f17258796d3892bd8e2b9b26ebbe9167ff060ae97c78f61401b"
+    }
+  ],
+  "fd_scope": {
+    "restricted_nonproject_process_ids": [
+      1,
+      2022,
+      2037,
+      2580,
+      2607,
+      2608,
+      2614,
+      2617,
+      2664,
+      2665,
+      2705,
+      2710,
+      2711,
+      2714,
+      10391,
+      10393,
+      10408,
+      25246,
+      25248,
+      132817,
+      132836,
+      132837,
+      323812,
+      323813,
+      323843,
+      323844,
+      323845,
+      323846,
+      485931,
+      485932,
+      1920637,
+      1920638,
+      2030792,
+      2031059,
+      2033213,
+      2174759,
+      2174760,
+      2235535,
+      2235536,
+      2237755,
+      2240946,
+      2240947,
+      2242155,
+      2242156,
+      2554393,
+      2554651,
+      2562735,
+      2562759,
+      2563079,
+      2563356,
+      2643973,
+      2643974,
+      3528908,
+      3684310,
+      3684311,
+      4049506,
+      4049507,
+      4126143,
+      4126191,
+      4126610,
+      4126833,
+      4126862
+    ],
+    "statement": "All accessible descriptors checked; protected system-process descriptors unavailable, with no old-study command binding. No live GPU processes."
+  },
+  "free_after": 719829762048,
+  "ended_epoch": 1796476555.3812695,
+  "bytes_retired": 25286226682
+}

@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "curve_request_rows": 30208,
+  "repeated_request_rows": 2048,
+  "curve_points": 118,
+  "shared_request_ids": 256,
+  "aggregate_metric_checks": 756,
+  "paired_bootstrap_recomputed_interval_percent": [
+    0.24518511111767788,
+    1.6736084608112698
+  ],
+  "source_archive_commit": "f1973d76a30df3310b014d840c5dcc810d55ebfd",
+  "scope": "CPU reconciliation of exported raw measurements and independent statistical recomputation; no model rerun or new GPU work."
+}

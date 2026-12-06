@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "recorded_epoch": 1796454661.4979157,
+  "python": "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+  "execution_commit": "f76d4b391acb343152b6d54758f86bbd6035f881",
+  "source_root": "/data/sources/minhao/ciod_full_curve_20261205_f76d4b3",
+  "source_files_unchanged": 25,
+  "configuration_sha256": "fee1a24b2351ccfbbffbfbd02d6c55821cc5b72bd5339361caf0905f415c69b8",
+  "input_seal_sha256": "0bd0ee85826ee2e393c38f9a4235d15e0107cf2b58f6535094690a677dc908b0",
+  "models": {
+    "target": {
+      "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target",
+      "artifacts": [
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target/config.json",
+          "bytes": 728,
+          "sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30"
+        },
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target/generation_config.json",
+          "bytes": 239,
+          "sha256": "2325da0f15bb848e018c5ae071b7943332e9f871d6b60e2ed22ca97d4cb993d2"
+        },
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target/model-00001-of-00005.safetensors",
+          "bytes": 3996250744,
+          "sha256": "31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f"
+        },
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target/model-00002-of-00005.safetensors",
+          "bytes": 3993160032,
+          "sha256": "5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282"
+        },
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target/model-00003-of-00005.safetensors",
+          "bytes": 3959604768,
+          "sha256": "c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836"
+        },
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target/model-00004-of-00005.safetensors",
+          "bytes": 3187841392,
+          "sha256": "b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a"
+        },
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target/model-00005-of-00005.safetensors",
+          "bytes": 1244659840,
+          "sha256": "20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff"
+        },
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/target/tokenizer_config.json",
+          "bytes": 9732,
+          "sha256": "d5d09f07b48c3086c508b30d1c9114bd1189145b74e982a265350c923acd8101"
+        }
+      ]
+    },
+    "draft": {
+      "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/draft",
+      "artifacts": [
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/draft/config.json",
+          "bytes": 1099,
+          "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+        },
+        {
+          "path": "/data/sources/minhao/models/qwen3_dflash_foundation_20261022/draft/model.safetensors",
+          "bytes": 2097259104,
+          "sha256": "c702878094f38ad5843e6ac40b327720b3147ffbf669a5d9ca1974865ca6c080"
+        }
+      ]
+    }
+  },
+  "free_bytes": 744174637056,
+  "reserve_bytes": 400000000000,
+  "planned_peak_new_bytes": 200000000000,
+  "gpu_inventory": "0, GPU-9986735a-3e68-d1bd-5998-9634ef24341e, NVIDIA A800 80GB PCIe, 81920 MiB\n1, GPU-c6943f33-bcd0-a724-0b35-f77af6b0a3f1, NVIDIA A800 80GB PCIe, 81920 MiB\n",
+  "gpu_processes": "",
+  "versions": {
+    "torch": "2.13.0",
+    "transformers": "5.12.1",
+    "sglang": "0.5.18",
+    "safetensors": "0.8.0",
+    "numpy": "2.3.5",
+    "scipy": "1.18.1"
+  },
+  "cpu_tests": {
+    "passed": 36,
+    "path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/logs/CPU_TESTS.log"
+  },
+  "gpu_qualification": "unchanged qualified numerical source; included E0 native measurement and first actual event audit, zero extra Adam steps"
+}
