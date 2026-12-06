@@ -1,0 +1,201 @@
+{
+  "status": "passed",
+  "epoch": 1796581626.6018832,
+  "scope": "Independent CPU recount of both E58 curves and all CIOD terminal repetitions; 59-point accounting per method. No new generation or training.",
+  "unique_raw_executions": 2560,
+  "matched_prompt_count": 256,
+  "repeat_tokens_or_termination_vary": 0,
+  "repeat_call_counts_vary": 0,
+  "receipts": [
+    {
+      "method": "ciod",
+      "role": "curve_E58",
+      "result_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/trajectory/20261205T131844483134Z/evaluation-final/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 14337,
+        "native_generation_seconds": 227.49726154655218,
+        "accepted_draft_tokens": 91155,
+        "output_tokens": 105504,
+        "committed_progress": 105248,
+        "request_seconds": 229.5446457117796
+      },
+      "terminations": {
+        "\"eos\"": 253,
+        "\"length\"": 3
+      }
+    },
+    {
+      "method": "ciod",
+      "role": "repeat_1_A",
+      "result_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/remeasurement/activation-01-pair-1-A/evaluation/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 14494,
+        "native_generation_seconds": 230.38532333821058,
+        "accepted_draft_tokens": 90672,
+        "output_tokens": 105183,
+        "committed_progress": 104927,
+        "request_seconds": 232.4273104481399
+      },
+      "terminations": {
+        "\"eos\"": 254,
+        "\"length\"": 2
+      }
+    },
+    {
+      "method": "ciod",
+      "role": "repeat_1_B",
+      "result_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/remeasurement/activation-02-pair-1-B/evaluation/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 14337,
+        "native_generation_seconds": 227.78101202473044,
+        "accepted_draft_tokens": 91155,
+        "output_tokens": 105504,
+        "committed_progress": 105248,
+        "request_seconds": 229.69955918192863
+      },
+      "terminations": {
+        "\"eos\"": 253,
+        "\"length\"": 3
+      }
+    },
+    {
+      "method": "ciod",
+      "role": "repeat_2_B",
+      "result_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/remeasurement/activation-03-pair-2-B/evaluation/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 14337,
+        "native_generation_seconds": 227.62963443994522,
+        "accepted_draft_tokens": 91155,
+        "output_tokens": 105504,
+        "committed_progress": 105248,
+        "request_seconds": 229.58244756609201
+      },
+      "terminations": {
+        "\"eos\"": 253,
+        "\"length\"": 3
+      }
+    },
+    {
+      "method": "ciod",
+      "role": "repeat_2_A",
+      "result_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/remeasurement/activation-04-pair-2-A/evaluation/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 14494,
+        "native_generation_seconds": 229.78628005832434,
+        "accepted_draft_tokens": 90672,
+        "output_tokens": 105183,
+        "committed_progress": 104927,
+        "request_seconds": 231.8207565844059
+      },
+      "terminations": {
+        "\"eos\"": 254,
+        "\"length\"": 2
+      }
+    },
+    {
+      "method": "ciod",
+      "role": "repeat_3_A",
+      "result_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/remeasurement/activation-05-pair-3-A/evaluation/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 14494,
+        "native_generation_seconds": 230.441919375211,
+        "accepted_draft_tokens": 90672,
+        "output_tokens": 105183,
+        "committed_progress": 104927,
+        "request_seconds": 232.42322938889265
+      },
+      "terminations": {
+        "\"eos\"": 254,
+        "\"length\"": 2
+      }
+    },
+    {
+      "method": "ciod",
+      "role": "repeat_3_B",
+      "result_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/remeasurement/activation-06-pair-3-B/evaluation/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 14337,
+        "native_generation_seconds": 228.0703587308526,
+        "accepted_draft_tokens": 91155,
+        "output_tokens": 105504,
+        "committed_progress": 105248,
+        "request_seconds": 230.11464642360806
+      },
+      "terminations": {
+        "\"eos\"": 253,
+        "\"length\"": 3
+      }
+    },
+    {
+      "method": "ciod",
+      "role": "repeat_4_B",
+      "result_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/remeasurement/activation-07-pair-4-B/evaluation/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 14337,
+        "native_generation_seconds": 227.94892847910523,
+        "accepted_draft_tokens": 91155,
+        "output_tokens": 105504,
+        "committed_progress": 105248,
+        "request_seconds": 229.94918367639184
+      },
+      "terminations": {
+        "\"eos\"": 253,
+        "\"length\"": 3
+      }
+    },
+    {
+      "method": "ciod",
+      "role": "repeat_4_A",
+      "result_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/remeasurement/activation-08-pair-4-A/evaluation/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 14494,
+        "native_generation_seconds": 230.04435828700662,
+        "accepted_draft_tokens": 90672,
+        "output_tokens": 105183,
+        "committed_progress": 104927,
+        "request_seconds": 232.0663070604205
+      },
+      "terminations": {
+        "\"eos\"": 254,
+        "\"length\"": 2
+      }
+    },
+    {
+      "method": "adaflash",
+      "role": "curve_E58",
+      "result_path": "/data/sources/minhao/Graduate-data/adaflash_full_curve_20261205/trajectory/20261205T131839715361Z/evaluation-final/result.json",
+      "valid": 256,
+      "invalid": 0,
+      "totals": {
+        "verification_calls": 15610,
+        "native_generation_seconds": 356.4269385486841,
+        "accepted_draft_tokens": 90523,
+        "output_tokens": 106162,
+        "committed_progress": 105906,
+        "request_seconds": 358.40466779470444
+      },
+      "terminations": {
+        "\"eos\"": 252,
+        "\"length\"": 4
+      }
+    }
+  ]
+}

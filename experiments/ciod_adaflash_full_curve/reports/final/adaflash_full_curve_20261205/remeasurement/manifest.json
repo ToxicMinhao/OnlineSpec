@@ -1,0 +1,29 @@
+{
+  "activations": [],
+  "config_path": "/data/sources/minhao/Graduate-data/adaflash_full_curve_20261205/config.toml",
+  "config_sha256": "298b56c83ed187c6c8c0d507c7f41648cc1b227ff4fde0568327648a01752593",
+  "curve_sha256": "a5d75549e3d984f84a731786a420ecac2dba1e9be0d192e8cb57c4e44a9db06d",
+  "elapsed_seconds": 0.0,
+  "explicit_warmup_generations": 0,
+  "native_time_scope": "synchronous engine.generate API time, excluding loading and outer trace/IPC/file work",
+  "optimizer_updates": 0,
+  "order_scope": "four pairs; two starts per checkpoint; cyclic prompt shifts 0/64/128/192, same order within each pair",
+  "pair_orders": [
+    "AB",
+    "BA",
+    "AB",
+    "BA"
+  ],
+  "panel_size": 256,
+  "physical_gpu": "1",
+  "planned_timed_generations": 0,
+  "plateau_event": null,
+  "reason": "No checkpoint satisfies the fixed rule; no replacement or extension",
+  "reference_policy": "record",
+  "repeats_per_activation": 1,
+  "schema": "ciod_full_curve_remeasurement_v1",
+  "selection_path": "/data/sources/minhao/Graduate-data/adaflash_full_curve_20261205/analysis/selection.json",
+  "selection_sha256": "6fc13f933e2a378409cf066470bba4085786265f93c98ddc8a2207420cef2412",
+  "status": "skipped_no_plateau",
+  "training_responses": 0
+}
