@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "executed_file_count": 113,
+  "source_manifest_sha256": "ea0b7f4d9de7d15ebf099ca9062a82a7c6b94c3615327544d65c99bd19d41526",
+  "execution_archive_sha256": "822fb8e6e60d35cc0e6a8dbc42d9a1452b74ecc59c1ba97f47866bb00853c3ff",
+  "local_all_files_match": true,
+  "remote_all_files_match": true,
+  "archive_all_files_match": true,
+  "historical_transfer_archive": "The original execution.tar.gz preceded a CPU fixture packaging correction. It is preserved locally and not used as the final source archive. This publication archive was rebuilt from the 113 locally and remotely authenticated files; no execution file changed."
+}

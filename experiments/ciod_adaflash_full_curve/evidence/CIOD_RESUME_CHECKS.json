@@ -1,0 +1,97 @@
+{
+  "scope": "same-team delegated local CPU/source implementation and review; no SSH, GPU, model generation or training by this reviewer",
+  "changes": [
+    "Explicit --resume-records JSON file for only the exact resumed checkpoint event",
+    "Existing evaluator validates and reuses the completed prefix; native workflow unchanged",
+    "Validate measurement resource guard before curve point publication or evidence retirement",
+    "Focused runner and coordination tests; unchanged inherited runtime fixture copied into isolated source"
+  ],
+  "resume_api": "run(config_path, root, *, resume=None, resume_records=None)",
+  "resume_records_format": {
+    "10": [
+      "absolute run-owned original evaluation raw JSON paths in request order; exactly 27 for this repair"
+    ]
+  },
+  "resume_sequence": [
+    "Read exact E10 complete checkpoint and original progress/history/references",
+    "Restore model and Adam then RNG last; do not reseed",
+    "Observe E10 using 27 validated retained rows plus 229 new generations",
+    "Collect E11 only after successful E10 measurement and resource validation",
+    "At first resumed training phase, run two disposable compiler forwards/backwards, zero Adam, preserving RNG/buffers/modes",
+    "Continue original E11..E58 event settings and final E58 evaluation"
+  ],
+  "initial_reference_report_path": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/trajectory/20261205T071150611766Z/evaluation-initial/result.json",
+  "initial_reference_verification_scope": "Path confirmed in locally retained original run result; native workflow source restores embedded original references from E10 recovery. Full remote E0/reference content verification belongs to parent admission.",
+  "rng_note": "Prior native Step4 evidence confirms CUDA RNG restoration is lazy. Record immediate CUDA verification deferred until initialized; require exact state before first training draw, without adding eager initialization or reseeding.",
+  "preserved_failed_cpu_attempts": [
+    {
+      "stage": "first unittest import",
+      "error_type": "ModuleNotFoundError",
+      "message": "No module named 'experiments.ciod_recipe_search.tests'",
+      "tests_run": 1,
+      "result": "loader error before test execution; zero model/GPU work"
+    },
+    {
+      "stage": "fixture packaging attempt and subsequent unittest import",
+      "error_type": "FileNotFoundError / ModuleNotFoundError",
+      "message": "Upstream experiments/ciod_recipe_search/tests/__init__.py does not exist; subsequent import could not find experiments.ciod_recipe_search.tests.test_runtime",
+      "tests_run": 1,
+      "result": "loader error before test execution; zero model/GPU work",
+      "repair": "Copied only existing test_runtime.py byte-identically; upstream test directory uses namespace packaging"
+    }
+  ],
+  "successful_cpu_checks": [
+    {
+      "suite": "experiments.ciod_full_curve.test_runner",
+      "tests": 12,
+      "test_seconds": 0.988,
+      "exit_code": 0,
+      "covered": "Exact 27 retained +229 new; unchanged original row bytes/timings; prefix ownership/event binding/order/native-trace rejection; failed resource guard prevents point/retirement; recipe and retention checks"
+    },
+    {
+      "suite": "Four inherited RuntimeTests: observer isolation, observer failure RNG restoration, final report reuse, same-recipe resume gate",
+      "tests": 4,
+      "test_seconds": 0.409,
+      "exit_code": 0
+    },
+    {
+      "suite": "tests/test_coordination.py",
+      "tests": 6,
+      "test_seconds": 1.181,
+      "exit_code": 0,
+      "covered": "Real flock shared training/exclusive measurement; collection downgrade admits training but blocks a pending measurement; foreign jobs on either GPU rejected; actual descendant allowance; remembered monitor failure rejects downgrade"
+    }
+  ],
+  "review_findings_resolved": [
+    "Foreign same-GPU process was previously allowed during serving; parent changed ownership filter",
+    "No final resource check at downgrade; parent added validate_measurement",
+    "Guard could reject only after curve receipt was published; observer now validates before point persistence/retirement"
+  ],
+  "ownership": "Parent owns coordination/resources/controller/clock/admission; another agent owns AdaFlash adapter; this reviewer owns runner/test edits and focused coordination tests",
+  "sources": {
+    "resume_restore": "source/src/graduate/online/workflow.py:152-217",
+    "original_references": "source/src/graduate/online/workflow.py:168-175,231-244,272-287",
+    "compiler_startup": "source/src/graduate/online/workflow.py:315-322; source/src/graduate/training/trainer.py:29-69",
+    "rng_restore": "source/src/graduate/training/checkpoint.py:17-45,148-163",
+    "prefix_reuse": "source/src/graduate/online/evaluation.py:88-154,250-308",
+    "prior_native_rng_report": "/home/minhao2/Graduate-data/adapt-step4-20261202/REPORT.md:38,69-73"
+  },
+  "files": {
+    "source/experiments/ciod_full_curve/runner.py": {
+      "bytes": 18380,
+      "sha256": "7a6dc6618e75a4a0fbd7292b61bf3e85e804e21ebad08b7318efa3ad874c8f83"
+    },
+    "source/experiments/ciod_full_curve/test_runner.py": {
+      "bytes": 21279,
+      "sha256": "ef9414578efdf1c60a57a4bf4b451486e0af5dd066b7d468aac61298303fbab1"
+    },
+    "source/experiments/ciod_recipe_search/tests/test_runtime.py": {
+      "bytes": 23724,
+      "sha256": "aba73d147985f3c298c455f15d19ba673d60fe4988fe5165b3269cb6ee36f5c2"
+    },
+    "tests/test_coordination.py": {
+      "bytes": 5310,
+      "sha256": "162102bcd67c667e2750a2d1ca8299faf8943dba03ed9d4d6e43181a884aea57"
+    }
+  }
+}

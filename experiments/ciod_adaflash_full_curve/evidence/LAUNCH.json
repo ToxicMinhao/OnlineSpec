@@ -1,0 +1,35 @@
+{
+  "status": "both_detached_campaigns_started",
+  "observed_epoch": 1796476948.4603474,
+  "ciod": {
+    "physical_gpu": 0,
+    "launcher_pid": 324846,
+    "controller_pid": 325082,
+    "resume_event": 10,
+    "resume_adam_steps": 1280,
+    "retained_valid_evaluation_rows": 27,
+    "remaining_E10_rows": 229,
+    "original_start_epoch": 1796454701.767314,
+    "attempt_start_epoch": 1796476714.6991684,
+    "campaign": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/CAMPAIGN_resume_001.json"
+  },
+  "adaflash": {
+    "physical_gpu": 1,
+    "launcher_pid": 324847,
+    "controller_pid": 325080,
+    "start_event": 0,
+    "start_epoch": 1796476714.682524,
+    "head": "fresh random, enabled, trained online with draft",
+    "campaign": "/data/sources/minhao/Graduate-data/adaflash_full_curve_20261205/CAMPAIGN.json"
+  },
+  "source_manifest_sha256": "ea0b7f4d9de7d15ebf099ca9062a82a7c6b94c3615327544d65c99bd19d41526",
+  "a800_cpu_checks": 59,
+  "free_at_launch_bytes": 724046086144,
+  "reserve_bytes": 400000000000,
+  "peak_additional_budget_bytes": 322000000000,
+  "forecast_hours": [
+    24,
+    30
+  ],
+  "initial_schedule": "Ada E0 measurement first; CIOD waits for its shared restore/serving phase; exclusive measurements are intentional."
+}

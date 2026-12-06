@@ -1,0 +1,54 @@
+{
+  "status": "passed",
+  "epoch": 1796476612.4194844,
+  "source_files": 112,
+  "source_manifest_sha256": "9de7f0902a4b912893d9ebb3733ea1596e9231c379f9d0fe5a10874744a808bb",
+  "inputs": {
+    "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/sealed/adaptation.json": "67cc4c927216bae8c5ca5b5c49e6732518c8efb3eb8cf714041e8f50cb6e0e3d",
+    "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/sealed/dev_select.json": "044d3fc59b379a2dd5bb154c58e106590f2adb40cb3bc953773d13958a374e0c"
+  },
+  "configuration_sha256": {
+    "ciod": "fee1a24b2351ccfbbffbfbd02d6c55821cc5b72bd5339361caf0905f415c69b8",
+    "adaflash": "298b56c83ed187c6c8c0d507c7f41648cc1b227ff4fde0568327648a01752593"
+  },
+  "free_bytes": 724046147584,
+  "reserve_bytes": 400000000000,
+  "additional_peak_allowance_bytes": 322000000000,
+  "original_campaign": {
+    "status": "failed",
+    "started_epoch": 1796454701.767314,
+    "pid": 282357,
+    "execution_commit": "f76d4b391acb343152b6d54758f86bbd6035f881",
+    "gpu": 0,
+    "config": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/config.toml",
+    "completed_phases": [],
+    "phase": "training_and_curve",
+    "command": [
+      "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+      "-m",
+      "experiments.ciod_full_curve.runner",
+      "--root",
+      "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205",
+      "--config",
+      "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/config.toml"
+    ],
+    "phase_started_epoch": 1796454701.7673452,
+    "worker_pid": 282477,
+    "updated_epoch": 1796465264.209133,
+    "elapsed_seconds": 10592.442588806152,
+    "error": {
+      "type": "RuntimeError",
+      "message": "training_and_curve exited 1; see retained phase log."
+    },
+    "ended_epoch": 1796465294.209902
+  },
+  "resume_checkpoint": "/data/sources/minhao/Graduate-data/ciod_full_curve_20261205/trajectory/20261205T071150611766Z/event-010/checkpoint",
+  "reused_evaluation_rows": 27,
+  "new_E10_evaluation_rows": 229,
+  "assigned_gpus": {
+    "ciod": 0,
+    "adaflash": 1
+  },
+  "head_initialization": "Fresh random seed17; online learning enabled; no offline pretraining",
+  "no_extra_qualification_adam": true
+}

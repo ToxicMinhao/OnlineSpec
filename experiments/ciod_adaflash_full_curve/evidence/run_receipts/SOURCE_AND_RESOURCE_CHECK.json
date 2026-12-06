@@ -1,0 +1,11 @@
+{
+  "source_verified": {
+    "file_count": 113,
+    "missing": [],
+    "different": [],
+    "manifest_sha256": "ea0b7f4d9de7d15ebf099ca9062a82a7c6b94c3615327544d65c99bd19d41526"
+  },
+  "free_bytes": 487465787392,
+  "gpus": "index, memory.used [MiB], utilization.gpu [%]\n0, 0 MiB, 0 %\n1, 0 MiB, 0 %\n",
+  "rules_sha256": "cb3f3f298f79f175e8dbce7c6e282f2279c449df1ff9ba3fa6de2bffc7cf2c8a"
+}

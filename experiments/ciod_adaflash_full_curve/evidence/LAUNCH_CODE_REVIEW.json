@@ -1,0 +1,119 @@
+{
+  "status": "No remaining source/API blocker found within reviewed scope after the recorded repairs",
+  "reviewer": "Same-team delegated reviewer. Independent of controller/coordination/Ada production authors; authored CIOD resume-prefix patch and some CPU regression tests. Shared conversation context; not independent certification.",
+  "scope": "Local source review and CPU fixtures only. No SSH, native model generation, GPU work, Adam qualification, data retirement or launch performed by this reviewer.",
+  "source_routing": {
+    "ciod": "run.sh selects source/src, physical GPU0, exact retained E10 checkpoint and explicit27-row resume manifest",
+    "adaflash": "run.sh selects ada_source/src before common experiment modules, physical GPU1; own qualified Ada evaluator and head-aware serving loader",
+    "common": "Both use source/experiments modules for selection, paired sweeps, summaries and cooperative leases"
+  },
+  "state_and_reference_findings": [
+    "CIOD native workflow restores exact completed E10 state and original embedded E0 references; observer runs E10 before E11 collection. Explicit prefix reuse preserves27validrows and schedules229newrows.",
+    "Model/Adam restoration precedes RNG restoration; serving and observers preserve training RNG. Lazy CUDA RNG verification remains deferred until first initialized training draw, consistent with prior native qualification.",
+    "The first resumed training event retains exactly two disposable compile forwards/backwards and zero startup Adam. No extra qualification training is introduced.",
+    "Ada starts released draft and seed17 fresh head saved before E0, evaluates before each training event, and evaluates E58 once afterward. Its own E0 is the speedup reference.",
+    "Ada complete checkpoint includes draft/head/Adam/RNG/progress; all serving exports and latest two recovery states are retained. Publication audit uses CPU-only metadata/retained-record processing and does not perform a model forward.",
+    "Both analysis paths verify exactly256distinct per-request inputs against own E0. Cross-method input equality still requires parent sealed-input admission."
+  ],
+  "remeasurement_findings": [
+    "Controller passes physical device1 plus Ada config/engine/evaluator callbacks; adapter drops only unsupported reference_policy parameter while retaining Ada nonblocking output comparisons.",
+    "Selected plateau can only be E1..E49, with E58 as comparison. Both endpoints have their own head.safetensors; no missing released E0 head path is used.",
+    "Activation plan remains eight256-request sweeps in AB/BA/AB/BA order, paired rotations0/64/128/192. No warmup generations or optimizer updates are added.",
+    "Actual Ada evaluator output was passed to common load_evaluation using a two-request CPU generator fixture; schema and raw/summary counts/timer compatibility pass."
+  ],
+  "resolved_findings": [
+    {
+      "finding": "Global idle admission can race completed-request batch cleanup",
+      "disposition": "Previously repaired with request-local completion; native bounded diagnostic is parent-owned evidence, not reexecuted here"
+    },
+    {
+      "finding": "Foreign same-GPU processes were not rejected during serving",
+      "disposition": "Root now checks assigned-device ownership via actual descendants plus authenticated idle registered parents"
+    },
+    {
+      "finding": "Monitor errors could surface only after point publication",
+      "disposition": "measurement validation now precedes curve-point persistence/retirement; Ada validates before observer; paired sweeps validate before completed activation publication"
+    },
+    {
+      "finding": "PhaseLease marked failed training owners idle although exception skipped caller CUDA synchronization/offload",
+      "disposition": "Root records failed on exception; only normal completion recordsidle. Live failed peerGPU owners are excluded from quiet-parent whitelist"
+    },
+    {
+      "finding": "SIGTERM watchdog exit skipped Python failure receipts",
+      "disposition": "Root added SIGTERM handler raising recorded error and shell ENDED_EPOCH/EXIT_STATUS receipts; original CIOD absolute72hdeadline remains unchanged"
+    }
+  ],
+  "cpu_verification": [
+    {
+      "suite": "tests/test_coordination.py",
+      "tests": 8,
+      "test_seconds": 1.195,
+      "exit_code": 0,
+      "coverage": "Real file locks; downgrade admits shared training and blocks another measurement; same/otherGPUforeignrows; ownedchild; rememberederror; failedphase; failedpeerexclusion"
+    },
+    {
+      "suite": "tests/test_controller.py",
+      "tests": 2,
+      "test_seconds": 0.013,
+      "exit_code": 0,
+      "coverage": "Bothruntimebranches,callbackrouting,originalclock and originalfailurepreservation,completedphaselist,errortrace and nofollowingphase"
+    },
+    {
+      "probe": "Actual Ada evaluator schema to common analysis, and activationplan",
+      "requests": 2,
+      "native_generations": 0,
+      "optimizer_steps": 0,
+      "exit_code": 0
+    },
+    {
+      "check": "bash -n run.sh",
+      "exit_code": 0
+    },
+    {
+      "note": "Root separately reran the two controller tests after adding SIGTERM handling; that rerun is reported by parent, not claimed as separately executed here."
+    }
+  ],
+  "limits": "CPU/source review establishes wiring and exercised controls, not full58-event or128-response native completion. Source identity/config/input/model hashes, live server/storage/process admission and final launch are parent responsibilities. External GPU observations are sampled; cooperative locking is the mechanism excluding the other authorized arm.",
+  "files": {
+    "controller.py": {
+      "bytes": 4384,
+      "sha256": "a2c8a9f44a75903147ebda4be75daf77b5acb3aa202a1ab5329898a09b127804"
+    },
+    "run.sh": {
+      "bytes": 2557,
+      "sha256": "2874a4d884be7eef4a695f82c007cf3c9f04ed880e3798b63e379a062c415642"
+    },
+    "source/experiments/ciod_full_curve/coordination.py": {
+      "bytes": 5918,
+      "sha256": "a62af06cf65b0ac4b4275c309e1db684e185351f2ae331212d8c0d09c3febd6a"
+    },
+    "source/experiments/ciod_full_curve/resources.py": {
+      "bytes": 2800,
+      "sha256": "fe17582a3c0f498a39afdd170ad7e79dfd32552327146e0234f36fb752dcabbd"
+    },
+    "source/experiments/ciod_full_curve/remeasure.py": {
+      "bytes": 9760,
+      "sha256": "28e9bcc331fb9395d52e678b0c7cf15b70bac69392bc68f6459898d4ca83f064"
+    },
+    "source/experiments/ciod_full_curve/analysis.py": {
+      "bytes": 28194,
+      "sha256": "f46cedd02a5ca255060a781dddc7558208df6ae31604159899aa497e2e5021e9"
+    },
+    "adaflash_runner.py": {
+      "bytes": 17183,
+      "sha256": "f94399860160d9951a4e90bace2d4ba1335e6cb003a325b970b03e7e942e6cc6"
+    },
+    "ada_source/src/baseline/adaflash/workflow.py": {
+      "bytes": 10908,
+      "sha256": "7c2279e6c0eca402cc09e0bc764e9d5eaf3c2055a133e7a17f7fcd7fecb0f478"
+    },
+    "tests/test_controller.py": {
+      "bytes": 5861,
+      "sha256": "a8f6a77b5f0716b3cfc4a91133dd2846b7ba05bc595fe242f3cf540bab2a1086"
+    },
+    "tests/test_coordination.py": {
+      "bytes": 6914,
+      "sha256": "f1b2f5b46142937bb516108c18eb7982869431432c3c37213266678e309200b0"
+    }
+  }
+}
