@@ -34,7 +34,7 @@ class SavedFeedback:
         self.generator = generator
 
     def save(self, record, path):
-        """Save the feature packet and include preparation in peak memory."""
+        """Finalize capture, saving a feature packet only when anchors exist."""
         generator = self.generator
         if generator._pending_feedback is not self:
             raise RuntimeError("This feedback capture has already been saved or closed.")
@@ -224,7 +224,7 @@ def load_generator(config, control_dir):
         "draft_block_size": serving.block_size,
         "target_attention_backend": "fa3", "draft_attention_backend": "fa3",
         "cuda_graph_max_batch_size": serving.cuda_graph_max_batch_size,
-        "terminal_feature": "separate full-context native target forward, final row retained",
+        "terminal_feature": "masked zero final row; no extra target forward",
     }
     control_dir = Path(control_dir).resolve()
     control_dir.mkdir(parents=True, exist_ok=True)

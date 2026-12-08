@@ -258,8 +258,9 @@ def reduce_response(terms: ResponseTerms, settings: ObjectiveSettings):
     if bool((unmatched_weight > 0) & (matched_weight > 0)):
         priority_weight = unmatched_weight + 2 * matched_weight
         redistribution = settings.first_error_redistribution_fraction
+        native_high_increase = redistribution * unmatched_weight / priority_weight
         unmatched_multiplier = 1 - redistribution * matched_weight / priority_weight
-        matched_multiplier = 1 + redistribution * unmatched_weight / priority_weight
+        matched_multiplier = 1 + native_high_increase
         numerator = numerator + redistribution * (
             unmatched_weight * terms.matched_successor_numerator
             - matched_weight * terms.unmatched_successor_numerator
@@ -305,9 +306,7 @@ def reduce_response(terms: ResponseTerms, settings: ObjectiveSettings):
         # A zero-valued delta can still carry a nonzero derivative.
         numerator = numerator + common_delta
     elif tail_active:
-        fraction = matched_weight / (unmatched_weight + matched_weight)
-        native_high_increase = 0.5 * (1 - fraction) / (1 + fraction)
-        kappa = torch.minimum(native_high_increase, 0.5 - native_high_increase)
+        kappa = torch.minimum(native_high_increase, redistribution - native_high_increase)
         mean_score = terms.matched_score_weight / matched_weight
         # Keep the frozen factorization, including both FKL and PAIR. Folding
         # coefficients into token losses would change native BF16 backward sums.

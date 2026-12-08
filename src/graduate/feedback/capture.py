@@ -94,6 +94,17 @@ class FeedbackCapture:
             raise ValueError("Final feature must complete the exact canonical response once.")
         self._append(token, auxiliary, final_hidden)
         self._complete = True
+        self._terminal_feature_source = "native_forward"
+
+    def final_placeholder(self):
+        """Complete the packet's unused last row without another target forward.
+
+        Teacher labels use predecessor rows; draft context keys precede anchors.
+        Neither path reads the final row, but the saved tensor shape stays fixed.
+        """
+        self.final_token(self.response_ids[-1], torch.zeros_like(self._auxiliary[-1][:1]),
+                         torch.zeros_like(self._final_hidden[-1][:1]))
+        self._terminal_feature_source = "masked_zero_placeholder"
 
     def save(self, record: ResponseRecord, path: Path):
         """Persist a complete immutable packet in the training format."""
@@ -110,6 +121,7 @@ class FeedbackCapture:
             "capture_backend": self.backend, "native_capture_validated": True,
             "label_binding_scope": "native_prefill_and_committed_verification",
             "final_feature_logits_used_for_labels": False, "response_only_loss": True,
+            "terminal_feature_source": self._terminal_feature_source,
         }
         input_ids = torch.tensor([tokens], dtype=torch.int64)
         loss_mask = torch.zeros(input_ids.shape, dtype=torch.float32)

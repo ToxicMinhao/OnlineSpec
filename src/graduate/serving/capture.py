@@ -1,10 +1,9 @@
 """Request-local observation for pinned SGLang DFlash V2, installed in its worker.
 
-Generation and verification remain native. The terminal feature uses one extra
-full-context target forward; only its last row is retained, never its logits.
+Generation and verification remain native. The unused final feature row is a
+finite zero placeholder; no additional target forward is needed.
 """
 
-from array import array
 from copy import copy
 from pathlib import Path
 import time
@@ -229,58 +228,37 @@ def graduate_finish(self, response_ids, trace_path):
 
 
 def graduate_save_feedback(self, record, outputfile):
-    """An extra full-prefix target forward supplies only the final feature row."""
+    """Finalize capture; save eligible packets with a masked terminal placeholder."""
     global _ACTIVE
-    from sglang.srt.managers.overlap_utils import resolve_forward_inputs
-    from sglang.srt.managers.schedule_batch import Req, ScheduleBatch
-    from sglang.srt.model_executor.forward_batch_info import CaptureHiddenMode, ForwardBatch
-    from sglang.srt.sampling.sampling_params import SamplingParams
-    from sglang.srt.speculative.spec_info import SpeculativeAlgorithm
-
     _require(_ACTIVE is not None and _ACTIVE.finished and _ACTIVE.capture,
              "Saving feedback requires a finished feature-capturing request.")
     response = ResponseRecord.model_validate(record)
     _require(list(response.prompt_ids) == _ACTIVE.prompt_ids
              and list(response.response_ids) == _ACTIVE.feedback.response_ids,
              "Feedback record differs from native captured outputs.")
-    _require(self.server_args.tp_size == self.server_args.pp_size == 1,
-             "Terminal feature collection requires the qualified single-rank target.")
     _flush_idle(self)
-    runner = self.tp_worker.model_runner
-    tokens = list(response.input_ids)
     started = time.perf_counter()
     try:
-        req = Req(rid="graduate_terminal_feature", origin_input_text="",
-                  origin_input_ids=array("q", tokens),
-                  sampling_params=SamplingParams(temperature=0, max_new_tokens=1))
-        req.init_next_round_input()
-        req.set_extend_range(0, len(tokens))
-        batch = ScheduleBatch.init_new(
-            reqs=[req], req_to_token_pool=runner.req_to_token_pool,
-            token_to_kv_pool_allocator=runner.token_to_kv_pool_allocator,
-            tree_cache=self.tree_cache, model_config=runner.model_config,
-            enable_overlap=False, spec_algorithm=SpeculativeAlgorithm.NONE,
-        )
-        batch.prepare_for_extend()
-        resolve_forward_inputs(batch, None)  # Full prefill: no FutureMap lookup.
-        forward = ForwardBatch.init_new(batch, runner, capture_hidden_mode=CaptureHiddenMode.FULL,
-                                        return_hidden_states_before_norm=False)
-        with torch.inference_mode():
-            result = runner.forward(forward)
-            auxiliary, teacher = _take_pair(copy(result.logits_output))
-            # The full-context forward stays unchanged; only its final row is saved.
-            auxiliary, teacher = _cpu_pair(auxiliary, teacher, len(tokens),
-                                           selected_rows=slice(-1, None))
-            _ACTIVE.feedback.final_token(tokens[-1], auxiliary, teacher)
-        _ACTIVE.feedback.save(response, Path(outputfile))
-        receipt = {"terminal_forward_count": 1,
-                   "terminal_input_rows": len(tokens), "retained_terminal_rows": 1,
+        eligible = response.eligible_anchor_count > 0
+        placeholder_seconds = save_seconds = 0.0
+        if eligible:
+            _ACTIVE.feedback.final_placeholder()
+            placeholder_seconds = time.perf_counter() - started
+            save_started = time.perf_counter()
+            _ACTIVE.feedback.save(response, Path(outputfile))
+            save_seconds = time.perf_counter() - save_started
+        receipt = {"terminal_forward_count": 0, "terminal_forward_seconds": 0.0,
+                   "terminal_input_rows": 0, "terminal_cpu_copy_seconds": 0.0,
+                   "retained_terminal_rows": int(eligible), "feature_packet_saved": eligible,
+                   "terminal_feature_source": ("masked_zero_placeholder" if eligible
+                                               else "none_no_training_anchors"),
+                   "terminal_placeholder_seconds": placeholder_seconds,
+                   "feature_save_seconds": save_seconds,
                    "peak_cuda_bytes": torch.cuda.max_memory_allocated(),
                    "teacher_preparation_seconds": time.perf_counter() - started}
         write_json(Path(outputfile).with_name("preparation.json"), receipt)
     finally:
-        # The synthetic forward is outside scheduler request ownership. Clear its
-        # allocations even on failure, while the scheduler is demonstrably idle.
+        # Preserve the existing cache boundary, including failed packet saves.
         _flush_idle(self)
     _ACTIVE = None
 

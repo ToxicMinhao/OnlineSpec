@@ -83,6 +83,8 @@ def collect_requests(config, prepared_requests, run_dir, *, generator, feedback_
             "preparation_path": str(request_dir / "preparation.json"),
             "feedback_preparation_seconds": time.perf_counter() - preparation_started,
             "collection_seconds": collection_seconds,
+            # Keep generation-only timing above; this includes packet preparation/RPC.
+            "total_collection_seconds": time.perf_counter() - generation_started,
         })
         write_json(run_dir / "outcomes.json", outcomes)
         write_json(run_dir / "manifest.json", manifest)
