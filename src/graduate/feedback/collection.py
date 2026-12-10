@@ -56,6 +56,7 @@ def collect_requests(config, prepared_requests, run_dir, *, generator, feedback_
             "finish_reason": generated.finish_reason, "trace": generated.trace,
             "prefill_forwards": generated.prefill_forwards,
             "runtime": generator.runtime, "collection_seconds": collection_seconds,
+            "native_generation_seconds": generated.native_generation_seconds,
         })
         preparation_started = time.perf_counter()
         record = ResponseRecord(

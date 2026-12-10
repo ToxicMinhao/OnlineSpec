@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="480" viewBox="0 0 1180 480">
+<rect width="1180" height="480" fill="white"/>
+<g font-family="sans-serif" font-size="12" fill="#222">
+<text x="590" y="24" text-anchor="middle" font-size="17">CIOD Stage A: fixed 64-request development probe</text>
+<line x1="85" y1="380.00" x2="535" y2="380.00" stroke="#ddd"/>
+<text x="77" y="384.00" text-anchor="end">53.94</text>
+<text x="85.00" y="401" text-anchor="middle">512</text>
+<line x1="85" y1="315.00" x2="535" y2="315.00" stroke="#ddd"/>
+<text x="77" y="319.00" text-anchor="end">56.21</text>
+<text x="175.00" y="401" text-anchor="middle">717</text>
+<line x1="85" y1="250.00" x2="535" y2="250.00" stroke="#ddd"/>
+<text x="77" y="254.00" text-anchor="end">58.47</text>
+<text x="265.00" y="401" text-anchor="middle">922</text>
+<line x1="85" y1="185.00" x2="535" y2="185.00" stroke="#ddd"/>
+<text x="77" y="189.00" text-anchor="end">60.73</text>
+<text x="355.00" y="401" text-anchor="middle">1126</text>
+<line x1="85" y1="120.00" x2="535" y2="120.00" stroke="#ddd"/>
+<text x="77" y="124.00" text-anchor="end">63.00</text>
+<text x="445.00" y="401" text-anchor="middle">1331</text>
+<line x1="85" y1="55.00" x2="535" y2="55.00" stroke="#ddd"/>
+<text x="77" y="59.00" text-anchor="end">65.26</text>
+<text x="535.00" y="401" text-anchor="middle">1536</text>
+<path d="M85,55 V380 H535" fill="none" stroke="#333"/>
+<text x="310.0" y="425" text-anchor="middle">Total eligible feedback responses</text>
+<text transform="translate(25,217.5) rotate(-90)" text-anchor="middle">Summed native API seconds</text>
+<polyline points="85.00,265.88 141.25,261.93 197.50,292.37 253.75,292.92 310.00,303.10 366.25,329.88 422.50,338.30 478.75,335.82 535.00,333.27" fill="none" stroke="#0072b2" stroke-width="2"/>
+<circle cx="85.00" cy="265.88" r="3" fill="#0072b2"><title>A0 E4</title></circle>
+<circle cx="141.25" cy="261.93" r="3" fill="#0072b2"><title>A0 E5</title></circle>
+<circle cx="197.50" cy="292.37" r="3" fill="#0072b2"><title>A0 E6</title></circle>
+<circle cx="253.75" cy="292.92" r="3" fill="#0072b2"><title>A0 E7</title></circle>
+<circle cx="310.00" cy="303.10" r="3" fill="#0072b2"><title>A0 E8</title></circle>
+<circle cx="366.25" cy="329.88" r="3" fill="#0072b2"><title>A0 E9</title></circle>
+<circle cx="422.50" cy="338.30" r="3" fill="#0072b2"><title>A0 E10</title></circle>
+<circle cx="478.75" cy="335.82" r="3" fill="#0072b2"><title>A0 E11</title></circle>
+<circle cx="535.00" cy="333.27" r="3" fill="#0072b2"><title>A0 E12</title></circle>
+<polyline points="85.00,265.88 141.25,284.60 197.50,281.65 253.75,268.77 310.00,308.59 366.25,326.42 422.50,323.36 478.75,329.62 535.00,333.93" fill="none" stroke="#d55e00" stroke-width="2"/>
+<circle cx="85.00" cy="265.88" r="3" fill="#d55e00"><title>A1 E4</title></circle>
+<circle cx="141.25" cy="284.60" r="3" fill="#d55e00"><title>A1 E5</title></circle>
+<circle cx="197.50" cy="281.65" r="3" fill="#d55e00"><title>A1 E6</title></circle>
+<circle cx="253.75" cy="268.77" r="3" fill="#d55e00"><title>A1 E7</title></circle>
+<circle cx="310.00" cy="308.59" r="3" fill="#d55e00"><title>A1 E8</title></circle>
+<circle cx="366.25" cy="326.42" r="3" fill="#d55e00"><title>A1 E9</title></circle>
+<circle cx="422.50" cy="323.36" r="3" fill="#d55e00"><title>A1 E10</title></circle>
+<circle cx="478.75" cy="329.62" r="3" fill="#d55e00"><title>A1 E11</title></circle>
+<circle cx="535.00" cy="333.93" r="3" fill="#d55e00"><title>A1 E12</title></circle>
+<polyline points="85.00,265.88 141.25,291.54 197.50,280.88 253.75,300.29 310.00,304.52 366.25,326.99 422.50,340.62 478.75,324.45 535.00,330.67" fill="none" stroke="#009e73" stroke-width="2"/>
+<circle cx="85.00" cy="265.88" r="3" fill="#009e73"><title>A2 E4</title></circle>
+<circle cx="141.25" cy="291.54" r="3" fill="#009e73"><title>A2 E5</title></circle>
+<circle cx="197.50" cy="280.88" r="3" fill="#009e73"><title>A2 E6</title></circle>
+<circle cx="253.75" cy="300.29" r="3" fill="#009e73"><title>A2 E7</title></circle>
+<circle cx="310.00" cy="304.52" r="3" fill="#009e73"><title>A2 E8</title></circle>
+<circle cx="366.25" cy="326.99" r="3" fill="#009e73"><title>A2 E9</title></circle>
+<circle cx="422.50" cy="340.62" r="3" fill="#009e73"><title>A2 E10</title></circle>
+<circle cx="478.75" cy="324.45" r="3" fill="#009e73"><title>A2 E11</title></circle>
+<circle cx="535.00" cy="330.67" r="3" fill="#009e73"><title>A2 E12</title></circle>
+<polyline points="85.00,265.88 141.25,305.36 197.50,308.30 253.75,317.46 310.00,327.08 366.25,345.56 422.50,352.82 478.75,349.61 535.00,347.69" fill="none" stroke="#cc79a7" stroke-width="2"/>
+<circle cx="85.00" cy="265.88" r="3" fill="#cc79a7"><title>A3 E4</title></circle>
+<circle cx="141.25" cy="305.36" r="3" fill="#cc79a7"><title>A3 E5</title></circle>
+<circle cx="197.50" cy="308.30" r="3" fill="#cc79a7"><title>A3 E6</title></circle>
+<circle cx="253.75" cy="317.46" r="3" fill="#cc79a7"><title>A3 E7</title></circle>
+<circle cx="310.00" cy="327.08" r="3" fill="#cc79a7"><title>A3 E8</title></circle>
+<circle cx="366.25" cy="345.56" r="3" fill="#cc79a7"><title>A3 E9</title></circle>
+<circle cx="422.50" cy="352.82" r="3" fill="#cc79a7"><title>A3 E10</title></circle>
+<circle cx="478.75" cy="349.61" r="3" fill="#cc79a7"><title>A3 E11</title></circle>
+<circle cx="535.00" cy="347.69" r="3" fill="#cc79a7"><title>A3 E12</title></circle>
+<polyline points="85.00,265.88 141.25,108.14 197.50,117.04 253.75,155.11 310.00,174.71 366.25,174.18 422.50,181.68 478.75,200.01 535.00,215.03" fill="none" stroke="#e69f00" stroke-width="2"/>
+<circle cx="85.00" cy="265.88" r="3" fill="#e69f00"><title>A4 E4</title></circle>
+<circle cx="141.25" cy="108.14" r="3" fill="#e69f00"><title>A4 E5</title></circle>
+<circle cx="197.50" cy="117.04" r="3" fill="#e69f00"><title>A4 E6</title></circle>
+<circle cx="253.75" cy="155.11" r="3" fill="#e69f00"><title>A4 E7</title></circle>
+<circle cx="310.00" cy="174.71" r="3" fill="#e69f00"><title>A4 E8</title></circle>
+<circle cx="366.25" cy="174.18" r="3" fill="#e69f00"><title>A4 E9</title></circle>
+<circle cx="422.50" cy="181.68" r="3" fill="#e69f00"><title>A4 E10</title></circle>
+<circle cx="478.75" cy="200.01" r="3" fill="#e69f00"><title>A4 E11</title></circle>
+<circle cx="535.00" cy="215.03" r="3" fill="#e69f00"><title>A4 E12</title></circle>
+<polyline points="85.00,265.88 141.25,301.09 197.50,316.97 253.75,307.97 310.00,325.79 366.25,347.67 422.50,357.59 478.75,354.53 535.00,346.41" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<circle cx="85.00" cy="265.88" r="3" fill="#56b4e9"><title>A5 E4</title></circle>
+<circle cx="141.25" cy="301.09" r="3" fill="#56b4e9"><title>A5 E5</title></circle>
+<circle cx="197.50" cy="316.97" r="3" fill="#56b4e9"><title>A5 E6</title></circle>
+<circle cx="253.75" cy="307.97" r="3" fill="#56b4e9"><title>A5 E7</title></circle>
+<circle cx="310.00" cy="325.79" r="3" fill="#56b4e9"><title>A5 E8</title></circle>
+<circle cx="366.25" cy="347.67" r="3" fill="#56b4e9"><title>A5 E9</title></circle>
+<circle cx="422.50" cy="357.59" r="3" fill="#56b4e9"><title>A5 E10</title></circle>
+<circle cx="478.75" cy="354.53" r="3" fill="#56b4e9"><title>A5 E11</title></circle>
+<circle cx="535.00" cy="346.41" r="3" fill="#56b4e9"><title>A5 E12</title></circle>
+<polyline points="85.00,265.88 141.25,89.22 197.50,109.65 253.75,110.39 310.00,77.41 366.25,110.46 422.50,139.01 478.75,137.58 535.00,167.32" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="85.00" cy="265.88" r="3" fill="#222222"><title>A6 E4</title></circle>
+<circle cx="141.25" cy="89.22" r="3" fill="#222222"><title>A6 E5</title></circle>
+<circle cx="197.50" cy="109.65" r="3" fill="#222222"><title>A6 E6</title></circle>
+<circle cx="253.75" cy="110.39" r="3" fill="#222222"><title>A6 E7</title></circle>
+<circle cx="310.00" cy="77.41" r="3" fill="#222222"><title>A6 E8</title></circle>
+<circle cx="366.25" cy="110.46" r="3" fill="#222222"><title>A6 E9</title></circle>
+<circle cx="422.50" cy="139.01" r="3" fill="#222222"><title>A6 E10</title></circle>
+<circle cx="478.75" cy="137.58" r="3" fill="#222222"><title>A6 E11</title></circle>
+<circle cx="535.00" cy="167.32" r="3" fill="#222222"><title>A6 E12</title></circle>
+<line x1="635" y1="380.00" x2="1085" y2="380.00" stroke="#ddd"/>
+<text x="627" y="384.00" text-anchor="end">53.94</text>
+<text x="635.00" y="401" text-anchor="middle">512</text>
+<line x1="635" y1="315.00" x2="1085" y2="315.00" stroke="#ddd"/>
+<text x="627" y="319.00" text-anchor="end">56.21</text>
+<text x="725.00" y="401" text-anchor="middle">922</text>
+<line x1="635" y1="250.00" x2="1085" y2="250.00" stroke="#ddd"/>
+<text x="627" y="254.00" text-anchor="end">58.47</text>
+<text x="815.00" y="401" text-anchor="middle">1331</text>
+<line x1="635" y1="185.00" x2="1085" y2="185.00" stroke="#ddd"/>
+<text x="627" y="189.00" text-anchor="end">60.73</text>
+<text x="905.00" y="401" text-anchor="middle">1741</text>
+<line x1="635" y1="120.00" x2="1085" y2="120.00" stroke="#ddd"/>
+<text x="627" y="124.00" text-anchor="end">63.00</text>
+<text x="995.00" y="401" text-anchor="middle">2150</text>
+<line x1="635" y1="55.00" x2="1085" y2="55.00" stroke="#ddd"/>
+<text x="627" y="59.00" text-anchor="end">65.26</text>
+<text x="1085.00" y="401" text-anchor="middle">2560</text>
+<path d="M635,55 V380 H1085" fill="none" stroke="#333"/>
+<text x="860.0" y="425" text-anchor="middle">Total optimizer updates</text>
+<text transform="translate(575,217.5) rotate(-90)" text-anchor="middle">Summed native API seconds</text>
+<polyline points="635.00,265.88 663.12,261.93 691.25,292.37 719.38,292.92 747.50,303.10 775.62,329.88 803.75,338.30 831.88,335.82 860.00,333.27" fill="none" stroke="#0072b2" stroke-width="2"/>
+<circle cx="635.00" cy="265.88" r="3" fill="#0072b2"><title>A0 E4</title></circle>
+<circle cx="663.12" cy="261.93" r="3" fill="#0072b2"><title>A0 E5</title></circle>
+<circle cx="691.25" cy="292.37" r="3" fill="#0072b2"><title>A0 E6</title></circle>
+<circle cx="719.38" cy="292.92" r="3" fill="#0072b2"><title>A0 E7</title></circle>
+<circle cx="747.50" cy="303.10" r="3" fill="#0072b2"><title>A0 E8</title></circle>
+<circle cx="775.62" cy="329.88" r="3" fill="#0072b2"><title>A0 E9</title></circle>
+<circle cx="803.75" cy="338.30" r="3" fill="#0072b2"><title>A0 E10</title></circle>
+<circle cx="831.88" cy="335.82" r="3" fill="#0072b2"><title>A0 E11</title></circle>
+<circle cx="860.00" cy="333.27" r="3" fill="#0072b2"><title>A0 E12</title></circle>
+<polyline points="635.00,265.88 649.06,284.60 663.12,281.65 677.19,268.77 691.25,308.59 705.31,326.42 719.38,323.36 733.44,329.62 747.50,333.93" fill="none" stroke="#d55e00" stroke-width="2"/>
+<circle cx="635.00" cy="265.88" r="3" fill="#d55e00"><title>A1 E4</title></circle>
+<circle cx="649.06" cy="284.60" r="3" fill="#d55e00"><title>A1 E5</title></circle>
+<circle cx="663.12" cy="281.65" r="3" fill="#d55e00"><title>A1 E6</title></circle>
+<circle cx="677.19" cy="268.77" r="3" fill="#d55e00"><title>A1 E7</title></circle>
+<circle cx="691.25" cy="308.59" r="3" fill="#d55e00"><title>A1 E8</title></circle>
+<circle cx="705.31" cy="326.42" r="3" fill="#d55e00"><title>A1 E9</title></circle>
+<circle cx="719.38" cy="323.36" r="3" fill="#d55e00"><title>A1 E10</title></circle>
+<circle cx="733.44" cy="329.62" r="3" fill="#d55e00"><title>A1 E11</title></circle>
+<circle cx="747.50" cy="333.93" r="3" fill="#d55e00"><title>A1 E12</title></circle>
+<polyline points="635.00,265.88 691.25,291.54 747.50,280.88 803.75,300.29 860.00,304.52 916.25,326.99 972.50,340.62 1028.75,324.45 1085.00,330.67" fill="none" stroke="#009e73" stroke-width="2"/>
+<circle cx="635.00" cy="265.88" r="3" fill="#009e73"><title>A2 E4</title></circle>
+<circle cx="691.25" cy="291.54" r="3" fill="#009e73"><title>A2 E5</title></circle>
+<circle cx="747.50" cy="280.88" r="3" fill="#009e73"><title>A2 E6</title></circle>
+<circle cx="803.75" cy="300.29" r="3" fill="#009e73"><title>A2 E7</title></circle>
+<circle cx="860.00" cy="304.52" r="3" fill="#009e73"><title>A2 E8</title></circle>
+<circle cx="916.25" cy="326.99" r="3" fill="#009e73"><title>A2 E9</title></circle>
+<circle cx="972.50" cy="340.62" r="3" fill="#009e73"><title>A2 E10</title></circle>
+<circle cx="1028.75" cy="324.45" r="3" fill="#009e73"><title>A2 E11</title></circle>
+<circle cx="1085.00" cy="330.67" r="3" fill="#009e73"><title>A2 E12</title></circle>
+<polyline points="635.00,265.88 663.12,305.36 691.25,308.30 719.38,317.46 747.50,327.08 775.62,345.56 803.75,352.82 831.88,349.61 860.00,347.69" fill="none" stroke="#cc79a7" stroke-width="2"/>
+<circle cx="635.00" cy="265.88" r="3" fill="#cc79a7"><title>A3 E4</title></circle>
+<circle cx="663.12" cy="305.36" r="3" fill="#cc79a7"><title>A3 E5</title></circle>
+<circle cx="691.25" cy="308.30" r="3" fill="#cc79a7"><title>A3 E6</title></circle>
+<circle cx="719.38" cy="317.46" r="3" fill="#cc79a7"><title>A3 E7</title></circle>
+<circle cx="747.50" cy="327.08" r="3" fill="#cc79a7"><title>A3 E8</title></circle>
+<circle cx="775.62" cy="345.56" r="3" fill="#cc79a7"><title>A3 E9</title></circle>
+<circle cx="803.75" cy="352.82" r="3" fill="#cc79a7"><title>A3 E10</title></circle>
+<circle cx="831.88" cy="349.61" r="3" fill="#cc79a7"><title>A3 E11</title></circle>
+<circle cx="860.00" cy="347.69" r="3" fill="#cc79a7"><title>A3 E12</title></circle>
+<polyline points="635.00,265.88 663.12,108.14 691.25,117.04 719.38,155.11 747.50,174.71 775.62,174.18 803.75,181.68 831.88,200.01 860.00,215.03" fill="none" stroke="#e69f00" stroke-width="2"/>
+<circle cx="635.00" cy="265.88" r="3" fill="#e69f00"><title>A4 E4</title></circle>
+<circle cx="663.12" cy="108.14" r="3" fill="#e69f00"><title>A4 E5</title></circle>
+<circle cx="691.25" cy="117.04" r="3" fill="#e69f00"><title>A4 E6</title></circle>
+<circle cx="719.38" cy="155.11" r="3" fill="#e69f00"><title>A4 E7</title></circle>
+<circle cx="747.50" cy="174.71" r="3" fill="#e69f00"><title>A4 E8</title></circle>
+<circle cx="775.62" cy="174.18" r="3" fill="#e69f00"><title>A4 E9</title></circle>
+<circle cx="803.75" cy="181.68" r="3" fill="#e69f00"><title>A4 E10</title></circle>
+<circle cx="831.88" cy="200.01" r="3" fill="#e69f00"><title>A4 E11</title></circle>
+<circle cx="860.00" cy="215.03" r="3" fill="#e69f00"><title>A4 E12</title></circle>
+<polyline points="635.00,265.88 691.25,301.09 747.50,316.97 803.75,307.97 860.00,325.79 916.25,347.67 972.50,357.59 1028.75,354.53 1085.00,346.41" fill="none" stroke="#56b4e9" stroke-width="2"/>
+<circle cx="635.00" cy="265.88" r="3" fill="#56b4e9"><title>A5 E4</title></circle>
+<circle cx="691.25" cy="301.09" r="3" fill="#56b4e9"><title>A5 E5</title></circle>
+<circle cx="747.50" cy="316.97" r="3" fill="#56b4e9"><title>A5 E6</title></circle>
+<circle cx="803.75" cy="307.97" r="3" fill="#56b4e9"><title>A5 E7</title></circle>
+<circle cx="860.00" cy="325.79" r="3" fill="#56b4e9"><title>A5 E8</title></circle>
+<circle cx="916.25" cy="347.67" r="3" fill="#56b4e9"><title>A5 E9</title></circle>
+<circle cx="972.50" cy="357.59" r="3" fill="#56b4e9"><title>A5 E10</title></circle>
+<circle cx="1028.75" cy="354.53" r="3" fill="#56b4e9"><title>A5 E11</title></circle>
+<circle cx="1085.00" cy="346.41" r="3" fill="#56b4e9"><title>A5 E12</title></circle>
+<polyline points="635.00,265.88 649.06,89.22 663.12,109.65 677.19,110.39 691.25,77.41 705.31,110.46 719.38,139.01 733.44,137.58 747.50,167.32" fill="none" stroke="#222222" stroke-width="2"/>
+<circle cx="635.00" cy="265.88" r="3" fill="#222222"><title>A6 E4</title></circle>
+<circle cx="649.06" cy="89.22" r="3" fill="#222222"><title>A6 E5</title></circle>
+<circle cx="663.12" cy="109.65" r="3" fill="#222222"><title>A6 E6</title></circle>
+<circle cx="677.19" cy="110.39" r="3" fill="#222222"><title>A6 E7</title></circle>
+<circle cx="691.25" cy="77.41" r="3" fill="#222222"><title>A6 E8</title></circle>
+<circle cx="705.31" cy="110.46" r="3" fill="#222222"><title>A6 E9</title></circle>
+<circle cx="719.38" cy="139.01" r="3" fill="#222222"><title>A6 E10</title></circle>
+<circle cx="733.44" cy="137.58" r="3" fill="#222222"><title>A6 E11</title></circle>
+<circle cx="747.50" cy="167.32" r="3" fill="#222222"><title>A6 E12</title></circle>
+<line x1="170" y1="458" x2="194" y2="458" stroke="#0072b2" stroke-width="3"/>
+<text x="200" y="462">A0</text>
+<line x1="295" y1="458" x2="319" y2="458" stroke="#d55e00" stroke-width="3"/>
+<text x="325" y="462">A1</text>
+<line x1="420" y1="458" x2="444" y2="458" stroke="#009e73" stroke-width="3"/>
+<text x="450" y="462">A2</text>
+<line x1="545" y1="458" x2="569" y2="458" stroke="#cc79a7" stroke-width="3"/>
+<text x="575" y="462">A3</text>
+<line x1="670" y1="458" x2="694" y2="458" stroke="#e69f00" stroke-width="3"/>
+<text x="700" y="462">A4</text>
+<line x1="795" y1="458" x2="819" y2="458" stroke="#56b4e9" stroke-width="3"/>
+<text x="825" y="462">A5</text>
+<line x1="920" y1="458" x2="944" y2="458" stroke="#222222" stroke-width="3"/>
+<text x="950" y="462">A6</text>
+</g></svg>

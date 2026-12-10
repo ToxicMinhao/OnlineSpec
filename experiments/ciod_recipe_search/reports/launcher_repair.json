@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "paths": {
+    "python": "/data/conda_envs/minhao/dflash_specforge_20261022/bin/python",
+    "ninja": "/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/ninja",
+    "nvcc": "/usr/local/cuda/bin/nvcc",
+    "x86_64-conda-linux-gnu-gcc": "/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-gcc",
+    "x86_64-conda-linux-gnu-g++": "/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-g++"
+  },
+  "versions": {
+    "python": "Python 3.12.15",
+    "ninja": "1.13.0.git.kitware.jobserver-pipe-1",
+    "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver",
+    "x86_64-conda-linux-gnu-gcc": "x86_64-conda-linux-gnu-gcc (conda-forge gcc 13.4.0-20) 13.4.0",
+    "x86_64-conda-linux-gnu-g++": "x86_64-conda-linux-gnu-g++ (conda-forge gcc 13.4.0-20) 13.4.0"
+  },
+  "CC": "/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-gcc",
+  "CXX": "/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-g++",
+  "GPU_work": 0,
+  "generations": 0,
+  "optimizer_steps": 0
+}

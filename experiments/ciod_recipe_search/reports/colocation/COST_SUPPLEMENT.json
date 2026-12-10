@@ -1,0 +1,15 @@
+{
+  "status": "completed_not_enabled",
+  "execution_commit": "f73c1e82e61e3211c7e58e552ec9c48150d83fa2",
+  "main_execution_commit": "8646fddf25e628f9d4a5515810edb5b6b679b81d",
+  "scope": "separate disposable engineering qualification, no main trial progress",
+  "presentations": 32,
+  "temporary_optimizer_steps": 16,
+  "startup_forwards": 8,
+  "startup_backwards": 8,
+  "generations": 0,
+  "elapsed_seconds": 244.4618535041809,
+  "summed_worker_seconds": 310.58929147943854,
+  "summed_worker_seconds_are_not_physical_gpu_card_seconds": true,
+  "original_clock_preserved": 1796354842.4341507
+}

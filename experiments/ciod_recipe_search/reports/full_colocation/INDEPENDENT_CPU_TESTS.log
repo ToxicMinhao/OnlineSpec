@@ -1,0 +1,10 @@
+test_only_operational_state_differences_are_removed (test_audit.IndependentAuditTests.test_only_operational_state_differences_are_removed) ... ok
+test_phase_intervals_detect_exclusive_serving_overlap (test_audit.IndependentAuditTests.test_phase_intervals_detect_exclusive_serving_overlap) ... ok
+test_shared_intervals_and_terminal_state_pass (test_audit.IndependentAuditTests.test_shared_intervals_and_terminal_state_pass) ... ok
+test_tensor_dtype_value_and_nan_are_not_tolerated (test_audit.IndependentAuditTests.test_tensor_dtype_value_and_nan_are_not_tolerated) ... ok
+test_unknown_identity_and_scientific_fields_remain_visible (test_audit.IndependentAuditTests.test_unknown_identity_and_scientific_fields_remain_visible) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

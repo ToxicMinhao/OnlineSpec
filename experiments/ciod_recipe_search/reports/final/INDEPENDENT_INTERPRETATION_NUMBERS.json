@@ -1,0 +1,40 @@
+{
+  "status": "ANALYZED; table arithmetic and bootstrap independently verified",
+  "table_rows": 9216,
+  "groups": 3072,
+  "failures": [],
+  "bootstrap_seed": 20261203,
+  "draws": 10000,
+  "comparisons": [
+    {
+      "candidate": "A3_E12",
+      "baseline": "A0_E12",
+      "latency_reduction_percent": 0.9802286850731923,
+      "ci95": [
+        0.26273990710223855,
+        1.6545871033772006
+      ],
+      "new_descriptive_comparison": false
+    },
+    {
+      "candidate": "A3_E12",
+      "baseline": "A5_E12",
+      "latency_reduction_percent": 0.3591347745643736,
+      "ci95": [
+        -0.05607534305205164,
+        0.7795969658110687
+      ],
+      "new_descriptive_comparison": true
+    },
+    {
+      "candidate": "A3_E12",
+      "baseline": "PARENT_E04",
+      "latency_reduction_percent": 4.018513254263145,
+      "ci95": [
+        3.39823102947795,
+        4.683939908702916
+      ],
+      "new_descriptive_comparison": true
+    }
+  ]
+}

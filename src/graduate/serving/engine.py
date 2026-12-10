@@ -11,6 +11,7 @@ import inspect
 import json
 import os
 from pathlib import Path
+import time
 
 
 SGLANG_VERSION = "0.5.18"
@@ -25,6 +26,7 @@ class GenerationResult:
     trace: list[dict]
     capture: "SavedFeedback | None"
     prefill_forwards: int
+    native_generation_seconds: float | None = None
 
 
 class SavedFeedback:
@@ -92,10 +94,12 @@ class SGLangGenerator:
         raw_output_path = self.control_dir / f"{self._request_index:06d}-engine.json"
         self._request_index += 1
         self.engine.collective_rpc("graduate_begin", prompt_ids=prompt, capture=capture)
+        native_started = time.perf_counter()
         output = self.engine.generate(input_ids=prompt, sampling_params={
             "temperature": 0.0, "top_p": 1.0, "top_k": 1,
             "max_new_tokens": max_new_tokens, "stop_token_ids": stops, "ignore_eos": False,
         })
+        native_generation_seconds = time.perf_counter() - native_started
         # Persist the original response before any validity check can fail. Close
         # stops the owned engine; it never deletes these raw observations.
         raw_output_path.write_text(json.dumps(output, ensure_ascii=False, indent=2) + "\n")
@@ -121,7 +125,8 @@ class SGLangGenerator:
         saved = SavedFeedback(self) if capture else None
         self._pending_feedback = saved
         return GenerationResult(response_ids, "eos" if ended_at_eos else "length",
-                                observations["trace"], saved, observations["prefill_forwards"])
+                                observations["trace"], saved, observations["prefill_forwards"],
+                                native_generation_seconds)
 
 
 def load_generator(config, control_dir):

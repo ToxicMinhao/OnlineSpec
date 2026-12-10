@@ -1,0 +1,549 @@
+{
+  "format": "compact audit check list",
+  "full_audit_sha256": "160c7a147477c808813c7c99009069485cd63e0d045cc4f9da423236691a220b",
+  "full_audit_retained": "research/ciod_recipe_search_20261203/colocation_audit/CHECKS.json",
+  "checks": [
+    {
+      "check": "serial-a: completed",
+      "passed": true,
+      "observed": "completed",
+      "expected": "completed"
+    },
+    {
+      "check": "serial-a: presentations",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "serial-a: Adam steps",
+      "passed": true,
+      "observed": 4,
+      "expected": 4
+    },
+    {
+      "check": "serial-a: startup forwards",
+      "passed": true,
+      "observed": 2,
+      "expected": 2
+    },
+    {
+      "check": "serial-a: startup backwards",
+      "passed": true,
+      "observed": 2,
+      "expected": 2
+    },
+    {
+      "check": "serial-a: startup Adam steps",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "serial-a: generation count",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "serial-a: no sampler failure",
+      "passed": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "check": "serial-a: actual log count",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "serial-a: exact log equality",
+      "passed": true,
+      "observed": {
+        "representation": "large repeated detail retained in full audit",
+        "items": 8,
+        "sha256_of_sorted_json": "168cf9d5df560ddb8cbd1f68ff563e10f1e162d84f55299fddc5e470a3caac76"
+      },
+      "expected": {
+        "representation": "large repeated detail retained in full audit",
+        "items": 8,
+        "sha256_of_sorted_json": "168cf9d5df560ddb8cbd1f68ff563e10f1e162d84f55299fddc5e470a3caac76"
+      }
+    },
+    {
+      "check": "serial-b: completed",
+      "passed": true,
+      "observed": "completed",
+      "expected": "completed"
+    },
+    {
+      "check": "serial-b: presentations",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "serial-b: Adam steps",
+      "passed": true,
+      "observed": 4,
+      "expected": 4
+    },
+    {
+      "check": "serial-b: startup forwards",
+      "passed": true,
+      "observed": 2,
+      "expected": 2
+    },
+    {
+      "check": "serial-b: startup backwards",
+      "passed": true,
+      "observed": 2,
+      "expected": 2
+    },
+    {
+      "check": "serial-b: startup Adam steps",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "serial-b: generation count",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "serial-b: no sampler failure",
+      "passed": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "check": "serial-b: actual log count",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "serial-b: exact log equality",
+      "passed": true,
+      "observed": {
+        "representation": "large repeated detail retained in full audit",
+        "items": 8,
+        "sha256_of_sorted_json": "168cf9d5df560ddb8cbd1f68ff563e10f1e162d84f55299fddc5e470a3caac76"
+      },
+      "expected": {
+        "representation": "large repeated detail retained in full audit",
+        "items": 8,
+        "sha256_of_sorted_json": "168cf9d5df560ddb8cbd1f68ff563e10f1e162d84f55299fddc5e470a3caac76"
+      }
+    },
+    {
+      "check": "concurrent-a: completed",
+      "passed": true,
+      "observed": "completed",
+      "expected": "completed"
+    },
+    {
+      "check": "concurrent-a: presentations",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "concurrent-a: Adam steps",
+      "passed": true,
+      "observed": 4,
+      "expected": 4
+    },
+    {
+      "check": "concurrent-a: startup forwards",
+      "passed": true,
+      "observed": 2,
+      "expected": 2
+    },
+    {
+      "check": "concurrent-a: startup backwards",
+      "passed": true,
+      "observed": 2,
+      "expected": 2
+    },
+    {
+      "check": "concurrent-a: startup Adam steps",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "concurrent-a: generation count",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "concurrent-a: no sampler failure",
+      "passed": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "check": "concurrent-a: actual log count",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "concurrent-a: exact log equality",
+      "passed": true,
+      "observed": {
+        "representation": "large repeated detail retained in full audit",
+        "items": 8,
+        "sha256_of_sorted_json": "168cf9d5df560ddb8cbd1f68ff563e10f1e162d84f55299fddc5e470a3caac76"
+      },
+      "expected": {
+        "representation": "large repeated detail retained in full audit",
+        "items": 8,
+        "sha256_of_sorted_json": "168cf9d5df560ddb8cbd1f68ff563e10f1e162d84f55299fddc5e470a3caac76"
+      }
+    },
+    {
+      "check": "concurrent-b: completed",
+      "passed": true,
+      "observed": "completed",
+      "expected": "completed"
+    },
+    {
+      "check": "concurrent-b: presentations",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "concurrent-b: Adam steps",
+      "passed": true,
+      "observed": 4,
+      "expected": 4
+    },
+    {
+      "check": "concurrent-b: startup forwards",
+      "passed": true,
+      "observed": 2,
+      "expected": 2
+    },
+    {
+      "check": "concurrent-b: startup backwards",
+      "passed": true,
+      "observed": 2,
+      "expected": 2
+    },
+    {
+      "check": "concurrent-b: startup Adam steps",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "concurrent-b: generation count",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "concurrent-b: no sampler failure",
+      "passed": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "check": "concurrent-b: actual log count",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "concurrent-b: exact log equality",
+      "passed": true,
+      "observed": {
+        "representation": "large repeated detail retained in full audit",
+        "items": 8,
+        "sha256_of_sorted_json": "168cf9d5df560ddb8cbd1f68ff563e10f1e162d84f55299fddc5e470a3caac76"
+      },
+      "expected": {
+        "representation": "large repeated detail retained in full audit",
+        "items": 8,
+        "sha256_of_sorted_json": "168cf9d5df560ddb8cbd1f68ff563e10f1e162d84f55299fddc5e470a3caac76"
+      }
+    },
+    {
+      "check": "same physical GPU",
+      "passed": true,
+      "observed": 1,
+      "expected": 1
+    },
+    {
+      "check": "same sealed plan",
+      "passed": true,
+      "observed": 1,
+      "expected": 1
+    },
+    {
+      "check": "reported serial_training_seconds",
+      "passed": true,
+      "observed": 48.76731027290225,
+      "expected": 48.76731027290225
+    },
+    {
+      "check": "reported concurrent_training_makespan_seconds",
+      "passed": true,
+      "observed": 54.4344295039773,
+      "expected": 54.4344295039773
+    },
+    {
+      "check": "reported aggregate_throughput_ratio",
+      "passed": true,
+      "observed": 0.8958909042913552,
+      "expected": 0.8958909042913552
+    },
+    {
+      "check": "reported serial_worker_seconds",
+      "passed": true,
+      "observed": 117.42015764117241,
+      "expected": 117.42015764117241
+    },
+    {
+      "check": "reported concurrent_worker_makespan_seconds",
+      "passed": true,
+      "observed": 96.88811323046684,
+      "expected": 96.88811323046684
+    },
+    {
+      "check": "reported overall_throughput_ratio",
+      "passed": true,
+      "observed": 1.2119149989211389,
+      "expected": 1.2119149989211389
+    },
+    {
+      "check": "reported observed_presentations",
+      "passed": true,
+      "observed": 32,
+      "expected": 32
+    },
+    {
+      "check": "reported observed_optimizer_steps",
+      "passed": true,
+      "observed": 16,
+      "expected": 16
+    },
+    {
+      "check": "reported startup_forwards",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "reported startup_backwards",
+      "passed": true,
+      "observed": 8,
+      "expected": 8
+    },
+    {
+      "check": "reported generations",
+      "passed": true,
+      "observed": 0,
+      "expected": 0
+    },
+    {
+      "check": "serial training nonoverlap",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent training overlap",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent-a: training after common release",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent-a: common release after READY",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent-b: training after common release",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent-b: common release after READY",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "serial: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "serial: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "serial: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "serial: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "serial: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "serial: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "serial: leases closed",
+      "passed": true,
+      "observed": {},
+      "expected": {}
+    },
+    {
+      "check": "serial: maximum active leases",
+      "passed": true,
+      "observed": 1,
+      "expected": 1
+    },
+    {
+      "check": "serial: no remaining active state",
+      "passed": true,
+      "observed": {},
+      "expected": {}
+    },
+    {
+      "check": "serial: no remaining queue",
+      "passed": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "check": "concurrent: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent: phase capacity",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "concurrent: leases closed",
+      "passed": true,
+      "observed": {},
+      "expected": {}
+    },
+    {
+      "check": "concurrent: maximum active leases",
+      "passed": true,
+      "observed": 2,
+      "expected": 2
+    },
+    {
+      "check": "concurrent: no remaining active state",
+      "passed": true,
+      "observed": {},
+      "expected": {}
+    },
+    {
+      "check": "concurrent: no remaining queue",
+      "passed": true,
+      "observed": [],
+      "expected": []
+    },
+    {
+      "check": "minimum GPU headroom",
+      "passed": true,
+      "observed": 39289,
+      "expected": 39289
+    },
+    {
+      "check": "minimum host headroom",
+      "passed": true,
+      "observed": 130133618688,
+      "expected": 130133618688
+    },
+    {
+      "check": "independent native state equality",
+      "passed": true,
+      "observed": true,
+      "expected": true
+    },
+    {
+      "check": "audit did not initialize CUDA",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "check": "admission follows all prespecified gates",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    },
+    {
+      "check": "runner admission agrees",
+      "passed": true,
+      "observed": false,
+      "expected": false
+    }
+  ]
+}

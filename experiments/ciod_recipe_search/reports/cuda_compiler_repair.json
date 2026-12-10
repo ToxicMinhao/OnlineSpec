@@ -1,0 +1,43 @@
+{
+  "passed": true,
+  "commands": [
+    {
+      "command": [
+        "/usr/local/cuda/bin/nvcc",
+        "-std=c++20",
+        "-arch=sm_80",
+        "-Xcompiler",
+        "-fPIC",
+        "-c",
+        "/data/sources/minhao/tmp/ciod-compiler-gadyx0f4/probe.cu",
+        "-o",
+        "/data/sources/minhao/tmp/ciod-compiler-gadyx0f4/probe.o"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-g++",
+        "-shared",
+        "/data/sources/minhao/tmp/ciod-compiler-gadyx0f4/probe.o",
+        "-L/usr/local/cuda/lib64",
+        "-lcudart",
+        "-o",
+        "/data/sources/minhao/tmp/ciod-compiler-gadyx0f4/probe.so"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "seconds": 1.1469690315425396,
+  "host_compiler": "/data/conda_envs/minhao/dflash_tree_qualification_v2/bin/x86_64-conda-linux-gnu-g++",
+  "jit_cache": "/data/sources/minhao/.cache/sglang/jit",
+  "gpu_execution": false,
+  "model_forwards": 0,
+  "optimizer_steps": 0,
+  "source_commit": "c0b77b92346f0a488e0dac691594fff9038256ce",
+  "source_note": "Launcher-only pending repair over this commit; exact files retained with receipt."
+}

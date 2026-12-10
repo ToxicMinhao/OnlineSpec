@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "checked_epoch": 1796360218.7381434,
+  "parent_files": [
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint/model.safetensors",
+      "bytes": 2097259104,
+      "mtime_ns": 1796359486657669696,
+      "inode": 273987722,
+      "device": 2066,
+      "sha256": "2f975f0c8e10eeee8491f62b235366ea5a549898efca205bb1de795888fa874d"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint/recovery.pt",
+      "bytes": 4210473183,
+      "mtime_ns": 1796359489465715441,
+      "inode": 274590540,
+      "device": 2066,
+      "sha256": "e8d4703a1da5480771570a8cd044baea47cb745b7922a19116abf627cddfa612"
+    },
+    {
+      "path": "/data/sources/minhao/Graduate-data/ciod_recipe_search_20261203/parent/20261204T035200870364Z/event-004/checkpoint/config.json",
+      "bytes": 1099,
+      "mtime_ns": 1796359486657669696,
+      "inode": 274590539,
+      "device": 2066,
+      "sha256": "9834d608c9ca53d5548b415471ae9e8ebc9aab6cedfc2a7af95b6bd097373102"
+    }
+  ],
+  "scope": "full content hashes, size, inode and mtime unchanged"
+}
